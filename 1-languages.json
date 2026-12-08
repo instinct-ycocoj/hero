@@ -1,0 +1,514 @@
+{
+  "languages": [
+    {
+      "id": "en",
+      "name": "إنجليزي",
+      "items": [
+        {
+          "title": "Real Easy English: Do you shop online often?",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=fUGRyWAyAPA",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "7:32",
+          "audience": "adult"
+        },
+        {
+          "title": "Everyday Grammar: Ramen, a popular food in Japan",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=q4PkX8_xUYk",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "2:01",
+          "audience": "adult"
+        },
+        {
+          "title": "Order Food in English: Daily Life English",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=a8hsKlzc01A",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "24:57",
+          "audience": "adult"
+        },
+        {
+          "title": "How to Think in English (Stop Translating in Your Head)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=OkbAsTGz6lo",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "12:35",
+          "audience": "adult"
+        },
+        {
+          "title": "Become a Fluent English Speaker: Do This Practice Every Day",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=6AW60f62JSc",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "11:28",
+          "audience": "adult"
+        },
+        {
+          "title": "Master the Dark L (American pronunciation)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=tMMkScMKtsQ",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "10:04",
+          "audience": "adult"
+        },
+        {
+          "title": "If You Know These Idioms, Your English is Excellent",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=McIf-Gk39r8",
+          "source": "YouTube",
+          "level": "متقدم",
+          "duration": "16:00",
+          "audience": "adult"
+        },
+        {
+          "title": "Learning English from the News",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=Y8AsgoNhAv8",
+          "source": "YouTube",
+          "level": "متقدم",
+          "duration": "8:14",
+          "audience": "adult"
+        },
+        {
+          "title": "6 Minute English",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/6-minute-english/id262026947",
+          "source": "Apple Podcasts",
+          "level": "مبتدئ",
+          "duration": "6:42",
+          "audience": "adult"
+        },
+        {
+          "title": "Learning Easy English",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/learning-easy-english/id1742967932",
+          "source": "Apple Podcasts",
+          "level": "مبتدئ",
+          "duration": "7:43",
+          "audience": "adult"
+        },
+        {
+          "title": "All Ears English Podcast",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/all-ears-english-podcast/id751574016",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "18:07",
+          "audience": "adult"
+        },
+        {
+          "title": "Luke's English Podcast",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/lukes-english-podcast-learn-british-english-with-luke/id312059190",
+          "source": "Apple Podcasts",
+          "level": "متقدم",
+          "duration": "1:54:42",
+          "audience": "adult"
+        },
+        {
+          "title": "Hello. What's your name? English Conversation A1",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=iF4zFcMIXnc",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "2:52",
+          "audience": "kids"
+        },
+        {
+          "title": "Story & Song: I Have a Pet",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=-UD-KGMrAEA",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "5:04",
+          "audience": "kids"
+        },
+        {
+          "title": "This Is My Body: Read-Along Story",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=jf1VFgG3I04",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "2:48",
+          "audience": "kids"
+        },
+        {
+          "title": "Let's Get Dressed! Read-Along Story",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=AyxZVHBJPBA",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "2:13",
+          "audience": "kids"
+        },
+        {
+          "title": "Learn the Letter H: ABC Phonics",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=4x9ZJj_OPus",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "1:59",
+          "audience": "kids"
+        },
+        {
+          "title": "Learn Colors in English for Kids",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=2HNgd0n2h5Y",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "2:29",
+          "audience": "kids"
+        }
+      ]
+    },
+    {
+      "id": "ar",
+      "name": "عربي",
+      "items": [
+        {
+          "title": "101 Essential Egyptian Arabic Phrases for Daily Life",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=Ivsew-lBXS4",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "13:37",
+          "audience": "adult"
+        },
+        {
+          "title": "Learn Arabic in 15 Minutes with Slow Arabic Conversations",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=5-NvpxM9flQ",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "16:58",
+          "audience": "adult"
+        },
+        {
+          "title": "Learn the Arabic Alphabet #4: Vowels and Semivowels",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=WQAzFknPQMw",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "5:25",
+          "audience": "adult"
+        },
+        {
+          "title": "420 Arabic Words You'll Use Every Day",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=wXw4sSYiqgc",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "6:42",
+          "audience": "adult"
+        },
+        {
+          "title": "How Does the Arabic Language Work?",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=M3lFhZPlh4g",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "8:59",
+          "audience": "adult"
+        },
+        {
+          "title": "Inside the Grand Egyptian Museum (Slow Arabic)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=qQfNe4DgqMs",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "19:24",
+          "audience": "adult"
+        },
+        {
+          "title": "Complete Arabic Audio Course for Absolute Beginners (AlifBee)",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/complete-arabic-audio-course-for-absolute-beginners/id1621521583",
+          "source": "Apple Podcasts",
+          "level": "مبتدئ",
+          "duration": "19:25",
+          "audience": "adult"
+        },
+        {
+          "title": "Salis: Learn Egyptian Arabic",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/salis-learn-egyptian-arabic/id1523720459",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "6:31",
+          "audience": "adult"
+        },
+        {
+          "title": "Arabic with Sam",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/arabic-with-sam/id1435533220",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "18:02",
+          "audience": "adult"
+        },
+        {
+          "title": "The Arabic We Speak",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/the-arabic-we-speak/id1532159751",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "2:59",
+          "audience": "adult"
+        },
+        {
+          "title": "حرف الألف: الحروف العربية للأطفال",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=-A_uepM5yTg",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "8:58",
+          "audience": "kids"
+        },
+        {
+          "title": "تعليم القراءة للاطفال: تعلّم القراءة بحركة الفتح",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=EiMf3iwvEkc",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "7:38",
+          "audience": "kids"
+        },
+        {
+          "title": "تعلّم قراءة أسماء الحيوانات بالحركات",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=YaNfOTg78M8",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "10:03",
+          "audience": "kids"
+        },
+        {
+          "title": "تعلّم قراءة أسماء أفراد العائلة",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=4MIhmM0RYVo",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "5:38",
+          "audience": "kids"
+        },
+        {
+          "title": "تعليم قراءة جملة بسيطة",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=U6I8r-RagTc",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "3:56",
+          "audience": "kids"
+        },
+        {
+          "title": "Learn the Alphabet: Letter Sounds (Part 1)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=ZObWfCCcgWU",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "18:54",
+          "audience": "kids"
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "name": "فرنساوي",
+      "items": [
+        {
+          "title": "French -ER Verb Conjugation: 20 Essential Verbs in Slow Dialogues",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=6jyg0wxFpFw",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "28:02",
+          "audience": "adult"
+        },
+        {
+          "title": "How to Talk About What You Like in French (Slow French)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=GP7NNcgK8H4",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "10:55",
+          "audience": "adult"
+        },
+        {
+          "title": "9 Beginner Questions to Get to Know Someone in French",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=695ludBa7sc",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "13:09",
+          "audience": "adult"
+        },
+        {
+          "title": "Read French With Me: A1, B1 and C1 level",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=xROOAwT6JEA",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "6:50",
+          "audience": "adult"
+        },
+        {
+          "title": "B1 Listening Comprehension: How Are You Doing?",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=5r1yJ3BKkFA",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "8:42",
+          "audience": "adult"
+        },
+        {
+          "title": "InnerFrench E199: Et si on se rencontrait ?",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=kTSnYNClAao",
+          "source": "YouTube",
+          "level": "متقدم",
+          "duration": "29:27",
+          "audience": "adult"
+        },
+        {
+          "title": "Coffee Break French",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/coffee-break-french/id263170419",
+          "source": "Apple Podcasts",
+          "level": "مبتدئ",
+          "duration": "19:05",
+          "audience": "adult"
+        },
+        {
+          "title": "Journal en français facile (RFI)",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/journal-en-fran%C3%A7ais-facile/id1573764973",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "10:00",
+          "audience": "adult"
+        },
+        {
+          "title": "Easy French: Learn French through authentic conversations",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/easy-french-learn-french-through-authentic-conversations/id1624981488",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "28:54",
+          "audience": "adult"
+        },
+        {
+          "title": "InnerFrench",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/innerfrench/id1231472946",
+          "source": "Apple Podcasts",
+          "level": "متقدم",
+          "duration": "36:24",
+          "audience": "adult"
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "name": "ألماني",
+      "items": [
+        {
+          "title": "How to Make Small Talk in German (for Beginners)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=Pb7N0IAGHvk",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "10:58",
+          "audience": "adult"
+        },
+        {
+          "title": "How to Introduce Yourself Professionally in German (A2)",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=pF0moIFZdBo",
+          "source": "YouTube",
+          "level": "مبتدئ",
+          "duration": "5:35",
+          "audience": "adult"
+        },
+        {
+          "title": "Sitzen vs. Setzen, Stehen vs. Stellen, Liegen vs. Legen",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=_oqvPOMuuMY",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "14:41",
+          "audience": "adult"
+        },
+        {
+          "title": "Stuttgart in Slow German",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=0wMd6GlTlbE",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "16:59",
+          "audience": "adult"
+        },
+        {
+          "title": "Deutsch B1 Hören: Welche Sprachen spricht man in Köln?",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=Mk79CZibuXc",
+          "source": "YouTube",
+          "level": "متوسط",
+          "duration": "7:25",
+          "audience": "adult"
+        },
+        {
+          "title": "Deutsch B2 Hören: Auf dem Golfplatz mit Jenny",
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=CW7adptclEw",
+          "source": "YouTube",
+          "level": "متقدم",
+          "duration": "14:24",
+          "audience": "adult"
+        },
+        {
+          "title": "Coffee Break German",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/coffee-break-german/id595399272",
+          "source": "Apple Podcasts",
+          "level": "مبتدئ",
+          "duration": "24:02",
+          "audience": "adult"
+        },
+        {
+          "title": "Slow German mit Annik Rubens",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/slow-german/id1085828103",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "11:51",
+          "audience": "adult"
+        },
+        {
+          "title": "Easy German: Learn German with native speakers",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/easy-german-learn-german-with-native-speakers-deutsch/id1482297423",
+          "source": "Apple Podcasts",
+          "level": "متوسط",
+          "duration": "33:22",
+          "audience": "adult"
+        },
+        {
+          "title": "Langsam gesprochene Nachrichten (DW)",
+          "type": "podcast",
+          "url": "https://podcasts.apple.com/us/podcast/langsam-gesprochene-nachrichten-audios-dw-deutsch-lernen/id282930329",
+          "source": "Apple Podcasts",
+          "level": "متقدم",
+          "duration": "9:14",
+          "audience": "adult"
+        }
+      ]
+    }
+  ]
+}
