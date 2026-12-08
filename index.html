@@ -16,6 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="styles.css">
+<style>
+  .pitch{margin:16px 0 0;font-weight:600;font-size:15px;color:var(--ink);border-right:3px solid var(--red);padding:2px 10px 2px 0}
+  .feats{max-width:1080px;margin:56px auto;padding:0 18px}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .feat h3{margin:10px 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
+  .feat-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(225,29,46,.14);color:var(--red-2)}
+  .feat-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
 
@@ -25,6 +35,7 @@
     <span>هيرو</span>
   </a>
   <nav aria-label="أقسام الصفحة">
+    <a href="#features">الميزات</a>
     <a href="#mobile">الموبايل</a>
     <a href="#tv">هيرو TV</a>
     <a href="#screens">الشاشات</a>
@@ -39,6 +50,7 @@
       <p class="eyebrow">أندرويد · مجاني</p>
       <h1>هيرو</h1>
       <p class="lede" id="lede">قنواتك ومكتبتك وركن الأطفال في تطبيق واحد، وابعت اللي بتتفرج عليه للشاشة الكبيرة أو الرسيفر بضغطة.</p>
+      <p class="pitch">كل حاجة في مكان واحد: قنوات، أفلام، أنمي، أطفال، وتعليم لغات</p>
       <div class="cta-row">
         <a class="btn btn-red" id="cta-mobile" href="https://github.com/instinct-ycocoj/hero/releases/download/v193/Hero-v193.apk" target="_blank" rel="noopener">نزّل هيرو للموبايل <span class="ver">v193</span></a>
         <a class="btn btn-dark" id="cta-tv" href="https://drive.google.com/file/d/1G-oRrGhS2YdIz6MvjwnYx6YUe1jmUaFy/view" target="_blank" rel="noopener">نزّل هيرو TV <span class="ver">v2</span></a>
@@ -128,6 +140,47 @@
     <div class="tv-grid">
       <figure><img src="tv-home.webp" width="1280" height="720" alt="هيرو TV: جريد قنوات بشرائح الكل وأطفال وأنمي ورياضة وأفلام" loading="lazy"><figcaption>جريد القنوات على هيرو TV</figcaption></figure>
       <figure><img src="tv-films.webp" width="1280" height="720" alt="هيرو TV: شريحة الأفلام في المكتبة" loading="lazy"><figcaption>شريحة الأفلام</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features" class="feats">
+    <h2>الميزات</h2>
+    <div class="feat-grid">
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg></span>
+        <h3>تحديث تلقائي</h3>
+        <p>أول ما تنزل نسخة جديدة التطبيق بيعرضلك شاشة تحديث، وينزّل النسخة ويثبتها بضغطة. مش محتاج تفتح المتجر.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16.2 5.6a3 3 0 010 5.4"/><path d="M18.4 20c0-2.4-1-4-2.6-4.8"/></svg></span>
+        <h3>بروفايلات</h3>
+        <p>أكتر من بروفايل على نفس الجهاز، وكل واحد بقنواته ومكتبته. وبروفايل الأطفال مقفول برقم سري.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.6c0 4.3-2.9 7.6-7 9.6-4.1-2-7-5.3-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+        <h3>ركن الأطفال</h3>
+        <p>حكايات نور وقنوات أطفال وتعليمية، مفلترة بالكامل من غير أي محتوى للكبار.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M8 3.5l4 3.5 4-3.5"/><path d="M10.5 11.5l4 2.5-4 2.5z"/></svg></span>
+        <h3>الأنمي والرسوم</h3>
+        <p>١٨٦ قناة أنمي ورسوم في تبويب واحد، مع فلترة عربي/أجنبي جوه التبويب.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.8 2.6 2.8 14.4 0 17M12 3.5c-2.8 2.6-2.8 14.4 0 17"/></svg></span>
+        <h3>تعليم اللغات</h3>
+        <p>فيديوهات وبودكاست لتعلم الإنجليزي والعربي والفرنساوي والألماني، مقسّمة بالمستوى.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M3 19.5a8 8 0 018 8"/></svg></span>
+        <h3>المكتبة والبث</h3>
+        <p>أفلام ومسلسلات وقنوات في مكان واحد، وابعت اللي بتتفرج عليه من الموبايل على التلفزيون أو الرسيفر.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M8.5 21h7"/></svg></span>
+        <h3>بودكاست</h3>
+        <p>شغّل البودكاست جوه التطبيق نفسه، من غير ما تفتح تطبيق تاني.</p>
+      </article>
     </div>
   </section>
 
