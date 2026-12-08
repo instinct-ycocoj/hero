@@ -550,10 +550,10 @@
 
 <script>
 (function(){
-  var note = document.getElementById("plans-note");
   document.querySelectorAll(".js-subscribe").forEach(function(btn){
     btn.addEventListener("click", function(){
-      if (note) { note.hidden = false; note.scrollIntoView({block: "nearest", behavior: "smooth"}); }
+      var p = btn.getAttribute("data-plan") || "";
+      location.href = "subscribe.html" + (p ? "?plan=" + encodeURIComponent(p) : "");
     });
   });
 })();
