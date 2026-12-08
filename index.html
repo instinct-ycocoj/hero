@@ -43,6 +43,12 @@
   .feat p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
   .feat-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(225,29,46,.14);color:var(--red-2)}
   .feat-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lang-btn{margin-inline-start:10px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+  .lang-btn:hover{border-color:var(--red)}
+  .lang-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  html[dir="ltr"] .pitch{border-right:0;border-left:3px solid var(--red);padding:2px 0 2px 10px}
+  html[dir="ltr"] .plan-list li{padding-right:0;padding-left:18px}
+  html[dir="ltr"] .plan-list li::before{right:auto;left:0}
 </style>
 </head>
 <body>
@@ -50,42 +56,43 @@
 <header class="site-head">
   <a class="brand" href="#top">
     <img src="icon-mobile.png" width="32" height="32" alt="">
-    <span>هيرو</span>
+    <span data-en="Hero">هيرو</span>
   </a>
-  <nav aria-label="أقسام الصفحة">
-    <a href="#features">الميزات</a>
-    <a href="#plans">الباقات</a>
-    <a href="#mobile">الموبايل</a>
-    <a href="#tv">هيرو TV</a>
-    <a href="#screens">الشاشات</a>
-    <a href="#log">الإصدارات</a>
+  <nav aria-label="أقسام الصفحة" data-en-aria-label="Page sections">
+    <a href="#features" data-en="Features">الميزات</a>
+    <a href="#plans" data-en="Plans">الباقات</a>
+    <a href="#mobile" data-en="Mobile">الموبايل</a>
+    <a href="#tv" data-en="Hero TV">هيرو TV</a>
+    <a href="#screens" data-en="Screens">الشاشات</a>
+    <a href="#log" data-en="Releases">الإصدارات</a>
   </nav>
+  <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
 </header>
 
 <main id="top">
 
   <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">أندرويد · مجاني</p>
-      <h1>هيرو</h1>
-      <p class="lede" id="lede">قنواتك ومكتبتك وركن الأطفال في تطبيق واحد، وابعت اللي بتتفرج عليه للشاشة الكبيرة أو الرسيفر بضغطة.</p>
-      <p class="pitch">كل حاجة في مكان واحد: قنوات، أفلام، أنمي، أطفال، وتعليم لغات</p>
+      <p class="eyebrow" data-en="Android · Free">أندرويد · مجاني</p>
+      <h1 data-en="Hero">هيرو</h1>
+      <p class="lede" id="lede" data-en="Your channels, your library and the kids&#39; corner in one app. Send whatever you&#39;re watching to the TV or set-top box in one tap.">قنواتك ومكتبتك وركن الأطفال في تطبيق واحد، وابعت اللي بتتفرج عليه للشاشة الكبيرة أو الرسيفر بضغطة.</p>
+      <p class="pitch" data-en="Everything in one place: channels, movies, anime, kids, and language learning">كل حاجة في مكان واحد: قنوات، أفلام، أنمي، أطفال، وتعليم لغات</p>
       <div class="cta-row">
         <a class="btn btn-red" id="cta-mobile" href="https://github.com/instinct-ycocoj/hero/releases/download/v190/Hero-v190.apk" target="_blank" rel="noopener">نزّل هيرو للموبايل <span class="ver">v199</span></a>
         <a class="btn btn-dark" id="cta-tv" href="https://drive.google.com/file/d/1G-oRrGhS2YdIz6MvjwnYx6YUe1jmUaFy/view" target="_blank" rel="noopener">نزّل هيرو TV <span class="ver">v2</span></a>
       </div>
-      <p class="tiny" id="cta-note">التحميل مباشر. مفيش تسجيل ولا حساب.</p>
+      <p class="tiny" id="cta-note" data-en="Direct download. No sign-up, no account.">التحميل مباشر. مفيش تسجيل ولا حساب.</p>
     </div>
     <div class="hero-phone">
-      <img src="screen-home.webp" width="540" height="1170" alt="الشاشة الرئيسية في هيرو: شريط تصنيفات، بانر فيلم، وصف قنوات" fetchpriority="high">
+      <img src="screen-home.webp" width="540" height="1170" alt="الشاشة الرئيسية في هيرو: شريط تصنيفات، بانر فيلم، وصف قنوات" data-en-alt="Hero home screen: category strip, a film banner, and a row of channels" fetchpriority="high">
     </div>
   </section>
 
   <section id="mobile" class="app-card">
     <div class="app-head">
-      <img class="app-icon" src="icon-mobile.png" width="72" height="72" alt="أيقونة تطبيق هيرو للموبايل">
+      <img class="app-icon" src="icon-mobile.png" width="72" height="72" alt="أيقونة تطبيق هيرو للموبايل" data-en-alt="Hero app icon for mobile">
       <div>
-        <h2>هيرو للموبايل</h2>
+        <h2 data-en="Hero for mobile">هيرو للموبايل</h2>
         <p class="meta" id="mobile-meta">آخر إصدار v199 · versionCode 190 · أندرويد</p>
       </div>
     </div>
@@ -101,11 +108,11 @@
     <div class="get">
       <a class="btn btn-red btn-wide" id="mobile-btn" href="https://github.com/instinct-ycocoj/hero/releases/download/v190/Hero-v190.apk" target="_blank" rel="noopener">نزّل هيرو للموبايل (v199)</a>
       <div class="qr">
-        <img src="qr-mobile.png" width="132" height="132" alt="QR كود لينك تحميل هيرو للموبايل" loading="lazy">
-        <p>امسح الكود بكاميرا التليفون</p>
+        <img src="qr-mobile.png" width="132" height="132" alt="QR كود لينك تحميل هيرو للموبايل" data-en-alt="QR code for the Hero mobile download link" loading="lazy">
+        <p data-en="Scan the code with your phone camera">امسح الكود بكاميرا التليفون</p>
       </div>
     </div>
-    <h3>التثبيت في ٣ خطوات</h3>
+    <h3 data-en="Install in 3 steps">التثبيت في ٣ خطوات</h3>
     <ol class="steps" id="mobile-steps">
       <li>نزّل ملف الـAPK من اللينك.</li>
       <li>افتح الملف، ولو ظهر تحذير اسمح بالتثبيت من مصدر غير معروف.</li>
@@ -114,11 +121,11 @@
   </section>
 
   <section id="tv" class="app-card">
-    <img class="banner" src="banner.webp" width="1200" height="675" alt="بانر هيرو TV: شعار HERO TV أبيض على أسود بتوهج أحمر" loading="lazy">
+    <img class="banner" src="banner.webp" width="1200" height="675" alt="بانر هيرو TV: شعار HERO TV أبيض على أسود بتوهج أحمر" data-en-alt="Hero TV banner: a white HERO TV logo on black with a red glow" loading="lazy">
     <div class="app-head">
-      <img class="app-icon" src="icon-tv.png" width="72" height="72" alt="أيقونة هيرو TV">
+      <img class="app-icon" src="icon-tv.png" width="72" height="72" alt="أيقونة هيرو TV" data-en-alt="Hero TV icon">
       <div>
-        <h2>هيرو TV</h2>
+        <h2 data-en="Hero TV">هيرو TV</h2>
         <p class="meta" id="tv-meta">آخر إصدار v2 · ٧ ديسمبر ٢٠٢٦ · versionCode 2 (1.1)</p>
       </div>
     </div>
@@ -132,12 +139,12 @@
     <div class="get">
       <a class="btn btn-red btn-wide" id="tv-btn" href="https://drive.google.com/file/d/1G-oRrGhS2YdIz6MvjwnYx6YUe1jmUaFy/view" target="_blank" rel="noopener">نزّل هيرو TV (v2)</a>
       <div class="qr">
-        <img src="qr-tv.png" width="132" height="132" alt="QR كود لينك تحميل هيرو TV" loading="lazy">
-        <p>امسح الكود وافتح اللينك على التليفزيون</p>
+        <img src="qr-tv.png" width="132" height="132" alt="QR كود لينك تحميل هيرو TV" data-en-alt="QR code for the Hero TV download link" loading="lazy">
+        <p data-en="Scan the code and open the link on your TV">امسح الكود وافتح اللينك على التليفزيون</p>
       </div>
     </div>
-    <h3>التثبيت على التليفزيون</h3>
-    <p class="body">معظم تلفزيونات أندرويد مفيهاش متصفح، فاختار أسهل طريقة ليك:</p>
+    <h3 data-en="Installing on your TV">التثبيت على التليفزيون</h3>
+    <p class="body" data-en="Most Android TVs have no browser, so pick whichever way is easiest for you:">معظم تلفزيونات أندرويد مفيهاش متصفح، فاختار أسهل طريقة ليك:</p>
     <ol class="steps" id="tv-steps">
       <li>نزّل تطبيق <bdi>Downloader</bdi> من متجر جوجل على التليفزيون، اكتب اللينك جواه، نزّل الملف، واسمح بالتثبيت من مصدر غير معروف.</li>
       <li>أو نزّل الـAPK على الموبايل أو الكمبيوتر، حطه على فلاشة، وافتحه بمدير ملفات على التليفزيون.</li>
@@ -146,120 +153,120 @@
   </section>
 
   <section id="screens" class="shots">
-    <h2>من جوه التطبيق</h2>
+    <h2 data-en="Inside the app">من جوه التطبيق</h2>
     <div class="phone-strip" role="list">
-      <figure role="listitem"><img src="screen-home.webp" width="540" height="1170" alt="الرئيسية: بانر فيلم وصف قنوات مباشرة" loading="lazy"><figcaption>الرئيسية</figcaption></figure>
-      <figure role="listitem"><img src="screen-iptv.webp" width="540" height="1170" alt="قائمة القنوات: بحث وتصنيفات وقنوات مصرية" loading="lazy"><figcaption>القنوات</figcaption></figure>
-      <figure role="listitem"><img src="screen-library.webp" width="540" height="1170" alt="المكتبة: كمل مشاهدة وأفلام مفتوحة المصدر" loading="lazy"><figcaption>المكتبة</figcaption></figure>
-      <figure role="listitem"><img src="screen-kids.webp" width="540" height="1170" alt="ركن الأطفال: حكايات نور وقنوات أطفال" loading="lazy"><figcaption>ركن الأطفال</figcaption></figure>
-      <figure role="listitem"><img src="screen-search.webp" width="540" height="1170" alt="بحث القنوات: كتابة اسم القناة وتصفية النتايج" loading="lazy"><figcaption>البحث</figcaption></figure>
+      <figure role="listitem"><img src="screen-home.webp" width="540" height="1170" alt="الرئيسية: بانر فيلم وصف قنوات مباشرة" data-en-alt="Home: a film banner and a row of live channels" loading="lazy"><figcaption data-en="Home">الرئيسية</figcaption></figure>
+      <figure role="listitem"><img src="screen-iptv.webp" width="540" height="1170" alt="قائمة القنوات: بحث وتصنيفات وقنوات مصرية" data-en-alt="Channel list: search, categories and Egyptian channels" loading="lazy"><figcaption data-en="Channels">القنوات</figcaption></figure>
+      <figure role="listitem"><img src="screen-library.webp" width="540" height="1170" alt="المكتبة: كمل مشاهدة وأفلام مفتوحة المصدر" data-en-alt="Library: continue watching and open-source films" loading="lazy"><figcaption data-en="Library">المكتبة</figcaption></figure>
+      <figure role="listitem"><img src="screen-kids.webp" width="540" height="1170" alt="ركن الأطفال: حكايات نور وقنوات أطفال" data-en-alt="Kids&#39; corner: Nour&#39;s stories and kids&#39; channels" loading="lazy"><figcaption data-en="Kids&#39; corner">ركن الأطفال</figcaption></figure>
+      <figure role="listitem"><img src="screen-search.webp" width="540" height="1170" alt="بحث القنوات: كتابة اسم القناة وتصفية النتايج" data-en-alt="Channel search: typing a channel name and filtering the results" loading="lazy"><figcaption data-en="Search">البحث</figcaption></figure>
     </div>
 
-    <h3>على الشاشة الكبيرة</h3>
+    <h3 data-en="On the big screen">على الشاشة الكبيرة</h3>
     <div class="tv-grid">
-      <figure><img src="tv-home.webp" width="1280" height="720" alt="هيرو TV: جريد قنوات بشرائح الكل وأطفال وأنمي ورياضة وأفلام" loading="lazy"><figcaption>جريد القنوات على هيرو TV</figcaption></figure>
-      <figure><img src="tv-films.webp" width="1280" height="720" alt="هيرو TV: شريحة الأفلام في المكتبة" loading="lazy"><figcaption>شريحة الأفلام</figcaption></figure>
+      <figure><img src="tv-home.webp" width="1280" height="720" alt="هيرو TV: جريد قنوات بشرائح الكل وأطفال وأنمي ورياضة وأفلام" data-en-alt="Hero TV: a channel grid with tabs for All, Kids, Anime, Sports and Movies" loading="lazy"><figcaption data-en="Channel grid on Hero TV">جريد القنوات على هيرو TV</figcaption></figure>
+      <figure><img src="tv-films.webp" width="1280" height="720" alt="هيرو TV: شريحة الأفلام في المكتبة" data-en-alt="Hero TV: the Movies tab in the library" loading="lazy"><figcaption data-en="Movies tab">شريحة الأفلام</figcaption></figure>
     </div>
   </section>
 
   <section id="features" class="feats">
-    <h2>الميزات</h2>
+    <h2 data-en="Features">الميزات</h2>
     <div class="feat-grid">
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg></span>
-        <h3>تحديث تلقائي</h3>
-        <p>أول ما تنزل نسخة جديدة التطبيق بيعرضلك شاشة تحديث، وينزّل النسخة ويثبتها بضغطة. مش محتاج تفتح المتجر.</p>
+        <h3 data-en="Automatic updates">تحديث تلقائي</h3>
+        <p data-en="As soon as a new build is out the app shows an update screen, downloads it and installs it in one tap. No need to open the store.">أول ما تنزل نسخة جديدة التطبيق بيعرضلك شاشة تحديث، وينزّل النسخة ويثبتها بضغطة. مش محتاج تفتح المتجر.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16.2 5.6a3 3 0 010 5.4"/><path d="M18.4 20c0-2.4-1-4-2.6-4.8"/></svg></span>
-        <h3>بروفايلات</h3>
-        <p>أكتر من بروفايل على نفس الجهاز، وكل واحد بقنواته ومكتبته. وبروفايل الأطفال مقفول برقم سري.</p>
+        <h3 data-en="Profiles">بروفايلات</h3>
+        <p data-en="More than one profile on the same device, each with its own channels and library. The kids&#39; profile is locked with a PIN.">أكتر من بروفايل على نفس الجهاز، وكل واحد بقنواته ومكتبته. وبروفايل الأطفال مقفول برقم سري.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.6c0 4.3-2.9 7.6-7 9.6-4.1-2-7-5.3-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
-        <h3>ركن الأطفال</h3>
-        <p>حكايات نور وقنوات أطفال وتعليمية، مفلترة بالكامل من غير أي محتوى للكبار.</p>
+        <h3 data-en="Kids&#39; corner">ركن الأطفال</h3>
+        <p data-en="Nour&#39;s stories, kids&#39; and learning channels, fully filtered with no adult content.">حكايات نور وقنوات أطفال وتعليمية، مفلترة بالكامل من غير أي محتوى للكبار.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M8 3.5l4 3.5 4-3.5"/><path d="M10.5 11.5l4 2.5-4 2.5z"/></svg></span>
-        <h3>الأنمي والرسوم</h3>
-        <p>١٨٦ قناة أنمي ورسوم في تبويب واحد، مع فلترة عربي/أجنبي جوه التبويب.</p>
+        <h3 data-en="Anime &amp; cartoons">الأنمي والرسوم</h3>
+        <p data-en="186 anime and cartoon channels in one tab, with Arabic and foreign filters inside the tab.">١٨٦ قناة أنمي ورسوم في تبويب واحد، مع فلترة عربي/أجنبي جوه التبويب.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.8 2.6 2.8 14.4 0 17M12 3.5c-2.8 2.6-2.8 14.4 0 17"/></svg></span>
-        <h3>تعليم اللغات</h3>
-        <p>فيديوهات وبودكاست لتعلم الإنجليزي والعربي والفرنساوي والألماني، مقسّمة بالمستوى.</p>
+        <h3 data-en="Language learning">تعليم اللغات</h3>
+        <p data-en="Videos and podcasts for learning English, Arabic, French and German, split by level.">فيديوهات وبودكاست لتعلم الإنجليزي والعربي والفرنساوي والألماني، مقسّمة بالمستوى.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M3 19.5a8 8 0 018 8"/></svg></span>
-        <h3>المكتبة والبث</h3>
-        <p>أفلام ومسلسلات وقنوات في مكان واحد، وابعت اللي بتتفرج عليه من الموبايل على التلفزيون أو الرسيفر.</p>
+        <h3 data-en="Library &amp; casting">المكتبة والبث</h3>
+        <p data-en="Movies, series and channels in one place, and send whatever you&#39;re watching from your phone to the TV or set-top box.">أفلام ومسلسلات وقنوات في مكان واحد، وابعت اللي بتتفرج عليه من الموبايل على التلفزيون أو الرسيفر.</p>
       </article>
       <article class="feat">
         <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M8.5 21h7"/></svg></span>
-        <h3>بودكاست</h3>
-        <p>شغّل البودكاست جوه التطبيق نفسه، من غير ما تفتح تطبيق تاني.</p>
+        <h3 data-en="Podcasts">بودكاست</h3>
+        <p data-en="Play podcasts inside the app itself, without opening another app.">شغّل البودكاست جوه التطبيق نفسه، من غير ما تفتح تطبيق تاني.</p>
       </article>
     </div>
   </section>
 
   <section id="plans" class="plans">
-    <h2>الباقات</h2>
+    <h2 data-en="Plans">الباقات</h2>
     <div class="plan-grid">
       <article class="plan">
-        <h3>المجاني</h3>
-        <p class="plan-price">مجانًا</p>
-        <p class="plan-sub">كل المحتوى، بإعلانات</p>
+        <h3 data-en="Free">المجاني</h3>
+        <p class="plan-price" data-en="Free">مجانًا</p>
+        <p class="plan-sub" data-en="All content, with ads">كل المحتوى، بإعلانات</p>
         <ul class="plan-list">
-          <li>كل المحتوى</li>
-          <li>بإعلانات</li>
+          <li data-en="All content">كل المحتوى</li>
+          <li data-en="With ads">بإعلانات</li>
         </ul>
-        <a class="plan-btn plan-btn-ghost" href="#mobile">نزّل التطبيق</a>
+        <a class="plan-btn plan-btn-ghost" href="#mobile" data-en="Download the app">نزّل التطبيق</a>
       </article>
       <article class="plan">
-        <h3>شهري</h3>
-        <p class="plan-price">١٠٠ جنيه</p>
-        <p class="plan-sub">من غير إعلانات</p>
+        <h3 data-en="Monthly">شهري</h3>
+        <p class="plan-price" data-en="EGP 100">١٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
         <ul class="plan-list">
-          <li>من غير إعلانات</li>
-          <li>٥ بروفايلات</li>
-          <li>تليفون وتلفزيون</li>
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
         </ul>
-        <button type="button" class="plan-btn js-subscribe" data-plan="شهري">اشترك</button>
+        <button type="button" class="plan-btn js-subscribe" data-plan="شهري" data-en="Subscribe">اشترك</button>
       </article>
       <article class="plan plan-featured">
-        <h3>سنوي</h3>
-        <p class="plan-price">٥٠٠ جنيه</p>
-        <p class="plan-sub">من غير إعلانات</p>
+        <h3 data-en="Yearly">سنوي</h3>
+        <p class="plan-price" data-en="EGP 500">٥٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
         <ul class="plan-list">
-          <li>من غير إعلانات</li>
-          <li>٥ بروفايلات</li>
-          <li>تليفون وتلفزيون</li>
-          <li>أوفر من الشهري على السنة</li>
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          <li data-en="Cheaper than monthly over a year">أوفر من الشهري على السنة</li>
         </ul>
-        <button type="button" class="plan-btn js-subscribe" data-plan="سنوي">اشترك</button>
+        <button type="button" class="plan-btn js-subscribe" data-plan="سنوي" data-en="Subscribe">اشترك</button>
       </article>
       <article class="plan">
-        <h3>مدى الحياة</h3>
-        <p class="plan-price">٩٠٠ جنيه</p>
-        <p class="plan-sub">من غير إعلانات</p>
+        <h3 data-en="Lifetime">مدى الحياة</h3>
+        <p class="plan-price" data-en="EGP 900">٩٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
         <ul class="plan-list">
-          <li>من غير إعلانات</li>
-          <li>٥ بروفايلات</li>
-          <li>تليفون وتلفزيون</li>
-          <li>دفعة واحدة، من غير تجديد</li>
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          <li data-en="One payment, no renewal">دفعة واحدة، من غير تجديد</li>
         </ul>
-        <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة">اشترك</button>
+        <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة" data-en="Subscribe">اشترك</button>
       </article>
     </div>
-    <p class="plan-note" id="plans-note" role="status" hidden>الدفع قريب — بنجهّز طريقة الدفع، وهنعلن هنا أول ما تتوفر.</p>
+    <p class="plan-note" id="plans-note" role="status" hidden data-en="Payments are coming soon. We&#39;re setting up checkout and will announce it here as soon as it&#39;s live.">الدفع قريب — بنجهّز طريقة الدفع، وهنعلن هنا أول ما تتوفر.</p>
   </section>
 
   <section id="log" class="log">
-    <h2>سجل الإصدارات</h2>
-    <p class="body" id="log-intro">النسخة اللي بتتحمّل من هنا هي نسخة المتجر، والـversionCode بتاعها أقل بواحد من نسخة المالك.</p>
+    <h2 data-en="Release history">سجل الإصدارات</h2>
+    <p class="body" id="log-intro" data-en="The build you download here is the store build, and its versionCode is one below the owner build.">النسخة اللي بتتحمّل من هنا هي نسخة المتجر، والـversionCode بتاعها أقل بواحد من نسخة المالك.</p>
 
-    <h3>هيرو للموبايل</h3>
+    <h3 data-en="Hero for mobile">هيرو للموبايل</h3>
     <div class="rel-list" id="log-mobile">
       <details open>
         <summary><span class="rel-ver">v199</span><span class="rel-meta">versionCode 190 · الإصدار الحالي</span></summary>
@@ -310,9 +317,9 @@
         <p>أول نسخة متجر على الباكدج الجديد <bdi>com.hero.tv</bdi>، ولوحة الإدارة مش موجودة فيها خالص (لا كلاس ولا سطر في المانيڤست).</p>
       </details>
     </div>
-    <p class="tiny" id="log-note">الإصدارات اللي بين الأرقام دي كانت بناءات سريعة في نفس اليوم أثناء التصليح، من غير سطر تغيير مسجّل، فمش مكتوب لها وصف هنا.</p>
+    <p class="tiny" id="log-note" data-en="Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.">الإصدارات اللي بين الأرقام دي كانت بناءات سريعة في نفس اليوم أثناء التصليح، من غير سطر تغيير مسجّل، فمش مكتوب لها وصف هنا.</p>
 
-    <h3>هيرو TV</h3>
+    <h3 data-en="Hero TV">هيرو TV</h3>
     <div class="rel-list" id="log-tv">
       <details open>
         <summary><span class="rel-ver">v2</span><span class="rel-meta">versionCode 2 (1.1) · ٧ ديسمبر ٢٠٢٦</span></summary>
@@ -329,8 +336,8 @@
 
 <footer class="site-foot">
   <img src="icon-tv.png" width="28" height="28" alt="">
-  <p>هيرو · تطبيق أندرويد للقنوات والكاست</p>
-  <p><a id="privacy-link" href="https://sites.google.com/view/hero-tv-privacy-policy" target="_blank" rel="noopener">سياسة الخصوصية</a></p>
+  <p data-en="Hero · an Android app for channels and casting">هيرو · تطبيق أندرويد للقنوات والكاست</p>
+  <p><a id="privacy-link" href="https://sites.google.com/view/hero-tv-privacy-policy" target="_blank" rel="noopener" data-en="Privacy policy">سياسة الخصوصية</a></p>
   <p class="tiny" id="last-updated">آخر تحديث للصفحة: ٨ ديسمبر ٢٠٢٦</p>
 </footer>
 
