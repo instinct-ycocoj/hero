@@ -58,6 +58,19 @@
   .ch .meta{font-size:11.5px;color:var(--ink-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .ch .star{flex:none;font-size:16px;color:#4a4a55;padding:4px 2px}
   .ch .star.on{color:var(--red-2)}
+  .ch .ext{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--ink-2);font:inherit;font-size:15px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0}
+  .ch .ext:active{border-color:var(--red);color:var(--ink)}
+  .ch.off{opacity:.55}
+  .deadbar{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    padding:4px 12px 14px;color:var(--ink-2);font-size:11.5px}
+  .deadbar button{background:transparent;border:1px solid var(--line);color:var(--ink-2);
+    border-radius:9px;padding:5px 10px;font:inherit;font-size:11.5px;cursor:pointer}
+  .pmsg .pbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .pmsg .pbtns button{background:var(--red);border:0;color:#fff;border-radius:10px;
+    padding:9px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+  .pmsg .pbtns button.ghost{background:transparent;border:1px solid #6b2530;color:#ffd7dc}
   .more{display:block;width:100%;margin:10px 0 0;padding:12px;border-radius:12px;border:1px dashed var(--line);
     background:transparent;color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer}
   .empty{color:var(--ink-2);text-align:center;padding:40px 20px;font-size:13px;line-height:1.9}
@@ -101,7 +114,8 @@
   </div>
 
   <div class="list" id="list"></div>
-  <p class="note">القنوات من قوايم iptv-org العامة. بعض القنوات مش بتشتغل في المتصفح — دي بتشتغل في التطبيق.</p>
+  <div class="deadbar" id="deadbar"></div>
+  <p class="note">قنوات مصر والعربي من قوايم iptv-org العامة. المحجوبة والمش شغالة بتتشال لوحدها، ولو عايز تشوفها دوس «اظهرها» تحت القايمة.</p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
@@ -157,13 +171,14 @@
   });
 
   /* ---------- القنوات ---------- */
+  /* مصدرين بس (مصر + العربي): أسرع في الفتح، وكلهم قنوات عربية بتبث من مصر */
   var LISTS = [
     { cat: 'eg', url: 'https://iptv-org.github.io/iptv/countries/eg.m3u' },
-    { cat: 'ara', url: 'https://iptv-org.github.io/iptv/languages/ara.m3u' },
-    { cat: 'kids', url: 'https://iptv-org.github.io/iptv/categories/kids.m3u' },
-    { cat: 'anime', url: 'https://iptv-org.github.io/iptv/categories/animation.m3u' }
+    { cat: 'ara', url: 'https://iptv-org.github.io/iptv/languages/ara.m3u' }
   ];
-  var CATS = { eg: 'مصر', ara: 'عربي', kids: 'أطفال', anime: 'أنمي' };
+  var CATS = { eg: 'مصر', ara: 'عربي' };
+  var ANIME_RE = /spacetoon|cartoon network arabic|nickelodeon arabia|mbc ?3|space ?power|majid tv/i;
+  var KIDS_RE = /kids|family|animation/i;
   var PAGE = 60;
 
   var channels = [];
@@ -174,12 +189,78 @@
   var favs = {};
   var started = false;
   var hls = null;
+  var dead = {};
+  var showDead = false;
 
   function loadFavs() {
     try { favs = JSON.parse(localStorage.getItem('hero-me-favs') || '{}') || {}; } catch (e) { favs = {}; }
   }
   function saveFavs() {
     try { localStorage.setItem('hero-me-favs', JSON.stringify(favs)); } catch (e) {}
+  }
+
+  /* ---------- القنوات اللي مش شغالة ---------- */
+  var DEAD_KEY = 'hero-me-dead';
+  var DEAD_DAYS = 30;
+
+  function loadDead() {
+    try { dead = JSON.parse(localStorage.getItem(DEAD_KEY) || '{}') || {}; } catch (e) { dead = {}; }
+    var now = Date.now(), changed = false;
+    for (var u in dead) {
+      if (!dead[u] || (now - dead[u]) > DEAD_DAYS * 86400000) { delete dead[u]; changed = true; }
+    }
+    if (changed) saveDead();
+  }
+  function saveDead() {
+    try { localStorage.setItem(DEAD_KEY, JSON.stringify(dead)); } catch (e) {}
+  }
+  function markDead(url) {
+    if (!url || dead[url]) return;
+    dead[url] = Date.now();
+    saveDead();
+    render();
+  }
+  function reviveAll() {
+    dead = {};
+    saveDead();
+    render();
+  }
+
+  /* ترتيب: مصر ثم عربي ثم أطفال ثم أنمي */
+  var CAT_ORDER = { eg: 0, ara: 1, kids: 2, anime: 3 };
+  function prio(c) {
+    var best = 9;
+    for (var i = 0; i < c.cats.length; i++) {
+      var p = CAT_ORDER[c.cats[i]];
+      if (p !== undefined && p < best) best = p;
+    }
+    return best;
+  }
+  /* القنوات اللي iptv-org نفسها بتقول عليها geo-blocked أو مش 24/7 تروح تحت */
+  function suspect(c) {
+    return /\[(geo-blocked|not 24\/7)\]/i.test(c.name || '') ? 1 : 0;
+  }
+  function cmp(a, b) {
+    var d = prio(a) - prio(b);
+    if (d) return d;
+    var s = suspect(a) - suspect(b);
+    if (s) return s;
+    return a.name.localeCompare(b.name, 'ar');
+  }
+
+  function openExternal(url) {
+    if (!url) return;
+    if (/Android/i.test(navigator.userAgent || '')) {
+      var m = /^(https?):\/\/(.+)$/.exec(url);
+      if (m) {
+        try {
+          location.href = 'intent://' + m[2] + '#Intent;scheme=' + m[1] +
+            ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+          return;
+        } catch (e) { /* نكمل للفتح العادي */ }
+      }
+    }
+    try { window.open(url, '_blank', 'noopener'); } catch (e) { location.href = url; }
   }
 
   function parseM3U(text, catId) {
@@ -218,6 +299,7 @@
     if (started) return;
     started = true;
     loadFavs();
+    loadDead();
     render();
     var left = LISTS.length;
     LISTS.forEach(function (l) {
@@ -227,7 +309,7 @@
         .catch(function () {})
         .then(function () {
           left--;
-          if (left === 0) { channels.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar'); }); }
+          if (left === 0) { channels.sort(cmp); }
           render();
         });
     });
@@ -235,21 +317,47 @@
 
   function matches(c) {
     if (cat === 'fav') { if (!favs[c.url]) return false; }
-    else if (cat !== 'all' && c.cats.indexOf(cat) === -1) return false;
+    else if (cat === 'anime') { if (!ANIME_RE.test(c.name || '')) return false; }
+    else if (cat === 'kids') { if (!KIDS_RE.test(c.group || '')) return false; }
+    else if (cat === 'eg') { if (c.cats.indexOf('eg') === -1) return false; }
+    else if (cat === 'ara') { if (c.cats.indexOf('ara') === -1) return false; }
     if (!query) return true;
     var q = query.toLowerCase();
     return (c.name || '').toLowerCase().indexOf(q) !== -1 || (c.group || '').toLowerCase().indexOf(q) !== -1;
   }
 
+  function geoHidden(c) { return /\[geo-blocked\]/i.test(c.name || ''); }
+
+  function updateDeadbar() {
+    var db = document.getElementById('deadbar');
+    if (!db) return;
+    var n = 0, g = 0;
+    for (var u in dead) { if (dead[u]) n++; }
+    for (var i = 0; i < channels.length; i++) { if (geoHidden(channels[i]) && !dead[channels[i].url]) g++; }
+    if (!n && !g) { db.style.display = 'none'; db.innerHTML = ''; return; }
+    db.style.display = 'flex';
+    var parts = [];
+    if (n) parts.push(n + ' قناة مش شغالة');
+    if (g) parts.push(g + ' محجوبة');
+    db.innerHTML = '<span>شيلنا ' + parts.join(' و') + '</span>'
+      + '<button id="dead-toggle" type="button">' + (showDead ? 'اخفيها' : 'اظهرها') + '</button>'
+      + (n ? '<button id="dead-reset" type="button">رجّع المشغّلة</button>' : '');
+  }
+
   function render() {
-    view = channels.filter(matches);
+    view = channels.filter(function (c) {
+      if (!showDead && (dead[c.url] || geoHidden(c))) return false;
+      return matches(c);
+    });
     var list = document.getElementById('list');
     if (!channels.length) {
       list.innerHTML = '<p class="empty">بنجهّز القنوات…</p>';
+      updateDeadbar();
       return;
     }
     if (!view.length) {
       list.innerHTML = '<p class="empty">مفيش قناة بالاسم ده.</p>';
+      updateDeadbar();
       return;
     }
     var html = '';
@@ -260,10 +368,12 @@
       var logo = c.logo
         ? '<img src="' + esc(c.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + esc(initial) + '\'">'
         : esc(initial);
-      html += '<div class="ch" data-i="' + i + '">'
+      var isDead = !!dead[c.url];
+      html += '<div class="ch' + (isDead ? ' off' : '') + '" data-i="' + i + '">'
         + '<div class="logo">' + logo + '</div>'
-        + '<div class="txt"><div class="name">' + esc(c.name) + '</div>'
+        + '<div class="txt"><div class="name">' + esc(c.name) + (isDead ? ' · مش شغالة' : '') + '</div>'
         + '<div class="meta">' + esc(CATS[c.cats[0]] || '') + (c.group ? ' · ' + esc(String(c.group).split(';')[0]) : '') + '</div></div>'
+        + '<button class="ext" type="button" data-ext="' + i + '" aria-label="افتح في مشغل خارجي" title="افتح في مشغل خارجي">↗</button>'
         + '<div class="star' + (favs[c.url] ? ' on' : '') + '" data-fav="' + i + '">★</div>'
         + '</div>';
     }
@@ -271,6 +381,7 @@
       html += '<button class="more" id="more">عرض المزيد (' + (view.length - end) + ')</button>';
     }
     list.innerHTML = html;
+    updateDeadbar();
   }
 
   function esc(s) {
@@ -299,6 +410,14 @@
   document.getElementById('list').addEventListener('click', function (e) {
     var more = e.target.closest('#more');
     if (more) { shown += PAGE; render(); return; }
+
+    var ext = e.target.closest('[data-ext]');
+    if (ext) {
+      var ei = Number(ext.getAttribute('data-ext'));
+      var ec = view[ei];
+      if (ec) openExternal(ec.url);
+      return;
+    }
 
     var star = e.target.closest('[data-fav]');
     if (star) {
@@ -331,8 +450,32 @@
     try { video.load(); } catch (e) {}
   }
 
-  function failPlay(text) {
-    pmsg.textContent = text;
+  function failPlay(text, url) {
+    pmsg.innerHTML = '';
+    var line = document.createElement('div');
+    line.textContent = text;
+    pmsg.appendChild(line);
+    if (url) {
+      var btns = document.createElement('div');
+      btns.className = 'pbtns';
+      var b1 = document.createElement('button');
+      b1.type = 'button';
+      b1.textContent = 'افتح في مشغل خارجي';
+      b1.onclick = function () { openExternal(url); };
+      btns.appendChild(b1);
+      var b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.className = 'ghost';
+      b2.textContent = 'شيلها من القايمة';
+      b2.onclick = function () {
+        markDead(url);
+        pmsg.style.display = 'none';
+        player.style.display = 'none';
+        stop();
+      };
+      btns.appendChild(b2);
+      pmsg.appendChild(btns);
+    }
     pmsg.style.display = 'block';
   }
 
@@ -344,7 +487,8 @@
     stop();
     var isHls = /\.m3u8(\?|$)/i.test(ch.url);
     if (!isHls && /\.(ts|mpd)(\?|$)/i.test(ch.url)) {
-      failPlay('القناة دي بصيغة المتصفح مش بيشغّلها. جرّب قناة تانية أو افتحها في التطبيق.');
+      failPlay('القناة دي بصيغة المتصفح مش بيشغّلها. افتحها في مشغل خارجي.', ch.url);
+      markDead(ch.url);
       return;
     }
     if (isHls && window.Hls && window.Hls.isSupported()) {
@@ -353,8 +497,12 @@
       hls.attachMedia(video);
       hls.on(window.Hls.Events.ERROR, function (_e, data) {
         if (data && data.fatal) {
-          if (data.type === 'networkError') failPlay('القناة دي مش متاحة للمتصفح دلوقتي (سيرفرها رافض). جرّب قناة تانية.');
-          else failPlay('القناة دي مش بتشتغل هنا. جرّب قناة تانية أو افتحها في التطبيق.');
+          if (data.type === 'networkError') {
+            failPlay('القناة دي مش متاحة للمتصفح دلوقتي (سيرفرها رافض).', ch.url);
+            markDead(ch.url);
+          } else {
+            failPlay('القناة دي مش بتشتغل هنا. جرّب مشغل خارجي.', ch.url);
+          }
         }
       });
       video.play().catch(function () {});
@@ -365,7 +513,8 @@
       video.src = ch.url;
       video.play().catch(function () {});
       video.addEventListener('error', function () {
-        failPlay('القناة دي مش بتشتغل في المتصفح. جرّب قناة تانية.');
+        failPlay('القناة دي مش بتشتغل في المتصفح. جرّب مشغل خارجي.', ch.url);
+        markDead(ch.url);
       }, { once: true });
     }
   }
@@ -373,6 +522,11 @@
   document.getElementById('pclose').addEventListener('click', function () {
     stop();
     player.style.display = 'none';
+  });
+
+  document.getElementById('deadbar').addEventListener('click', function (e) {
+    if (e.target.closest('#dead-toggle')) { showDead = !showDead; shown = PAGE; render(); return; }
+    if (e.target.closest('#dead-reset')) { reviveAll(); return; }
   });
 
   /* ---------- فتح تلقائي لو الكلمة متسجلة قبل كده ---------- */
