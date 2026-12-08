@@ -1,0 +1,127 @@
+{
+  "pageTitle": "Hero — download the app for mobile and TV",
+  "description": "Download Hero: an Android app for live channels, your own library and casting to the big screen, plus a dedicated Android TV build. Latest release v199 for mobile and v2 for Hero TV.",
+  "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
+  "ctaNote": "Direct download. No sign-up, no account.",
+  "mobile": {
+    "version": "v199",
+    "versionCode": "190",
+    "downloadUrl": "https://github.com/instinct-ycocoj/hero/releases/download/v190/Hero-v190.apk",
+    "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
+    "features": [
+      "Free IPTV channels by country and category, plus any M3U playlist you add yourself",
+      "Casting to screens and set-top boxes that support DLNA",
+      "Your library from your own files, with channel search",
+      "Kids' corner: Nour's stories and official kids' channels",
+      "Quran section: mushaf and recitations",
+      "Updates from inside the app"
+    ],
+    "steps": [
+      "Download the APK from the link.",
+      "Open the file. If a warning appears, allow installing from unknown sources.",
+      "Install and open the app."
+    ],
+    "buttonLabel": "Download Hero for mobile"
+  },
+  "tv": {
+    "version": "v2",
+    "date": "December 7, 2026",
+    "versionCode": "2 (1.1)",
+    "downloadUrl": "https://drive.google.com/file/d/1G-oRrGhS2YdIz6MvjwnYx6YUe1jmUaFy/view",
+    "body": "A build made for the big screen: a channel grid, remote-first navigation and a red ring on the card you're on. A separate app in its own package, made for Android TV and any Android box.",
+    "features": [
+      "8 cards per row, square cards with a large logo and the channel name on two lines",
+      "Tabs: All / Kids / Anime / Sports / Movies",
+      "The Movies tab opens your film library",
+      "Player with clear remote controls"
+    ],
+    "steps": [
+      "Install the Downloader app from the Google Play Store on your TV, type the link into it, download the file, and allow installing from unknown sources.",
+      "Or download the APK on your phone or computer, copy it to a USB stick, and open it with a file manager on the TV.",
+      "Or install it from the APKPure app on your TV once it's published there."
+    ],
+    "buttonLabel": "Download Hero TV"
+  },
+  "changelog": {
+    "intro": "The build you download here is the store build, and its versionCode is one below the owner build.",
+    "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
+    "mobile": [
+      {
+        "version": "v199",
+        "meta": "versionCode 190 · Current release",
+        "notes": "Google sign-in, the assistant inside the app, a Quran row with posters, and a cleaner, faster design"
+      },
+      {
+        "version": "v195",
+        "meta": "versionCode 186",
+        "notes": "The assistant inside the app, a Quran row with posters, and a cleaner, faster design"
+      },
+      {
+        "version": "v193",
+        "meta": "versionCode 184",
+        "notes": "Automatic updates: the app shows an update screen when a new build is out, downloads it and installs it in one tap"
+      },
+      {
+        "version": "v191",
+        "meta": "versionCode 182",
+        "notes": "A new Anime & Cartoons tab with every cartoon channel (186 channels), the new name in the header, tab and bottom bar, and filter chips inside the tab."
+      },
+      {
+        "version": "v189",
+        "meta": "versionCode 180",
+        "notes": "Anime now appears in four places (a tile on home, a row in channels, a row on home, a button in the bottom bar), and the kids' corner filter no longer affects the IPTV list."
+      },
+      {
+        "version": "v187",
+        "meta": "versionCode 178 · December 7, 2026",
+        "notes": "Kids' corner: episode rows keep the title in its own column, the date on its own line and a Play button in a separate column; kids' tiles now use a letter in the brand colour; and the kids grid is aligned. The tile row at the end of home now fits fully without clipping, home rows scale to the screen width, the cast device card has the right height, the IPTV header is back on top, and the add-playlist dialog is dark like the rest of the app."
+      },
+      {
+        "version": "v185",
+        "meta": "versionCode 176 · December 7, 2026",
+        "notes": "Anime is gone from the kids' corner entirely, and a filter now keeps any channel whose name or category mentions anime out of it, even when it comes from an IPTV playlist tagged as cartoons. The anime section with its two link rows is gone from the screen."
+      },
+      {
+        "version": "v183",
+        "meta": "versionCode 174 · December 7, 2026",
+        "notes": "Home rows now all fit the screen width without the last one clipping at the edge, and their font size scales with the number of rows."
+      },
+      {
+        "version": "v181",
+        "meta": "versionCode 172 · December 7, 2026",
+        "notes": "Kids' corner video rows fixed: the title sits in its own column on two lines followed by an ellipsis, the date on the line below, and the Play button in a separate column on the left instead of sitting on top of the text."
+      },
+      {
+        "version": "v173",
+        "meta": "versionCode 164 · December 7, 2026",
+        "notes": "Kids' cards now draw the first letter of the channel name in the brand colour, instead of showing an empty colour box when no logo is bundled."
+      },
+      {
+        "version": "v142",
+        "meta": "versionCode 133 · December 7, 2026",
+        "notes": "Crash fixes: an unhandled reference in the file server, the screen service now stops itself when data is missing instead of crashing, plus drag and caption fixes."
+      },
+      {
+        "version": "v101",
+        "meta": "versionCode 92 · December 7, 2026",
+        "notes": "First store build on the new package com.hero.tv, with the admin panel removed completely (no class, no manifest entry)."
+      }
+    ],
+    "tv": [
+      {
+        "version": "v2",
+        "meta": "versionCode 2 (1.1) · December 7, 2026",
+        "notes": "A grid of 8 cards per row with square cards, a large logo and the channel name on two lines, a Movies tab that opens the film library, a player screen with clear remote controls, and the official TV icon and banner."
+      },
+      {
+        "version": "v1",
+        "meta": "versionCode 1 (1.0) · December 7, 2026",
+        "notes": "The first TV app build: a home screen with a channel grid and remote-based focus, in its own package com.hero.tvapp."
+      }
+    ]
+  },
+  "footer": {
+    "lastUpdated": "December 8, 2026",
+    "privacyUrl": "https://sites.google.com/view/hero-tv-privacy-policy"
+  }
+}
