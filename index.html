@@ -19,6 +19,23 @@
 <style>
   .pitch{margin:16px 0 0;font-weight:600;font-size:15px;color:var(--ink);border-right:3px solid var(--red);padding:2px 10px 2px 0}
   #features,#mobile,#tv,#screens,#log{scroll-margin-top:84px}
+  #plans{scroll-margin-top:84px}
+  .plans{max-width:1080px;margin:56px auto;padding:0 18px}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:18px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px}
+  .plan h3{margin:0;font-size:17px}
+  .plan-price{margin:8px 0 2px;font-size:26px;font-weight:800;color:var(--ink)}
+  .plan-sub{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+  .plan-list{list-style:none;margin:0 0 16px;padding:0;font-size:14px;color:var(--ink-2);line-height:1.9;flex:1}
+  .plan-list li{position:relative;padding-right:18px}
+  .plan-list li::before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .plan-btn{display:block;text-align:center;padding:11px 14px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
+  .plan-btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .plan-featured{border-color:var(--red);box-shadow:0 0 0 1px rgba(225,29,46,.35),0 18px 44px -22px rgba(225,29,46,.6);transform:translateY(-4px)}
+  .plan-featured .plan-price{color:var(--red-2)}
+  .plan-featured .plan-btn{box-shadow:0 10px 26px -14px rgba(225,29,46,.9)}
+  .plan-note{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:14px}
+
   .feats{max-width:1080px;margin:56px auto;padding:0 18px}
   .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
   .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
@@ -37,6 +54,7 @@
   </a>
   <nav aria-label="أقسام الصفحة">
     <a href="#features">الميزات</a>
+    <a href="#plans">الباقات</a>
     <a href="#mobile">الموبايل</a>
     <a href="#tv">هيرو TV</a>
     <a href="#screens">الشاشات</a>
@@ -185,6 +203,58 @@
     </div>
   </section>
 
+  <section id="plans" class="plans">
+    <h2>الباقات</h2>
+    <div class="plan-grid">
+      <article class="plan">
+        <h3>المجاني</h3>
+        <p class="plan-price">مجانًا</p>
+        <p class="plan-sub">كل المحتوى، بإعلانات</p>
+        <ul class="plan-list">
+          <li>كل المحتوى</li>
+          <li>بإعلانات</li>
+        </ul>
+        <a class="plan-btn plan-btn-ghost" href="#mobile">نزّل التطبيق</a>
+      </article>
+      <article class="plan">
+        <h3>شهري</h3>
+        <p class="plan-price">١٠٠ جنيه</p>
+        <p class="plan-sub">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li>من غير إعلانات</li>
+          <li>٥ بروفايلات</li>
+          <li>تليفون وتلفزيون</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="شهري">اشترك</button>
+      </article>
+      <article class="plan plan-featured">
+        <h3>سنوي</h3>
+        <p class="plan-price">٥٠٠ جنيه</p>
+        <p class="plan-sub">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li>من غير إعلانات</li>
+          <li>٥ بروفايلات</li>
+          <li>تليفون وتلفزيون</li>
+          <li>أوفر من الشهري على السنة</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="سنوي">اشترك</button>
+      </article>
+      <article class="plan">
+        <h3>مدى الحياة</h3>
+        <p class="plan-price">٩٠٠ جنيه</p>
+        <p class="plan-sub">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li>من غير إعلانات</li>
+          <li>٥ بروفايلات</li>
+          <li>تليفون وتلفزيون</li>
+          <li>دفعة واحدة، من غير تجديد</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة">اشترك</button>
+      </article>
+    </div>
+    <p class="plan-note" id="plans-note" role="status" hidden>الدفع قريب — بنجهّز طريقة الدفع، وهنعلن هنا أول ما تتوفر.</p>
+  </section>
+
   <section id="log" class="log">
     <h2>سجل الإصدارات</h2>
     <p class="body" id="log-intro">النسخة اللي بتتحمّل من هنا هي نسخة المتجر، والـversionCode بتاعها أقل بواحد من نسخة المالك.</p>
@@ -260,6 +330,16 @@
   <p class="tiny" id="last-updated">آخر تحديث للصفحة: ٨ ديسمبر ٢٠٢٦</p>
 </footer>
 
+<script>
+(function(){
+  var note = document.getElementById("plans-note");
+  document.querySelectorAll(".js-subscribe").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (note) { note.hidden = false; note.scrollIntoView({block: "nearest", behavior: "smooth"}); }
+    });
+  });
+})();
+</script>
 <script src="app.js" defer></script>
 </body>
 </html>
