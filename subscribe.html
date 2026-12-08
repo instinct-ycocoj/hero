@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشترك في هيرو — الدفع باتصالات كاش</title>
+<meta name="description" content="اشترك في هيرو: اختار الباقة، حوّل المبلغ على اتصالات كاش، وابعت بياناتك. التفعيل يدوي خلال 24 ساعة.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .sub { max-width: 760px; margin: 0 auto; padding: 28px 18px 12px; }
+  .sub h1 { font-size: 34px; }
+  .sub .lede { margin: 10px 0 6px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 13px; text-decoration: none; margin-bottom: 18px; }
+  .back:hover { color: var(--ink); }
+
+  .pick { display: grid; gap: 10px; margin: 22px 0 6px; }
+  .pick label {
+    position: relative;
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    padding: 16px 16px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pick label:hover { border-color: #34343d; }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick label.on::after {
+    content: "✓"; position: absolute; top: -9px; inset-inline-start: 14px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(225,29,46,.5);
+  }
+  .pick-text { min-width: 0; }
+  .pick-name { font-weight: 800; font-size: 16px; color: var(--ink); }
+  .pick-note { font-size: 13px; color: var(--ink-2); margin: 2px 0 0; }
+  .pick-price { font-weight: 800; font-size: 18px; white-space: nowrap; text-align: left; }
+  .pick input:checked ~ .pick-price { color: var(--red-2); }
+  label.on { border-color: var(--red); box-shadow: 0 0 0 1px rgba(225,29,46,.35); }
+
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; margin: 18px 0; }
+  .box h2 { font-size: 18px; margin: 0 0 4px; }
+  .box .tiny { margin: 0; }
+
+  .wallet { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 4px; padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+  .wallet .num { font-size: 24px; font-weight: 800; letter-spacing: .5px; direction: ltr; }
+  .wallet .who { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .amount { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+  .amount b { font-size: 30px; font-weight: 800; }
+  .amount span { color: var(--ink-2); font-size: 14px; }
+
+  .copy { min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid #2e2e37; background: #1b1b21; color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .copy.ok { border-color: rgba(46,160,67,.6); color: #9ae6a8; }
+
+  form { display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .field .hint { font-size: 12.5px; color: var(--ink-2); margin: 0; }
+  input[type=text], input[type=tel], input[type=datetime-local] {
+    width: 100%; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+    background: #0e0e12; border: 1px solid #2b2b34; color: var(--ink);
+    font: inherit; font-size: 16px;
+  }
+  input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,29,46,.18); }
+  input[type=datetime-local] { direction: ltr; text-align: right; }
+  .file-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 16px; border-radius: 12px; border: 1px dashed #3a3a44; background: #0e0e12; color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+  .file-btn:hover { border-color: var(--red); }
+  .thumb { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .thumb[hidden] { display: none; }
+  .thumb img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+  .thumb p { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .err { color: #ff8d99; font-size: 13.5px; margin: 0; min-height: 18px; }
+  .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .go { min-height: 54px; font-size: 17px; }
+  .go[disabled] { opacity: .65; cursor: progress; }
+  .fine { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 0; }
+  .privacy { line-height: 1.9; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 12px; }
+  .privacy a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .free-note { margin: 16px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .free-note a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="index.html">
+    <img src="icon-mobile.png" width="32" height="32" alt="">
+    <span>هيرو</span>
+  </a>
+  <nav aria-label="روابط">
+    <a href="index.html">الرئيسية</a>
+    <a href="index.html#plans">الباقات</a>
+    <a href="index.html#mobile">التحميل</a>
+  </nav>
+</header>
+
+<main class="sub">
+  <a class="back" href="index.html">← رجوع للرئيسية</a>
+  <h1>اشترك في هيرو</h1>
+  <p class="lede">اختار الباقة، حوّل المبلغ على اتصالات كاش، وابعت بياناتك هنا. محمد بيراجع التحويل ويفعّل اشتراكك خلال 24 ساعة.</p>
+
+  <div class="pick" id="pick" role="radiogroup" aria-label="اختار الباقة">
+    <label data-plan="شهري">
+      <input type="radio" name="plan" value="شهري">
+      <span class="pick-text">
+        <span class="pick-name">شهري</span>
+        <p class="pick-note">30 يوم · من غير إعلانات · 5 بروفايلات · موبايل وتلفزيون</p>
+      </span>
+      <span class="pick-price">100 جنيه</span>
+    </label>
+    <label data-plan="سنوي">
+      <input type="radio" name="plan" value="سنوي">
+      <span class="pick-text">
+        <span class="pick-name">سنوي</span>
+        <p class="pick-note">365 يوم · من غير إعلانات · 5 بروفايلات · موبايل وتلفزيون</p>
+      </span>
+      <span class="pick-price">500 جنيه</span>
+    </label>
+    <label data-plan="مدى الحياة">
+      <input type="radio" name="plan" value="مدى الحياة">
+      <span class="pick-text">
+        <span class="pick-name">مدى الحياة</span>
+        <p class="pick-note">دفعة واحدة · من غير إعلانات · 5 بروفايلات · موبايل وتلفزيون</p>
+      </span>
+      <span class="pick-price">900 جنيه</span>
+    </label>
+  </div>
+  <p class="free-note">الباقة المجانية مش محتاجة اشتراك: <a href="index.html#mobile">نزّل التطبيق</a> واستخدمه على طول.</p>
+
+  <section class="box" id="paybox">
+    <h2>١. حوّل المبلغ</h2>
+    <p class="tiny">من تطبيق اتصالات كاش، أو من الكود <bdi>*777*1#</bdi>. حوّل المبلغ بالظبط، رسوم التحويل على المُحوِّل.</p>
+    <div class="wallet">
+      <div>
+        <div class="num" id="wallet-num">01158556046</div>
+        <div class="who" id="wallet-who">اتصالات كاش</div>
+      </div>
+      <button type="button" class="copy" id="copy-btn">انسخ الرقم</button>
+    </div>
+    <div class="amount">
+      <b id="pay-amount">—</b>
+      <span id="pay-plan">اختار الباقة الأول</span>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>٢. ابعت بياناتك</h2>
+    <p class="tiny">الاسم والرقم ورقم عملية التحويل إجباريين. صورة الإيصال اختيارية، والدليل اللي بنعتمد عليه هو كشف المحفظة.</p>
+
+    <form id="sub-form" method="post" action="" novalidate>
+      <input type="hidden" name="action" value="subscribe">
+      <input type="hidden" name="plan" id="f-plan" value="">
+      <input type="hidden" name="page_time" id="f-time" value="">
+      <input type="hidden" name="receipt_b64" id="f-receipt" value="">
+      <input type="hidden" name="receipt_type" id="f-receipt-type" value="">
+      <div class="hp" aria-hidden="true">
+        <label>موقعك<input type="text" name="hero_extra" id="f-extra" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="field">
+        <label for="f-name">الاسم</label>
+        <input type="text" id="f-name" name="name" autocomplete="name" placeholder="اسمك زي ما هو في المحفظة أو قريب منه">
+      </div>
+
+      <div class="field">
+        <label for="f-phone">رقم الموبايل اللي هيتفعّل عليه الاشتراك</label>
+        <input type="tel" id="f-phone" name="phone" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <p class="hint">11 رقم. الكود هيوصلك على واتساب على الرقم ده.</p>
+      </div>
+
+      <div class="field">
+        <label for="f-ref">رقم عملية التحويل</label>
+        <input type="text" id="f-ref" name="ref" inputmode="numeric" autocomplete="off" placeholder="الرقم اللي ظهر في رسالة التحويل">
+        <p class="hint">تلاقيه في رسالة اتصالات كاش أو في كشف العمليات.</p>
+      </div>
+
+      <div class="field">
+        <label for="f-when">وقت التحويل</label>
+        <input type="datetime-local" id="f-when" name="transfer_time">
+        <p class="hint">لو مش متأكد، سيبها زي ما هي.</p>
+      </div>
+
+      <div class="field">
+        <label for="f-img">صورة الإيصال (اختياري)</label>
+        <input type="file" id="f-img" accept="image/*" hidden>
+        <label class="file-btn" for="f-img" id="img-label">اختار صورة الإيصال</label>
+        <div class="thumb" id="thumb" hidden>
+          <img id="thumb-img" alt="">
+          <p id="thumb-note"></p>
+        </div>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+
+      <button type="submit" class="btn btn-red btn-wide go" id="go">ابعت الطلب</button>
+      <p class="fine">مفيش تفعيل تلقائي. محمد بيراجع التحويل في محفظته الأول، وبعدها بيبعتلك كود التفعيل على واتساب.</p>
+      <p class="fine privacy" id="privacy">بإرسالك الطلب، أنت موافق إننا نحفظ اسمك ورقم موبايلك ورقم عملية التحويل وصورة الإيصال (لو بعتّها) عشان نراجع التحويل ونفعّل اشتراكك. البيانات دي بيشوفها مالك التطبيق بس، وبتتحفظ 12 شهر بعد آخر تفعيل، وصورة الإيصال بتتمسح بعد 90 يوم من التأكيد. مش بنبيعها ولا بنشاركها مع حد. <a href="https://sites.google.com/view/hero-tv-privacy-policy" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>
+    </form>
+    <iframe name="hero-sub-sink" id="hero-sub-sink" hidden title="submission"></iframe>
+    <p class="fine" id="sent-ok" hidden style="color:#63d68a;font-weight:700">تم إرسال طلبك ✓. محمد هيراجع التحويل في محفظته ويبعتلك كود التفعيل على واتساب.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>هيرو · تطبيق أندرويد للقنوات والكاست</p>
+  <p><a href="index.html">الرئيسية</a> · <a href="https://sites.google.com/view/hero-tv-privacy-policy" target="_blank" rel="noopener">سياسة الخصوصية</a></p>
+</footer>
+
+<script>
+/* ====== الإعدادات: عدّل هنا وبس ====== */
+var HERO_SUB = {
+  // رابط الـWeb App بعد النشر (Apps Script → Deploy → Web app → /exec)
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbxX1WjOoiBSkWKfHfU5Ncr29QcI6Q22zTavaD0iMVOhHyUsdk25XwlK3X2VPP2ms0Qi/exec',
+  walletNumber: '01158556046',
+  // اسم صاحب المحفظة زي ما هو مسجل في اتصالات كاش
+  walletName: 'Mohamed hosny',
+  plans: {
+    'شهري': 100,
+    'سنوي': 500,
+    'مدى الحياة': 900
+  },
+  maxReceiptBytes: 1400000
+};
+/* ==================================== */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('sub-form');
+  var radios = document.querySelectorAll('input[name=plan]');
+  var err = $('err');
+  var go = $('go');
+
+  $('f-time').value = String(Date.now());
+  $('wallet-num').textContent = HERO_SUB.walletNumber;
+  if (HERO_SUB.walletName) $('wallet-who').textContent = 'باسم: ' + HERO_SUB.walletName;
+  if (HERO_SUB.scriptUrl) form.setAttribute('action', HERO_SUB.scriptUrl);
+  form.setAttribute('target', 'hero-sub-sink');
+
+  var now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  $('f-when').value = now.toISOString().slice(0, 16);
+
+  function selectPlan(name) {
+    if (!name || !HERO_SUB.plans[name]) return;
+    radios.forEach(function (r) { r.checked = (r.value === name); });
+    paint();
+  }
+
+  function currentPlan() {
+    var v = '';
+    radios.forEach(function (r) { if (r.checked) v = r.value; });
+    return v;
+  }
+
+  function paint() {
+    var name = currentPlan();
+    document.querySelectorAll('.pick label').forEach(function (l) {
+      l.classList.toggle('on', l.getAttribute('data-plan') === name);
+    });
+    $('f-plan').value = name;
+    if (name) {
+      $('pay-amount').textContent = HERO_SUB.plans[name] + ' جنيه';
+      $('pay-plan').textContent = 'باقة ' + name;
+    } else {
+      $('pay-amount').textContent = '—';
+      $('pay-plan').textContent = 'اختار الباقة الأول';
+    }
+  }
+
+  radios.forEach(function (r) { r.addEventListener('change', paint); });
+
+  var want = new URLSearchParams(location.search).get('plan') || '';
+  var map = { monthly: 'شهري', yearly: 'سنوي', lifetime: 'مدى الحياة' };
+  selectPlan(map[want] || want);
+  if (!currentPlan()) {
+    var first = document.querySelector('input[name=plan]');
+    if (first) { first.checked = true; }
+    paint();
+  }
+
+  $('copy-btn').addEventListener('click', function () {
+    var btn = this;
+    var done = function () {
+      btn.textContent = 'اتنسخ ✓';
+      btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = 'انسخ الرقم'; btn.classList.remove('ok'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(HERO_SUB.walletNumber).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = HERO_SUB.walletNumber;
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { err.textContent = 'انسخ الرقم من فوق بإيدك.'; }
+      document.body.removeChild(t);
+    }
+  });
+
+  $('f-img').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    $('thumb').hidden = true;
+    $('f-receipt').value = '';
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { err.textContent = 'الملف لازم يكون صورة.'; return; }
+    compress(file, function (b64, type, kb) {
+      if (!b64) { err.textContent = 'مقدرناش نقرا الصورة. جرّب صورة تانية.'; return; }
+      $('f-receipt').value = b64;
+      $('f-receipt-type').value = type;
+      $('thumb-img').src = 'data:' + type + ';base64,' + b64;
+      $('thumb-note').textContent = 'الصورة اتجهزت (' + kb + ' كيلوبايت)';
+      $('thumb').hidden = false;
+      $('img-label').textContent = 'غيّر الصورة';
+      err.textContent = '';
+    });
+  });
+
+  function compress(file, cb) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1400;
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas');
+      c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var q = 0.72, data = c.toDataURL('image/jpeg', q);
+      var tries = 0;
+      while (data.length * 0.75 > HERO_SUB.maxReceiptBytes && tries < 4) {
+        q -= 0.15; tries++;
+        data = c.toDataURL('image/jpeg', Math.max(0.3, q));
+      }
+      URL.revokeObjectURL(url);
+      var b64 = data.split(',')[1] || '';
+      var bytes = b64.length * 0.75;
+      if (bytes > HERO_SUB.maxReceiptBytes) { cb('', '', 0); return; }
+      cb(b64, 'image/jpeg', Math.round(bytes / 1024));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb('', '', 0); };
+    img.src = url;
+  }
+
+  form.addEventListener('submit', function (e) {
+    err.textContent = '';
+    var plan = currentPlan();
+    var name = $('f-name').value.trim();
+    var phone = $('f-phone').value.replace(/[^0-9]/g, '');
+    var ref = $('f-ref').value.trim();
+
+    if (!plan) { err.textContent = 'اختار الباقة الأول.'; e.preventDefault(); return; }
+    if (name.length < 3) { err.textContent = 'اكتب اسمك.'; e.preventDefault(); return; }
+    if (!/^01[0125][0-9]{8}$/.test(phone)) { err.textContent = 'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.'; e.preventDefault(); return; }
+    if (ref.length < 4) { err.textContent = 'اكتب رقم عملية التحويل زي ما هو في الرسالة.'; e.preventDefault(); return; }
+
+    $('f-phone').value = phone;
+
+    if (!HERO_SUB.scriptUrl) {
+      err.textContent = 'الدفع لسه مش متفعّل على الموقع. كلّمنا على واتساب وهنفعّلك بإيدينا.';
+      e.preventDefault();
+      return;
+    }
+    sent = true;
+    go.disabled = true;
+    go.textContent = 'بيتبعت…';
+  });
+
+  var sent = false;
+  $('hero-sub-sink').addEventListener('load', function () {
+    if (!sent) return;
+    go.textContent = 'اتبعت ✓';
+    err.textContent = '';
+    var ok = $('sent-ok');
+    if (ok) { ok.hidden = false; ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  });
+})();
+</script>
+</body>
+</html>
