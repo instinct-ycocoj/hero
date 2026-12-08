@@ -1,12 +1,12 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting to the big screen, plus a dedicated Android TV build. Latest release v199 for mobile and v2 for Hero TV.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting to the big screen, plus a dedicated Android TV build. Latest release v218.0 for mobile and v2 for Hero TV.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v199",
-    "versionCode": "190",
-    "downloadUrl": "https://github.com/instinct-ycocoj/hero/releases/download/v190/Hero-v190.apk",
+    "version": "v218.0",
+    "versionCode": "209",
+    "downloadUrl": "https://drive.google.com/file/d/1LpTtLdhrGKV73v1mZ6nhlRu22JWpysSH/view?usp=sharing",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
       "Free IPTV channels by country and category, plus any M3U playlist you add yourself",
@@ -47,8 +47,13 @@
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v218.0",
+        "meta": "versionCode 209 · 22.1 MB · current release",
+        "notes": "Full English translation, a new channel sources list, a subscription activation screen, and fixes"
+      },
+      {
         "version": "v199",
-        "meta": "versionCode 190 · Current release",
+        "meta": "versionCode 190",
         "notes": "Google sign-in, the assistant inside the app, a Quran row with posters, and a cleaner, faster design"
       },
       {
