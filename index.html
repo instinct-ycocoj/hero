@@ -664,7 +664,9 @@
     document.querySelector('#asst #asst-prov option[value=openai]').textContent = t('o');
     var p = get('prov') || 'gemini';
     el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
-    if (!el('asst-body').childElementCount) bubble('bot', t('hello'));
+    var body = el('asst-body');
+    if (!body.childElementCount) bubble('bot', t('hello'));
+    else if (!hist.length && body.childElementCount === 1) body.firstChild.textContent = t('hello');
   }
   function get(k) { try { return localStorage.getItem(LS[k]); } catch (e) { return null; } }
   function set(k, v) { try { if (v) localStorage.setItem(LS[k], v); else localStorage.removeItem(LS[k]); } catch (e) {} }
