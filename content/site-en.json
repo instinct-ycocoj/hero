@@ -1,12 +1,12 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting to the big screen, plus a dedicated Android TV build. Latest release v228.0 for mobile and v2 for Hero TV.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting to the big screen, plus a dedicated Android TV build. Latest release v230.0 for mobile and v2 for Hero TV.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v228.0",
-    "versionCode": "219",
-    "downloadUrl": "https://drive.google.com/file/d/1rZPtdSsWdSnppKTZEqcXQbPIm3NUsiJz/view?usp=drivesdk",
+    "version": "v230.0",
+    "versionCode": "221",
+    "downloadUrl": "https://drive.google.com/file/d/18hw47NMK5SXDNewTzl6qjqzKGP2KCABN/view?usp=drivesdk",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
       "Free IPTV channels by country and category, plus any M3U playlist you add yourself",
@@ -47,8 +47,8 @@
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
-        "version": "v228.0",
-        "meta": "versionCode 219 · 21.7 MB · release v228.0",
+        "version": "v230.0",
+        "meta": "versionCode 221 · 21.7 MB · release v230.0",
         "notes": "New men's section, analytics removed from the app, and Latin and Arabic card names no longer run together"
       },
       {
