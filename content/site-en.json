@@ -1,12 +1,12 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v238.0, prepared store build v237.0 (not on Google Play), and TV 1.3.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v242.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v238.0",
-    "versionCode": "229",
-    "downloadUrl": "https://drive.google.com/file/d/15xXBgkuTmeKxTcSqqN5Kj_6jgzggGofN/view",
+    "version": "v242.0",
+    "versionCode": "233",
+    "downloadUrl": "https://drive.google.com/file/d/1ZG4kSz49ngh4Uj8_8nB5gfM-Mt6I_7Gs/view",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
       "Free IPTV channels by country and category, plus any M3U playlist you add yourself",
@@ -24,10 +24,10 @@
     "buttonLabel": "Download Hero for mobile"
   },
   "tv": {
-    "version": "v1.3",
+    "version": "v1.5",
     "date": "December 9, 2026",
-    "versionCode": "4",
-    "downloadUrl": "https://drive.google.com/file/d/17WT4JoLhtvcZlvSB6SQPdv96p5EPDS1m/view",
+    "versionCode": "6",
+    "downloadUrl": "https://drive.google.com/file/d/1Z5UKw56ZkDiKRbuXl4qqwI-t9GvlEN9H/view",
     "body": "A build made for the big screen: a channel grid, remote-first navigation and a red ring on the card you're on. A separate app in its own package, made for Android TV and any Android box.",
     "features": [
       "8 cards per row, square cards with a large logo and the channel name on two lines",
@@ -42,12 +42,12 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v237.0 (versionCode 228), and the mobile build is v238.0 (versionCode 229). The store build is not on Google Play.",
+    "intro": "The prepared store build is v242.0 (versionCode 233), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
-        "version": "v238.0",
-        "meta": "versionCode 229 · current release",
+        "version": "v242.0",
+        "meta": "versionCode 233 · current release",
         "notes": "New podcast sections for men, women, kids and comedy, plus live-stream caption fixes and duplicate-channel cleanup."
       },
       {
@@ -133,8 +133,8 @@
     ],
     "tv": [
       {
-        "version": "v1.3",
-        "meta": "versionCode 4 · current release",
+        "version": "v1.5",
+        "meta": "versionCode 6 · current release",
         "notes": "A grid of 8 cards per row with square cards, a large logo and the channel name on two lines, a Movies tab that opens the film library, a player screen with clear remote controls, and the official TV icon and banner."
       },
       {
