@@ -613,6 +613,7 @@
 (function () {
   'use strict';
   var LS = { prov: 'hero-asst-provider', key: 'hero-asst-key', model: 'hero-asst-model' };
+  var WORKER = 'https://hero-assistant.hosneyface.workers.dev/';
   var SYS = [
     'إنت مساعد موقع تطبيق هيرو (Hero). هيرو تطبيق IPTV عربي للأندرويد والتلفزيون: بيشغّل قنواتك ومسلسلاتك وأفلامك من لينك M3U أو سيرفر Xtream، وفيه كاست على الشاشة (DLNA).',
     'الموقع: https://instinct-ycocoj.github.io/hero/ — التحميل من قسم الإصدارات، وفيه قسم «شرح IPTV» بالخطوات والصور.',
@@ -624,14 +625,20 @@
     ar: { fab: 'مساعد هيرو', title: 'مساعد هيرو', ph: 'اكتب سؤالك…', send: 'إرسال', set: 'إعدادات',
       prov: 'المزوّد', g: 'Gemini (الافتراضي)', o: 'ChatGPT (OpenAI)',
       key: 'مفتاح API بتاعك', model: 'الموديل (سيبه فاضي = تلقائي)',
-      note: 'المفتاح بيتخزن في المتصفح بس (localStorage) ومش بيتبعت لسيرفر الموقع. بيتستخدم مباشرة مع المزوّد اللي اخترته. لو مسحت بيانات المتصفح هتحتاج تدخله تاني.',
-      save: 'حفظ', saved: 'محفوظ ✓', clear: 'مسح المفتاح', needKey: 'افتح الإعدادات وحط مفتاح API الأول.',
+      note: 'Gemini شغال جاهز من غير أي مفتاح. الخانة دي لمفتاحك إنت لو عايز تجرب ChatGPT (OpenAI) — بيتخزن في المتصفح بس ومش بيتبعت لسيرفر الموقع.',
+      save: 'حفظ', saved: 'محفوظ ✓', clear: 'مسح المفتاح', needKey: 'افتح الإعدادات وحط مفتاح OpenAI الأول.',
+      fail: 'معلش، مش قادر أرد دلوقتي. جرّب تاني بعد شوية.',
+      quota: 'المساعد مشغول شوية دلوقتي. جرّب تاني بعد دقيقة.',
+      bad: 'حصلت مشكلة في الطلب. جرّب تصيغ السؤال تاني.',
       hello: 'أهلاً! أنا مساعد هيرو. اسألني عن التطبيق أو إزاي تضيف قائمتك.', wait: 'بيفكر…', newc: 'محادثة جديدة' },
     en: { fab: 'Hero assistant', title: 'Hero assistant', ph: 'Ask a question…', send: 'Send', set: 'Settings',
       prov: 'Provider', g: 'Gemini (default)', o: 'ChatGPT (OpenAI)',
       key: 'Your API key', model: 'Model (leave empty = auto)',
-      note: 'The key is stored in this browser only (localStorage) and is never sent to the site server. It is used directly with the provider you pick. Clearing browser data means entering it again.',
-      save: 'Save', saved: 'Saved ✓', clear: 'Remove key', needKey: 'Open settings and add your API key first.',
+      note: 'Gemini works out of the box, no key needed. This field is for your own key only if you want to try ChatGPT (OpenAI); it stays in this browser and is never sent to the site server.',
+      save: 'Save', saved: 'Saved ✓', clear: 'Remove key', needKey: 'Open settings and add your OpenAI key first.',
+      fail: 'Sorry, I cannot answer right now. Please try again in a moment.',
+      quota: 'The assistant is busy right now. Please try again in a minute.',
+      bad: 'Something went wrong with that request. Try asking it another way.',
       hello: 'Hi! I am the Hero assistant. Ask me about the app or how to add your list.', wait: 'Thinking…', newc: 'New chat' }
   };
   var hist = [], busy = false;
@@ -745,21 +752,18 @@
         });
       });
     }
-    return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(mdl || 'gemini-2.0-flash') + ':generateContent?key=' + encodeURIComponent(key), {
+    return fetch(WORKER, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYS }] },
-        contents: msgs.map(function (m) {
-          return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] };
-        }),
-        generationConfig: { temperature: 0.4 }
+        messages: msgs.map(function (m) {
+          return { role: m.role === 'assistant' ? 'assistant' : 'user', text: m.text };
+        })
       })
     }).then(function (r) {
-      return r.json().then(function (d) {
-        if (!r.ok) throw new Error((d.error && d.error.message) || ('HTTP ' + r.status));
-        var c = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
-        return c.map(function (p) { return p.text || ''; }).join('').trim();
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d || !d.reply) { var e2 = new Error('http'); e2.code = r.status; throw e2; }
+        return String(d.reply).trim();
       });
     });
   }
@@ -769,17 +773,17 @@
     var box = el('asst-in');
     var text = (box.value || '').trim();
     if (!text) return;
-    if (!apiKey()) { bubble('err', t('needKey')); openSet(); return; }
+    if (provider() === 'openai' && !apiKey()) { bubble('err', t('needKey')); openSet(); return; }
     box.value = '';
     bubble('me', text);
     hist.push({ role: 'user', text: text });
     var wait = bubble('bot', t('wait'));
     busy = true; el('asst-send').disabled = true;
     var prov = provider(), key = apiKey(), mdl = model();
-    var go = mdl ? Promise.resolve(mdl) : resolveModel(prov, key).then(function (m) {
+    var go = (prov === 'openai' && !mdl) ? resolveModel(prov, key).then(function (m) {
       if (m) set('model', m);
       return m;
-    }).catch(function () { return ''; });
+    }).catch(function () { return ''; }) : Promise.resolve(mdl);
     go.then(function (m) { return ask(prov, key, m, hist); }).then(function (out) {
       wait.remove();
       if (!out) out = '(empty reply)';
@@ -787,7 +791,11 @@
       bubble('bot', out);
     }).catch(function (e) {
       wait.remove();
-      bubble('err', String((e && e.message) || e));
+      var c = e && e.code;
+      var msg = t('fail');
+      if (c === 429 || c === 403) msg = t('quota');
+      else if (c === 400 || c === 401 || c === 404) msg = t('bad');
+      bubble('err', msg + (c ? ' (' + c + ')' : ''));
     }).then(function () { busy = false; el('asst-send').disabled = false; });
   }
 
@@ -808,7 +816,7 @@
     el('asst-key').value = '';
     el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
     el('asst-ok').textContent = t('saved');
-    if (!m && apiKey()) {
+    if (!m && p === 'openai' && apiKey()) {
       resolveModel(p, apiKey()).then(function (r) {
         if (r) { set('model', r); el('asst-model').value = r; }
       }).catch(function () {});
