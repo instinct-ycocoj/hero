@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أخطاء المشاريع — هيرو</title>
+<meta name="description" content="أداة تتبع أخطاء كل المشاريع: الخطورة، الحالة، تاريخ الاكتشاف، ومين بيصلحه.">
+<meta name="theme-color" content="#08080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080a;
+    --panel: #121216;
+    --panel-2: #17171c;
+    --line: #26262d;
+    --ink: #f6f6f7;
+    --ink-2: #a3a3ad;
+    --red: #e11d2e;
+    --red-2: #ff2f45;
+    --amber: #ffb020;
+    --green: #63d68a;
+    --grey: #8b8b96;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    padding-bottom: 48px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* header */
+  .head {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #0d0d10 0%, var(--bg) 100%);
+  }
+  .head-in {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 16px 16px;
+  }
+  .logo {
+    width: 38px; height: 38px; border-radius: 11px; flex: 0 0 auto;
+    background: radial-gradient(circle at 30% 25%, #ff4256, var(--red) 70%);
+    box-shadow: 0 0 0 1px #3a1116, 0 6px 18px rgba(225,29,46,.28);
+    display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 17px;
+  }
+  .head h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.3px; }
+  .head p { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+  /* stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    padding: 16px 0 6px;
+  }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .stat span { font-size: 12.5px; color: var(--ink-2); }
+  .stat.open b { color: var(--red-2); }
+  .stat.prog b { color: var(--amber); }
+  .stat.fixed b { color: var(--green); }
+
+  /* toolbar */
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 0 4px; }
+  .search {
+    flex: 1 1 220px; display: flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 12px; min-height: 46px;
+  }
+  .search input {
+    flex: 1; background: none; border: 0; outline: none; padding: 11px 0; min-width: 0;
+  }
+  .search input::placeholder { color: #6f6f7a; }
+  select.filter {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 12px; min-height: 46px; outline: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+    background-position: calc(0% + 14px) 21px, calc(0% + 19px) 21px;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+    padding-left: 32px;
+  }
+  .btn {
+    border: 1px solid var(--red); background: var(--red); color: #fff;
+    border-radius: 12px; padding: 11px 18px; font-weight: 700; min-height: 46px;
+  }
+  .btn:hover { background: var(--red-2); border-color: var(--red-2); }
+  .btn.ghost {
+    background: transparent; border-color: var(--line); color: var(--ink);
+    font-weight: 600;
+  }
+  .btn.ghost:hover { border-color: #4a4a55; background: var(--panel-2); }
+
+  /* list */
+  .list { display: grid; gap: 12px; padding-top: 14px; }
+  @media (min-width: 780px) { .list { grid-template-columns: 1fr 1fr; } }
+  .bug {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 9px;
+    border-inline-start: 3px solid var(--sev, var(--line));
+    cursor: pointer; text-align: start; width: 100%; color: inherit; font: inherit;
+  }
+  .bug:hover { border-color: #4a4a55; background: var(--panel-2); }
+  .bug:focus-visible { outline: 2px solid var(--red-2); outline-offset: 2px; }
+  .bug.fixed { opacity: .62; }
+  .bug.fixed .bug-title { text-decoration: line-through; text-decoration-color: #55555f; }
+  .bug-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .proj {
+    font-size: 12.5px; color: var(--ink-2); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+  }
+  .sev {
+    font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px;
+    border: 1px solid currentColor;
+  }
+  .sev.high { color: var(--red-2); background: rgba(255,47,69,.10); }
+  .sev.mid { color: var(--amber); background: rgba(255,176,32,.10); }
+  .sev.low { color: var(--grey); background: rgba(139,139,150,.10); }
+  .bug-title { font-weight: 600; font-size: 16px; line-height: 1.6; margin: 0; }
+  .bug-meta {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--ink-2);
+    border-top: 1px solid var(--line); padding-top: 9px;
+  }
+  .st { font-weight: 700; }
+  .st.open { color: var(--red-2); }
+  .st.progress { color: var(--amber); }
+  .st.fixed { color: var(--green); }
+  .bug-acts { display: flex; gap: 6px; margin-inline-start: auto; }
+  .icon-btn {
+    background: none; border: 1px solid var(--line); color: var(--ink-2);
+    border-radius: 9px; padding: 4px 10px; font-size: 12.5px; line-height: 1.6;
+  }
+  .icon-btn:hover { color: var(--ink); border-color: #4a4a55; }
+  .icon-btn.del:hover { color: var(--red-2); border-color: var(--red); }
+  .empty {
+    text-align: center; color: var(--ink-2); padding: 42px 16px;
+    border: 1px dashed var(--line); border-radius: var(--radius); font-size: 14px;
+  }
+  .foot {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding-top: 18px; font-size: 12.5px; color: var(--ink-2);
+  }
+  .foot .grow { flex: 1 1 200px; }
+
+  /* dialog */
+  dialog {
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    border-radius: 16px; padding: 0; width: min(560px, calc(100% - 24px));
+    max-height: 92vh; overflow: auto;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  .dlg-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 18px 12px; border-bottom: 1px solid var(--line);
+  }
+  .dlg-head h2 { font-size: 18px; font-weight: 800; margin: 0; }
+  .dlg-body { padding: 14px 18px 4px; display: grid; gap: 12px; }
+  .dlg-foot {
+    display: flex; gap: 10px; padding: 14px 18px 18px;
+  }
+  .field { display: grid; gap: 5px; }
+  .field label { font-size: 12.5px; color: var(--ink-2); }
+  .field input, .field select, .field textarea {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; outline: none; width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); }
+  .field textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
+  .row2 { display: grid; gap: 12px; }
+  @media (min-width: 520px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .hint { font-size: 12px; color: #6f6f7a; }
+  .err { color: var(--red-2); font-size: 12.5px; display: none; }
+  .err.on { display: block; }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap head-in">
+    <div class="logo" aria-hidden="true">أ</div>
+    <div>
+      <h1>أخطاء المشاريع</h1>
+      <p>خطورة، حالة، تاريخ، ومين بيصلحه — في مكان واحد</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="ملخص">
+    <div class="stat open"><b id="cOpen">0</b><span>مفتوح</span></div>
+    <div class="stat prog"><b id="cProg">0</b><span>جاري</span></div>
+    <div class="stat fixed"><b id="cFixed">0</b><span>اتصلح</span></div>
+  </section>
+
+  <section class="bar" aria-label="بحث وفلترة">
+    <div class="search">
+      <input id="q" type="search" placeholder="ابحث في الخطأ أو المشروع أو اللي بيصلحه" aria-label="بحث">
+    </div>
+    <select id="fProj" class="filter" aria-label="فلترة بالمشروع"></select>
+    <select id="fSev" class="filter" aria-label="فلترة بالخطورة">
+      <option value="">كل الخطورة</option>
+      <option value="high">عالية</option>
+      <option value="mid">متوسطة</option>
+      <option value="low">منخفضة</option>
+    </select>
+    <select id="fStatus" class="filter" aria-label="فلترة بالحالة">
+      <option value="">كل الحالات</option>
+      <option value="open">مفتوح</option>
+      <option value="progress">جاري</option>
+      <option value="fixed">اتصلح</option>
+    </select>
+    <button class="btn" id="addBtn" type="button">+ خطأ جديد</button>
+  </section>
+
+  <section class="list" id="list" aria-live="polite"></section>
+
+  <div class="foot">
+    <span class="grow">اضغط على أي خطأ عشان تعدّله. البيانات محفوظة في المتصفح على الجهاز ده بس (localStorage)، فلو فتحت الصفحة من جهاز تاني هتلاقيها فاضية — خد نسخة احتياطية.</span>
+    <button class="btn ghost" id="expBtn" type="button">تصدير نسخة</button>
+    <button class="btn ghost" id="impBtn" type="button">استيراد</button>
+    <input id="impFile" type="file" accept="application/json,.json" hidden>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" method="dialog">
+    <div class="dlg-head">
+      <h2 id="dlgTitle">خطأ جديد</h2>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="fProject">المشروع</label>
+        <input id="fProject" list="projList" required placeholder="مثال: هيرو">
+        <datalist id="projList"></datalist>
+      </div>
+      <div class="field">
+        <label for="fTitle">الخطأ</label>
+        <textarea id="fTitle" required placeholder="إيه اللي بيحصل بالظبط"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fSevIn">الخطورة</label>
+          <select id="fSevIn">
+            <option value="high">عالية</option>
+            <option value="mid" selected>متوسطة</option>
+            <option value="low">منخفضة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fStatusIn">الحالة</label>
+          <select id="fStatusIn">
+            <option value="open" selected>مفتوح</option>
+            <option value="progress">جاري</option>
+            <option value="fixed">اتصلح</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fDate">تاريخ الاكتشاف</label>
+          <input id="fDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="fOwner">مين بيصلحه</label>
+          <input id="fOwner" placeholder="مثال: Instinct">
+        </div>
+      </div>
+      <p class="err" id="formErr">اكتب اسم المشروع والخطأ الأول.</p>
+      <p class="hint">الحفظ على الجهاز ده. الفلترة والعدّاد بيتحدثوا لوحدهم.</p>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" id="saveBtn" type="submit">حفظ</button>
+      <button class="btn ghost" id="cancelBtn" type="button">إلغاء</button>
+      <button class="btn ghost" id="delBtn" type="button" style="margin-inline-start:auto;display:none">حذف</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'hero-bugs-v1';
+  var SEV = {
+    high: { label: 'عالية', rank: 0, cls: 'high', color: '#ff2f45' },
+    mid:  { label: 'متوسطة', rank: 1, cls: 'mid',  color: '#ffb020' },
+    low:  { label: 'منخفضة', rank: 2, cls: 'low',  color: '#8b8b96' }
+  };
+  var ST = {
+    open:     { label: 'مفتوح', rank: 0, cls: 'open' },
+    progress: { label: 'جاري',  rank: 1, cls: 'progress' },
+    fixed:    { label: 'اتصلح', rank: 2, cls: 'fixed' }
+  };
+
+  var SEED = [
+    { project: 'هيرو', title: 'Guards ناقصة: مفيش isDestroyed في HomeActivity.onCreate، وIdleWatch.show بترجع قبل التأكد من window focus', severity: 'mid', status: 'open', date: '2026-12-09', owner: 'فريق هيرو' },
+    { project: 'هيرو (المتجر)', title: 'targetSdk 34 بينما جوجل بلاي بيطلب 36', severity: 'high', status: 'open', date: '2026-12-09', owner: 'فريق هيرو' },
+    { project: 'فيديو هيرو الترويجي', title: 'كارت الإصدار لسه على 231.0 والتطبيق بقى 238.0', severity: 'low', status: 'open', date: '2026-12-09', owner: 'Instinct' },
+    { project: 'الموقع', title: 'محرر جيت هاب: الحفظ بيتم بتأخير وأحيانًا بيوهم بالفشل', severity: 'mid', status: 'progress', date: '2026-12-09', owner: 'Instinct' },
+    { project: 'الموقع', title: 'مساعد الموقع: المفتاح لازم يبقى ورا سيرفر مش في الصفحة', severity: 'high', status: 'progress', date: '2026-12-09', owner: 'Instinct' },
+    { project: 'أب وورك', title: 'صفحة التسجيل ورا تحدي كلاودفلير', severity: 'mid', status: 'open', date: '2026-12-09', owner: 'Instinct' },
+    { project: 'حساب جوجل hosneyface', title: 'تنبيه أمني ٥ ديسمبر: محاولة دخول بالباسورد', severity: 'high', status: 'open', date: '2026-12-05', owner: 'محمد' }
+  ];
+
+  var bugs = [];
+  var editingId = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var listEl = $('list'), qEl = $('q'), fProj = $('fProj'), fSev = $('fSev'), fStatus = $('fStatus');
+  var dlg = $('dlg'), form = $('form'), dlgTitle = $('dlgTitle');
+  var fProject = $('fProject'), fTitle = $('fTitle'), fSevIn = $('fSevIn'), fStatusIn = $('fStatusIn');
+  var fDate = $('fDate'), fOwner = $('fOwner'), delBtn = $('delBtn'), formErr = $('formErr');
+  var projList = $('projList');
+
+  function uid() {
+    return 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) { bugs = parsed.filter(valid); return; }
+      } catch (e) { /* fall through to seed */ }
+    }
+    bugs = SEED.map(function (b, i) {
+      return { id: 'seed-' + (i + 1), project: b.project, title: b.title, severity: b.severity, status: b.status, date: b.date, owner: b.owner };
+    });
+    save();
+  }
+
+  function valid(b) {
+    return b && typeof b.project === 'string' && typeof b.title === 'string' &&
+      SEV[b.severity] && ST[b.status];
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(bugs)); } catch (e) { /* private mode */ }
+  }
+
+  function today() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var parts = iso.split('-');
+    if (parts.length !== 3) return iso;
+    var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    var mi = parseInt(parts[1], 10) - 1;
+    if (!months[mi]) return iso;
+    return ar(parseInt(parts[2], 10)) + ' ' + months[mi] + ' ' + ar(parts[0]);
+  }
+
+  function ar(n) {
+    var d = '٠١٢٣٤٥٦٧٨٩';
+    return String(n).replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function projects() {
+    var seen = {}, out = [];
+    bugs.forEach(function (b) {
+      if (!seen[b.project]) { seen[b.project] = 1; out.push(b.project); }
+    });
+    return out;
+  }
+
+  function fillProjects() {
+    var cur = fProj.value;
+    fProj.innerHTML = '';
+    fProj.appendChild(new Option('كل المشاريع', ''));
+    projects().forEach(function (p) { fProj.appendChild(new Option(p, p)); });
+    fProj.value = projects().indexOf(cur) >= 0 ? cur : '';
+
+    projList.innerHTML = '';
+    projects().forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p;
+      projList.appendChild(o);
+    });
+  }
+
+  function visible() {
+    var q = qEl.value.trim().toLowerCase();
+    var p = fProj.value, s = fSev.value, st = fStatus.value;
+    return bugs.filter(function (b) {
+      if (p && b.project !== p) return false;
+      if (s && b.severity !== s) return false;
+      if (st && b.status !== st) return false;
+      if (q) {
+        var hay = (b.title + ' ' + b.project + ' ' + (b.owner || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function (a, b) {
+      var d = ST[a.status].rank - ST[b.status].rank;
+      if (d) return d;
+      d = SEV[a.severity].rank - SEV[b.severity].rank;
+      if (d) return d;
+      return (b.date || '').localeCompare(a.date || '');
+    });
+  }
+
+  function counts() {
+    var c = { open: 0, progress: 0, fixed: 0 };
+    bugs.forEach(function (b) { c[b.status] += 1; });
+    $('cOpen').textContent = c.open;
+    $('cProg').textContent = c.progress;
+    $('cFixed').textContent = c.fixed;
+  }
+
+  function render() {
+    counts();
+    fillProjects();
+    listEl.innerHTML = '';
+    var rows = visible();
+    if (!rows.length) {
+      listEl.appendChild(el('div', 'empty', bugs.length ? 'مفيش أخطاء مطابقة للفلترة دي.' : 'مفيش أخطاء مسجلة. اضغط "+ خطأ جديد" وزوّد أول واحد.'));
+      return;
+    }
+    rows.forEach(function (b) {
+      var card = el('div', 'bug' + (b.status === 'fixed' ? ' fixed' : ''));
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.style.setProperty('--sev', SEV[b.severity].color);
+      card.setAttribute('aria-label', 'تعديل الخطأ: ' + b.title);
+      card.addEventListener('click', function () { openForm(b); });
+      card.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openForm(b); }
+      });
+
+      var top = el('div', 'bug-top');
+      top.appendChild(el('span', 'proj', b.project));
+      top.appendChild(el('span', 'sev ' + SEV[b.severity].cls, SEV[b.severity].label));
+
+      var acts = el('div', 'bug-acts');
+      var del = el('button', 'icon-btn del', 'حذف');
+      del.type = 'button';
+      del.addEventListener('click', function (ev) { ev.stopPropagation(); remove(b.id); });
+      acts.appendChild(del);
+      top.appendChild(acts);
+      card.appendChild(top);
+
+      card.appendChild(el('p', 'bug-title', b.title));
+
+      var meta = el('div', 'bug-meta');
+      meta.appendChild(el('span', 'st ' + ST[b.status].cls, ST[b.status].label));
+      meta.appendChild(el('span', null, 'اكتُشف: ' + fmtDate(b.date)));
+      meta.appendChild(el('span', null, 'بيصلحه: ' + (b.owner || 'مش محدد')));
+      card.appendChild(meta);
+
+      listEl.appendChild(card);
+    });
+  }
+
+  function openForm(bug) {
+    editingId = bug ? bug.id : null;
+    dlgTitle.textContent = bug ? 'تعديل الخطأ' : 'خطأ جديد';
+    formErr.classList.remove('on');
+    fProject.value = bug ? bug.project : (fProj.value || '');
+    fTitle.value = bug ? bug.title : '';
+    fSevIn.value = bug ? bug.severity : 'mid';
+    fStatusIn.value = bug ? bug.status : 'open';
+    fDate.value = bug ? bug.date : today();
+    fOwner.value = bug ? (bug.owner || '') : 'Instinct';
+    delBtn.style.display = bug ? '' : 'none';
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+    setTimeout(function () { fProject.focus(); }, 30);
+  }
+
+  function closeForm() {
+    if (typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+  }
+
+  function submitForm(ev) {
+    ev.preventDefault();
+    var project = fProject.value.trim();
+    var title = fTitle.value.trim();
+    if (!project || !title) { formErr.classList.add('on'); return; }
+    formErr.classList.remove('on');
+    var rec = {
+      project: project,
+      title: title,
+      severity: SEV[fSevIn.value] ? fSevIn.value : 'mid',
+      status: ST[fStatusIn.value] ? fStatusIn.value : 'open',
+      date: fDate.value || today(),
+      owner: fOwner.value.trim()
+    };
+    if (editingId) {
+      bugs = bugs.map(function (b) {
+        if (b.id !== editingId) return b;
+        return { id: b.id, project: rec.project, title: rec.title, severity: rec.severity, status: rec.status, date: rec.date, owner: rec.owner };
+      });
+    } else {
+      rec.id = uid();
+      bugs.push(rec);
+    }
+    save();
+    render();
+    closeForm();
+  }
+
+  function remove(id) {
+    var b = bugs.filter(function (x) { return x.id === id; })[0];
+    if (!b) return;
+    if (!window.confirm('تحذف الخطأ ده؟\n' + b.title)) return;
+    bugs = bugs.filter(function (x) { return x.id !== id; });
+    save();
+    render();
+    closeForm();
+  }
+
+  function exportJson() {
+    var blob = new Blob([JSON.stringify(bugs, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bugs-' + today() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  function importJson(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed)) throw new Error('not a list');
+        var clean = parsed.filter(valid).map(function (b) {
+          return { id: b.id || uid(), project: String(b.project), title: String(b.title), severity: b.severity, status: b.status, date: b.date || today(), owner: b.owner || '' };
+        });
+        if (!clean.length) throw new Error('empty');
+        if (!window.confirm('يستبدل القايمة الحالية بـ ' + clean.length + ' خطأ من الملف؟')) return;
+        bugs = clean;
+        save();
+        render();
+      } catch (e) {
+        window.alert('الملف مش نسخة صالحة من الأداة.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  $('addBtn').addEventListener('click', function () { openForm(null); });
+  $('cancelBtn').addEventListener('click', closeForm);
+  delBtn.addEventListener('click', function () { if (editingId) remove(editingId); });
+  form.addEventListener('submit', submitForm);
+  qEl.addEventListener('input', render);
+  fProj.addEventListener('change', render);
+  fSev.addEventListener('change', render);
+  fStatus.addEventListener('change', render);
+  $('expBtn').addEventListener('click', exportJson);
+  $('impBtn').addEventListener('click', function () { $('impFile').click(); });
+  $('impFile').addEventListener('change', function (ev) {
+    if (ev.target.files && ev.target.files[0]) importJson(ev.target.files[0]);
+    ev.target.value = '';
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && dlg.hasAttribute('open')) closeForm();
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
