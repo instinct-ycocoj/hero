@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v268.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v269.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v268.0",
-    "versionCode": "268",
+    "version": "v269.0",
+    "versionCode": "269",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,13 +42,18 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v268.0 (versionCode 268), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v269.0 (versionCode 269), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v269.0",
+        "meta": "versionCode 269 · current release",
+        "notes": "Signing up works now: the email the app asks for once is actually saved from this build (it was not connected yet in 268.0)."
+      },
+      {
         "version": "v268.0",
-        "meta": "versionCode 268 · current release",
-        "notes": "The app now asks for an email once (you can skip it), a reminder before the subscription ends, and the update check now runs every hour; if a download does not finish it takes you to the download page."
+        "meta": "versionCode 268",
+        "notes": "The app now asks for an email once (you can skip it), a reminder before the subscription ends, and the update check now runs every hour; if a download does not finish it takes you to the download page. Replaced by 269.0."
       },
       {
         "version": "v263.0",
