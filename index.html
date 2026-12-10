@@ -848,6 +848,14 @@
     txt(document.getElementById('mobile-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
     txt(document.getElementById('mobile-meta'), function(){ return 'آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'; });
   }
+  function setStore(v){
+    var s=document.querySelector('.gx-card h4 span[data-en]');
+    if(s){ s.textContent='نسخة المتجر الجاهزة · v'+v.versionName; s.setAttribute('data-en','Prepared store build · v'+v.versionName); }
+    var p=document.querySelector('.gx-card p[data-en]');
+    if(p){ p.textContent='دي نسخة المتجر الجاهزة (versionCode '+v.versionCode+')، وليست منشورة على Google Play.'; p.setAttribute('data-en','This is the prepared store build (versionCode '+v.versionCode+'), not a Google Play listing. Google Play availability is not implied.'); }
+    var a=document.querySelector('.gx-btn');
+    if(a){ a.textContent='نزّل نسخة المتجر الجاهزة v'+v.versionName; a.setAttribute('data-en','Download prepared store build v'+v.versionName); }
+  }
   function setT(v){
     var els=document.querySelectorAll('#cta-tv .ver');
     for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
@@ -855,7 +863,7 @@
   }
   function keep(fn,v){ var n=0; var iv=setInterval(function(){ fn(v); if(++n>14) clearInterval(iv); },400); fn(v); }
   function run(){
-    fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setM,v); }).catch(function(){});
+    fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName){ keep(setM,v); keep(setStore,v); } }).catch(function(){});
     fetch('version-tv.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setT,v); }).catch(function(){});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
