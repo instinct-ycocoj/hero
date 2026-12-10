@@ -4,9 +4,9 @@
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v242.0",
-    "versionCode": "233",
-    "downloadUrl": "https://drive.google.com/file/d/1ZG4kSz49ngh4Uj8_8nB5gfM-Mt6I_7Gs/view",
+    "version": "v246.0",
+    "versionCode": "237",
+    "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
       "Free IPTV channels by country and category, plus any M3U playlist you add yourself",
@@ -27,7 +27,7 @@
     "version": "v1.5",
     "date": "December 9, 2026",
     "versionCode": "6",
-    "downloadUrl": "https://drive.google.com/file/d/1Z5UKw56ZkDiKRbuXl4qqwI-t9GvlEN9H/view",
+    "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv",
     "body": "A build made for the big screen: a channel grid, remote-first navigation and a red ring on the card you're on. A separate app in its own package, made for Android TV and any Android box.",
     "features": [
       "8 cards per row, square cards with a large logo and the channel name on two lines",
@@ -46,7 +46,7 @@
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
-        "version": "v242.0",
+        "version": "v246.0",
         "meta": "versionCode 233 · current release",
         "notes": "New podcast sections for men, women, kids and comedy, plus live-stream caption fixes and duplicate-channel cleanup."
       },
