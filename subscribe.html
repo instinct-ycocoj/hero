@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' https://hero-assistant.hosneyface.workers.dev; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اشترك في هيرو — الدفع باتصالات كاش</title>
 <meta name="description" content="اشترك في هيرو: اختار الباقة، حوّل المبلغ على اتصالات كاش، وابعت بياناتك. التفعيل يدوي خلال 24 ساعة.">
@@ -218,7 +220,7 @@
 /* ====== الإعدادات: عدّل هنا وبس ====== */
 var HERO_SUB = {
   // رابط الـWeb App بعد النشر (Apps Script → Deploy → Web app → /exec)
-  scriptUrl: 'https://script.google.com/macros/s/AKfycbxX1WjOoiBSkWKfHfU5Ncr29QcI6Q22zTavaD0iMVOhHyUsdk25XwlK3X2VPP2ms0Qi/exec',
+  scriptUrl: 'https://hero-assistant.hosneyface.workers.dev/subscribe',
   walletNumber: '01158556046',
   // اسم صاحب المحفظة زي ما هو مسجل في اتصالات كاش
   walletName: 'Mohamed hosny',
@@ -372,6 +374,16 @@ var HERO_SUB = {
     sent = true;
     go.disabled = true;
     go.textContent = 'بيتبعت…';
+  });
+
+  window.addEventListener('message', function (e) {
+    if (!e || e.data !== 'hero-sub-fail') return;
+    sent = false;
+    go.disabled = false;
+    go.textContent = 'ابعت تاني';
+    err.textContent = 'الإرسال ماحصلش. جرّب تاني بعد شوية أو كلّمنا على واتساب.';
+    var okk = $('sent-ok');
+    if (okk) { okk.hidden = true; }
   });
 
   var sent = false;
