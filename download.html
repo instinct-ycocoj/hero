@@ -37,13 +37,13 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
   <p class="sub">قنواتك وأفلامك ومسلسلاتك في تطبيق واحد، وكاست على الشاشة الكبيرة بضغطة.</p>
 
   <div class="group">
-    <a class="dl" id="dlBtnMobile" href="https://drive.google.com/file/d/1ZG4kSz49ngh4Uj8_8nB5gfM-Mt6I_7Gs/view" rel="noopener">نزّل هيرو للموبايل</a>
+    <a class="dl" id="dlBtnMobile" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" rel="noopener">نزّل هيرو للموبايل</a>
     <p class="meta" id="verMobile">الإصدار 242.0 · أندرويد</p>
     <p class="note">التثبيت محتاج تسمح بالتثبيت من <b>مصادر غير معروفة</b>: الإعدادات ← التطبيقات ← الوصول الخاص ← تثبيت تطبيقات غير معروفة.</p>
   </div>
 
   <div class="group">
-    <a class="dl tv" id="dlBtnTv" href="https://drive.google.com/file/d/1Z5UKw56ZkDiKRbuXl4qqwI-t9GvlEN9H/view" rel="noopener">نزّل هيرو للتلفزيون</a>
+    <a class="dl tv" id="dlBtnTv" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv" rel="noopener">نزّل هيرو للتلفزيون</a>
     <p class="meta" id="verTv">الإصدار 1.5 · تلفزيون</p>
   </div>
 
@@ -67,11 +67,6 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
     if(size) parts.push(size);
     el.textContent=parts.join(' \u00b7 ')+' \u00b7 '+label;
   }
-  function href(a,v){
-    if(!a||!v) return;
-    var url=s(v.url);
-    if(url&&/^https?:\/\//i.test(url)) a.setAttribute('href',url);
-  }
   function load(file,cb){
     try{
       fetch(file,{cache:'no-store'})
@@ -80,8 +75,8 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
         .catch(function(){});
     }catch(e){}
   }
-  load('version-mobile.json',function(v){href(document.getElementById('dlBtnMobile'),v);line(document.getElementById('verMobile'),'\u0623\u0646\u062f\u0631\u0648\u064a\u062f',v);});
-  load('version-tv.json',function(v){href(document.getElementById('dlBtnTv'),v);line(document.getElementById('verTv'),'\u062a\u0644\u0641\u0632\u064a\u0648\u0646',v);});
+  load('version-mobile.json',function(v){line(document.getElementById('verMobile'),'\u0623\u0646\u062f\u0631\u0648\u064a\u062f',v);});
+  load('version-tv.json',function(v){line(document.getElementById('verTv'),'\u062a\u0644\u0641\u0632\u064a\u0648\u0646',v);});
 })();
 </script>
 </body>
