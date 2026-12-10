@@ -4,9 +4,9 @@
   "lede": "قنواتك ومكتبتك وركن الأطفال في تطبيق واحد، وابعت اللي بتتفرج عليه للشاشة الكبيرة أو الرسيفر بضغطة.",
   "ctaNote": "التحميل مباشر. مفيش تسجيل ولا حساب.",
   "mobile": {
-    "version": "v242.0",
-    "versionCode": "233",
-    "downloadUrl": "https://drive.google.com/file/d/1ZG4kSz49ngh4Uj8_8nB5gfM-Mt6I_7Gs/view",
+    "version": "v246.0",
+    "versionCode": "237",
+    "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "تطبيق واحد فيه الرئيسية والبث المباشر والمكتبة وركن الأطفال. شغّل القناة جوه التطبيق، أو ابعت الفيديو للشاشة أو الرسيفر اللي بيدعم DLNA.",
     "features": [
       "قنوات IPTV مجانية بالبلد والتصنيف، وأي قائمة M3U تضيفها بنفسك",
@@ -27,7 +27,7 @@
     "version": "v1.5",
     "date": "٩ ديسمبر ٢٠٢٦",
     "versionCode": "6",
-    "downloadUrl": "https://drive.google.com/file/d/1Z5UKw56ZkDiKRbuXl4qqwI-t9GvlEN9H/view",
+    "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv",
     "body": "نسخة مخصوصة للشاشة الكبيرة: جريد قنوات، تنقّل بالريموت، وإطار أحمر على الكارت اللي واقف عليه. تطبيق منفصل بملف لوحده، بيشتغل على أندرويد TV وأي بوكس أندرويد.",
     "features": [
       "٨ كروت في الصف، كارت مربع ولوجو كبير واسم القناة في سطرين",
@@ -46,7 +46,7 @@
     "note": "الإصدارات اللي بين الأرقام دي كانت بناءات سريعة في نفس اليوم أثناء التصليح، من غير سطر تغيير مسجّل، فمش مكتوب لها وصف هنا.",
     "mobile": [
       {
-        "version": "v242.0",
+        "version": "v246.0",
         "meta": "versionCode 233 · الإصدار الحالي",
         "notes": "أقسام جديدة للبودكاست للرجال والنساء والأطفال والكوميديا، وإصلاح عرض البث المباشر وإزالة القنوات المكررة."
       },
