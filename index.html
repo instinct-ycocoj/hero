@@ -846,7 +846,7 @@
     var els=document.querySelectorAll('#cta-mobile .ver, #cta-store .ver');
     for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
     txt(document.getElementById('mobile-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
-    txt(document.getElementById('mobile-meta'), function(){ return 'آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'; });
+    txt(document.getElementById('mobile-meta'), function(){ return ((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Latest v'+v.versionName+' · versionCode '+v.versionCode) : ('آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'); });
   }
   function setStore(v){
     var st=document.getElementById('cta-store');
