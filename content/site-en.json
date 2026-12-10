@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v259.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v263.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v259.0",
-    "versionCode": "259",
+    "version": "v263.0",
+    "versionCode": "263",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,13 +42,18 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v259.0 (versionCode 259), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v263.0 (versionCode 263), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v263.0",
+        "meta": "versionCode 263 · current release",
+        "notes": "New build."
+      },
+      {
         "version": "v259.0",
-        "meta": "versionCode 259 · current release",
-        "notes": "First run: the country step rendered with zero height, so anyone who installed 257 was stuck on a screen they could not dismiss. This build fixes it."
+        "meta": "versionCode 259",
+        "notes": "First run: the country step rendered with zero height, so anyone who installed 257 was stuck on a screen they could not dismiss. This build fixes it. Replaced by 263.0."
       },
       {
         "version": "v257.0",
