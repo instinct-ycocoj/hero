@@ -2,7 +2,7 @@
   "pageTitle": "Hero — download the app for mobile and TV",
   "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v273.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
-  "ctaNote": "Direct download. No sign-up, no account.",
+  "ctaNote": "The button opens a Google Drive page: tap Download and the file lands on your phone. The app asks for a simple Google account, used for backup and your subscription.",
   "mobile": {
     "version": "v273.0",
     "versionCode": "273",
@@ -17,7 +17,7 @@
       "Update from this page: download the new APK and install it over the old one"
     ],
     "steps": [
-      "Download the APK from the link.",
+      "Download the APK from the link. The link opens a Google Drive page: tap Download and it lands on your phone.",
       "Open the file. If a warning appears, allow installing from unknown sources.",
       "Install and open the app."
     ],
