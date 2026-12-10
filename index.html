@@ -849,6 +849,13 @@
     txt(document.getElementById('mobile-meta'), function(){ return 'آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'; });
   }
   function setStore(v){
+    var st=document.getElementById('cta-store');
+    if(st){
+      st.setAttribute('data-en','Prepared store build v'+v.versionName+' (not on Google Play)');
+      var sp=st.querySelector('.ver');
+      if(sp) sp.textContent='v'+v.versionName;
+      else st.textContent=((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Prepared store build v'+v.versionName+' (not on Google Play)') : ('نسخة المتجر الجاهزة v'+v.versionName);
+    }
     var s=document.querySelector('.gx-card h4 span[data-en]');
     if(s){ s.textContent='نسخة المتجر الجاهزة · v'+v.versionName; s.setAttribute('data-en','Prepared store build · v'+v.versionName); }
     var p=document.querySelector('.gx-card p[data-en]');
