@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيرو — تحميل التطبيق للموبايل والتليفزيون</title>
+<meta name="description" content="تحميل هيرو: تطبيق أندرويد للقنوات والمكتبة والكاست على الشاشة الكبيرة، ونسخة مخصوصة لأندرويد TV. الموبايل v273.0 (نسخة المتجر الجاهزة، ليست على Google Play)، ونسخة هيرو TV v1.5.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هيرو — تحميل التطبيق">
+<meta property="og:description" content="الموبايل v273.0 (نسخة المتجر الجاهزة، غير متاحة على Google Play)، ونسخة هيرو TV v1.5.">
+<meta property="og:image" content="https://instinct-ycocoj.github.io/hero/banner.webp">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-mobile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .pitch{margin:16px 0 0;font-weight:600;font-size:15px;color:var(--ink);border-right:3px solid var(--red);padding:2px 10px 2px 0}
+  #features,#mobile,#tv,#screens,#log{scroll-margin-top:84px}
+  #plans{scroll-margin-top:84px}
+  .plans{max-width:1080px;margin:56px auto;padding:0 18px}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:18px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px}
+  .plan h3{margin:0;font-size:17px}
+  .plan-price{margin:8px 0 2px;font-size:26px;font-weight:800;color:var(--ink)}
+  .plan-sub{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+  .plan-list{list-style:none;margin:0 0 16px;padding:0;font-size:14px;color:var(--ink-2);line-height:1.9;flex:1}
+  .plan-list li{position:relative;padding-right:18px}
+  .plan-list li::before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .plan-btn{display:block;text-align:center;padding:11px 14px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
+  .plan-btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .plan-featured{border-color:var(--red);box-shadow:0 0 0 1px rgba(225,29,46,.35),0 18px 44px -22px rgba(225,29,46,.6);transform:translateY(-4px)}
+  .plan-featured .plan-price{color:var(--red-2)}
+  .plan-featured .plan-btn{box-shadow:0 10px 26px -14px rgba(225,29,46,.9)}
+  .plan-note{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:14px}
+
+  .feats{max-width:1080px;margin:56px auto;padding:0 18px}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .feat h3{margin:10px 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
+  .feat-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(225,29,46,.14);color:var(--red-2)}
+  .feat-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lang-btn{margin-inline-start:10px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+  .lang-btn:hover{border-color:var(--red)}
+  .lang-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  html[dir="ltr"] .pitch{border-right:0;border-left:3px solid var(--red);padding:2px 0 2px 10px}
+  .qr{margin:16px auto 0;background:#fff;border-radius:16px;padding:12px 12px 10px;width:196px;max-width:100%}
+  .qr svg{display:block;width:100%;height:auto}
+  .qr p{margin:8px 0 0;color:#4a4444;font-size:12px;line-height:1.6;font-weight:700;text-align:center}
+  html[dir="ltr"] .plan-list li{padding-right:0;padding-left:18px}
+  html[dir="ltr"] .plan-list li::before{right:auto;left:0}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="#top">
+    <img src="icon-mobile.png" width="32" height="32" alt="">
+    <span data-en="Hero">هيرو</span>
+  </a>
+  <nav aria-label="أقسام الصفحة" data-en-aria-label="Page sections">
+    <a href="#features" data-en="Features">الميزات</a>
+    <a href="#plans" data-en="Plans">الباقات</a>
+    <a href="#mobile" data-en="Mobile">الموبايل</a>
+    <a href="#tv" data-en="Hero TV">هيرو TV</a>
+    <a href="#screens" data-en="Screens">الشاشات</a>
+    <a href="#iptv-guide" data-en="IPTV guide">شرح IPTV</a>
+    <a href="#log" data-en="Releases">الإصدارات</a>
+  </nav>
+  <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow" data-en="Android · Free">أندرويد · مجاني</p>
+      <h1 data-en="Hero">هيرو</h1>
+      <p class="lede" id="lede" data-en="Your channels, your library and the kids&#39; corner in one app. Send whatever you&#39;re watching to the TV or set-top box in one tap.">قنواتك ومكتبتك وركن الأطفال في تطبيق واحد، وابعت اللي بتتفرج عليه للشاشة الكبيرة أو الرسيفر بضغطة.</p>
+      <p class="pitch" data-en="Everything in one place: channels, movies, anime, kids, and language learning">كل حاجة في مكان واحد: قنوات، أفلام، أنمي، أطفال، وتعليم لغات</p>
+      <div class="cta-row">
+        <a class="btn btn-red" id="cta-mobile" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" target="_blank" rel="noopener">نزّل هيرو للموبايل <span class="ver">v273.0</span></a>
+        <a class="btn btn-dark" id="cta-tv" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv" target="_blank" rel="noopener">نزّل هيرو TV <span class="ver">v1.5</span></a>
+        <a class="btn btn-dark" id="cta-store" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" target="_blank" rel="noopener" data-en="Prepared store build v273.0 (not on Google Play)">نسخة المتجر الجاهزة <span class="ver">v273.0</span></a>
+      </div>
+      <p class="tiny" id="cta-note" data-en="The button opens a Google Drive page: tap Download and the file lands on your phone. The app asks for a simple Google account, used for backup and your subscription.">الزرار بيفتح صفحة جوجل درايف، تدوس «تنزيل» والملف ينزل على تليفونك. التطبيق بيسألك على حساب جوجل بسيط، بيستخدم للنسخ الاحتياطي والاشتراك.</p>
+      <p class="tiny" id="cta-all"><a href="download.html" data-en="All versions and install steps">كل الإصدارات وخطوات التثبيت</a></p>
+    </div>
+    <div class="hero-phone">
+      <img src="screen-home.webp" width="540" height="1170" alt="الشاشة الرئيسية في هيرو: شريط تصنيفات، بانر فيلم، وصف قنوات" data-en-alt="Hero home screen: category strip, a film banner, and a row of channels" fetchpriority="high">
+    </div>
+  </section>
+
+  <section id="mobile" class="app-card">
+    <div class="app-head">
+      <img class="app-icon" src="icon-mobile.png" width="72" height="72" alt="أيقونة تطبيق هيرو للموبايل" data-en-alt="Hero app icon for mobile">
+      <div>
+        <h2 data-en="Hero for mobile">هيرو للموبايل</h2>
+        <p class="meta" id="mobile-meta">آخر إصدار v273.0 · versionCode 273 · أندرويد</p>
+      </div>
+    </div>
+    <p class="body" id="mobile-body">تطبيق واحد فيه الرئيسية والبث المباشر والمكتبة وركن الأطفال. شغّل القناة جوه التطبيق، أو ابعت الفيديو للشاشة أو الرسيفر اللي بيدعم DLNA.</p>
+    <ul class="features" id="mobile-features">
+      <li>قنوات IPTV مجانية بالبلد والتصنيف، وأي قائمة M3U تضيفها بنفسك</li>
+      <li>كاست على الشاشات والرسيفرات اللي بتدعم DLNA</li>
+      <li>مكتبتك من ملفاتك، مع بحث في القنوات</li>
+      <li>ركن الأطفال: حكايات نور وقنوات أطفال رسمية</li>
+      <li>قسم القرآن: مصحف وتلاوات</li>
+      <li>تحديث النسخة من الصفحة: نزّل الـAPK الجديد وثبّته فوق القديم</li>
+    </ul>
+    <div class="get">
+      <a class="btn btn-red btn-wide" id="mobile-btn" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" target="_blank" rel="noopener">نزّل هيرو للموبايل (v273.0)</a>
+      <div class="qr">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno" role="img" aria-label="QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b0b0d" d="M2 2.5h7m2 0h2m1 0h1m3 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h5m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h3m3 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m3 0h1m3 0h2m-22 1h1m1 0h5m5 0h2m2 0h2m1 0h1m2 0h3m1 0h5m-27 1h2m1 0h1m1 0h5m2 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h5m2 0h1m1 0h5m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m-31 1h2m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h6m2 0h2m1 0h5m-32 1h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h3m1 0h2m-33 1h1m1 0h3m2 0h1m1 0h4m2 0h1m1 0h5m1 0h1m2 0h2m1 0h1m1 0h2m-33 1h1m2 0h1m2 0h1m1 0h2m4 0h5m1 0h1m3 0h3m1 0h2m1 0h1m-32 1h2m1 0h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h4m1 0h2m1 0h3m-31 1h4m1 0h2m1 0h2m5 0h1m1 0h3m2 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m3 0h1m2 0h4m3 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-33 1h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m2 0h1m1 0h2m1 0h2m-32 1h2m1 0h3m3 0h1m4 0h3m2 0h1m1 0h1m1 0h2m2 0h5m-32 1h4m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m5 0h2m1 0h3m2 0h1m-33 1h1m2 0h3m1 0h3m2 0h6m1 0h3m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h1m1 0h3m1 0h3m2 0h1m3 0h1m3 0h2m3 0h3m1 0h2m-32 1h1m4 0h1m1 0h1m1 0h3m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-31 1h1m3 0h4m4 0h2m2 0h2m6 0h5m2 0h1m-24 1h2m3 0h1m2 0h5m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h2m1 0h6m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m1 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h3m4 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m3 0h3m2 0h2m1 0h2m-31 1h1m5 0h1m5 0h2m1 0h1m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m1 0h6m1 0h1m1 0h1"/></svg>
+        <p data-en="Scan the code with your phone camera">امسح الكود بكاميرا التليفون</p>
+      </div>
+    </div>
+    <h3 data-en="Install in 3 steps">التثبيت في ٣ خطوات</h3>
+    <ol class="steps" id="mobile-steps">
+      <li>نزّل ملف الـAPK من اللينك.</li>
+      <li>افتح الملف، ولو ظهر تحذير اسمح بالتثبيت من مصدر غير معروف.</li>
+      <li>ثبّت وافتح التطبيق.</li>
+    </ol>
+  </section>
+
+  <section id="tv" class="app-card">
+    <img class="banner" src="banner.webp" width="1200" height="675" alt="بانر هيرو TV: شعار HERO TV أبيض على أسود بتوهج أحمر" data-en-alt="Hero TV banner: a white HERO TV logo on black with a red glow" loading="lazy">
+    <div class="app-head">
+      <img class="app-icon" src="icon-tv.png" width="72" height="72" alt="أيقونة هيرو TV" data-en-alt="Hero TV icon">
+      <div>
+        <h2 data-en="Hero TV">هيرو TV</h2>
+        <p class="meta" id="tv-meta">آخر إصدار v1.5 · ٩ ديسمبر ٢٠٢٦ · versionCode 6</p>
+      </div>
+    </div>
+    <p class="body" id="tv-body">نسخة مخصوصة للشاشة الكبيرة: جريد قنوات، تنقّل بالريموت، وإطار أحمر على الكارت اللي واقف عليه. تطبيق منفصل بملف لوحده، بيشتغل على أندرويد TV وأي بوكس أندرويد.</p>
+    <ul class="features" id="tv-features">
+      <li>٨ كروت في الصف، كارت مربع ولوجو كبير واسم القناة في سطرين</li>
+      <li>شرائح: الكل / أطفال / أنمي / رياضة / أفلام</li>
+      <li>شريحة الأفلام بتعرض مكتبة الأفلام</li>
+      <li>مشغّل بتحكم ريموت واضح</li>
+    </ul>
+    <div class="get">
+      <a class="btn btn-red btn-wide" id="tv-btn" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv" target="_blank" rel="noopener">نزّل هيرو TV (v1.5)</a>
+      <div class="qr">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno" role="img" aria-label="QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#0b0b0d" d="M2 2.5h7m2 0h2m1 0h1m3 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h5m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h3m3 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m3 0h1m3 0h2m-22 1h1m1 0h5m5 0h2m2 0h2m1 0h1m2 0h3m1 0h5m-27 1h2m1 0h1m1 0h5m2 0h6m1 0h1m2 0h2m1 0h2m1 0h1m-31 1h5m2 0h1m1 0h5m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m-31 1h2m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m1 0h6m2 0h2m1 0h5m-32 1h2m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h3m1 0h2m-33 1h1m1 0h3m2 0h1m1 0h4m2 0h1m1 0h5m1 0h1m2 0h2m1 0h1m1 0h2m-33 1h1m2 0h1m2 0h1m1 0h2m4 0h5m1 0h1m3 0h3m1 0h2m1 0h1m-32 1h2m1 0h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h4m1 0h2m1 0h3m-31 1h4m1 0h2m1 0h2m5 0h1m1 0h3m2 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m3 0h1m2 0h4m3 0h1m1 0h1m1 0h6m2 0h2m1 0h2m1 0h1m-33 1h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m2 0h1m1 0h2m1 0h2m-32 1h2m1 0h3m3 0h1m4 0h3m2 0h1m1 0h1m1 0h2m2 0h5m-32 1h4m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m5 0h2m1 0h3m2 0h1m-33 1h1m2 0h3m1 0h3m2 0h6m1 0h3m1 0h1m2 0h1m5 0h1m-33 1h1m1 0h1m1 0h3m1 0h3m2 0h1m3 0h1m3 0h2m3 0h3m1 0h2m-32 1h1m4 0h1m1 0h1m1 0h3m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-31 1h1m3 0h4m4 0h2m2 0h2m6 0h5m2 0h1m-24 1h2m3 0h1m2 0h5m2 0h2m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h2m1 0h6m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h2m1 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h3m4 0h1m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h3m3 0h3m2 0h2m1 0h2m-31 1h1m5 0h1m5 0h2m1 0h1m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h3m1 0h2m1 0h1m1 0h1m1 0h2m1 0h6m1 0h1m1 0h1"/></svg>
+        <p data-en="Scan the code and open the link on your TV">امسح الكود وافتح اللينك على التليفزيون</p>
+      </div>
+    </div>
+    <h3 data-en="Installing on your TV">التثبيت على التليفزيون</h3>
+    <p class="body" data-en="Most Android TVs have no browser, so pick whichever way is easiest for you:">معظم تلفزيونات أندرويد مفيهاش متصفح، فاختار أسهل طريقة ليك:</p>
+    <ol class="steps" id="tv-steps">
+      <li>نزّل تطبيق <bdi>Downloader</bdi> من متجر جوجل على التليفزيون، اكتب اللينك جواه، نزّل الملف، واسمح بالتثبيت من مصدر غير معروف.</li>
+      <li>أو نزّل الـAPK على الموبايل أو الكمبيوتر، حطه على فلاشة، وافتحه بمدير ملفات على التليفزيون.</li>
+      <li>أو نزّله من تطبيق <bdi>APKPure</bdi> على التليفزيون بعد ما ينشر هناك.</li>
+    </ol>
+  </section>
+
+<style>
+  /* كل حاجة معزولة تحت #iptv-guide عشان ما تأثرش على باقي الصفحة */
+  #iptv-guide { scroll-margin-top: 84px; }
+  #iptv-guide .gx { max-width: 1040px; margin: 56px auto; padding: 0 20px; }
+  #iptv-guide .gx-eyebrow { color: var(--red-2, #ff2f45); font-size: 13px; font-weight: 700; letter-spacing: .04em; margin: 0 0 6px; }
+  #iptv-guide h2 { font-size: 26px; font-weight: 800; margin: 0; }
+  #iptv-guide .gx-lede { color: var(--ink-2, #a3a3ad); font-size: 15px; line-height: 1.8; margin: 10px 0 0; max-width: 700px; }
+
+  #iptv-guide .gx-part {
+    position: relative; overflow: hidden;
+    margin-top: 18px; padding: 20px 20px 22px;
+    background: var(--panel, #121216);
+    border: 1px solid var(--line, #26262d);
+    border-radius: 24px;
+  }
+  #iptv-guide .gx-part::before {
+    content: ""; position: absolute; top: 0; inset-inline: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(225,29,46,.55), transparent);
+  }
+  #iptv-guide .gx-head { display: flex; align-items: flex-start; gap: 12px; }
+  #iptv-guide .gx-num {
+    flex: none; width: 40px; height: 40px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #fff;
+    background: linear-gradient(180deg, var(--red-2, #ff2f45), #cf0f1e);
+    box-shadow: 0 10px 24px -12px rgba(225,29,46,.95);
+  }
+  #iptv-guide .gx-t { font-size: 19px; font-weight: 800; margin: 2px 0 0; }
+  #iptv-guide .gx-sub { margin: 6px 0 0; color: var(--ink-2, #a3a3ad); font-size: 14px; line-height: 1.8; }
+
+  #iptv-guide .gx-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 11px; counter-reset: gx; }
+  #iptv-guide .gx-steps li {
+    counter-increment: gx; position: relative;
+    padding-inline-start: 34px; font-size: 15px; color: #d3d3da; line-height: 1.8;
+  }
+  #iptv-guide .gx-steps li::before {
+    content: counter(gx); position: absolute; inset-inline-start: 0; top: 3px;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+    background: rgba(225,29,46,.16); border: 1px solid rgba(225,29,46,.55);
+  }
+  #iptv-guide .gx-steps b { color: #fff; font-weight: 700; }
+  #iptv-guide .gx-url { unicode-bidi: isolate; white-space: nowrap; font-weight: 700; color: #fff; }
+  #iptv-guide .gx-card .gx-steps { gap: 9px; margin-top: 12px; }
+  #iptv-guide .gx-card .gx-steps li { font-size: 14px; }
+
+  #iptv-guide .gx-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 0; }
+  #iptv-guide .gx-shot { margin: 0; }
+  #iptv-guide .gx-frame {
+    border-radius: 18px; overflow: hidden; line-height: 0;
+    background: #0b0b0e; border: 1px solid #2c2c34;
+    box-shadow: 0 22px 46px -26px rgba(225,29,46,.6), 0 10px 30px rgba(0,0,0,.5);
+  }
+  #iptv-guide .gx-frame img { width: 100%; display: block; }
+  #iptv-guide .gx-shot figcaption { margin-top: 9px; text-align: center; font-size: 13px; color: var(--ink-2, #a3a3ad); line-height: 1.6; }
+
+  #iptv-guide .gx-note {
+    margin: 16px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: var(--panel-2, #17171c); border: 1px solid var(--line, #26262d);
+    border-inline-start: 3px solid var(--red, #e11d2e);
+    color: #d3d3da; font-size: 14px; line-height: 1.85;
+  }
+  #iptv-guide .gx-note b { color: #fff; font-weight: 700; }
+
+  #iptv-guide .gx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+  #iptv-guide .gx-card {
+    display: flex; flex-direction: column;
+    padding: 16px 16px 18px; border-radius: 18px;
+    background: var(--panel-2, #17171c); border: 1px solid var(--line, #26262d);
+  }
+  #iptv-guide .gx-card h4 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #iptv-guide .gx-chip { flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; background: rgba(225,29,46,.2); border: 1px solid rgba(225,29,46,.5); }
+  #iptv-guide .gx-soon { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(225,29,46,.14); color: var(--red-2, #ff2f45); border: 1px solid rgba(225,29,46,.35); }
+  #iptv-guide .gx-card p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2, #a3a3ad); line-height: 1.85; }
+  #iptv-guide .gx-card.gx-dashed { border-style: dashed; border-color: #3a3a44; background: transparent; }
+
+  #iptv-guide .gx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: auto; min-height: 44px; padding: 10px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, var(--red-2, #ff2f45), #cf0f1e);
+    box-shadow: 0 10px 26px -14px rgba(225,29,46,.9);
+  }
+  #iptv-guide .gx-card .gx-btn { margin-top: 14px; align-self: flex-start; }
+
+  @media (max-width: 700px) {
+    #iptv-guide .gx-shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+    #iptv-guide .gx-shots::-webkit-scrollbar { display: none; }
+    #iptv-guide .gx-shot { flex: none; width: 72%; max-width: 230px; scroll-snap-align: start; }
+    #iptv-guide .gx-part { padding: 18px 16px 20px; border-radius: 20px; }
+  }
+</style>
+
+<section id="iptv-guide">
+  <div class="gx">
+    <p class="gx-eyebrow" data-en="Step by step">شرح مصوّر</p>
+    <h2 data-en="Adding your channels and getting the app">إزاي تضيف قنواتك وتنزّل التطبيق</h2>
+    <p class="gx-lede" data-en="Three things: add your own IPTV list, download the app, and install it on your TV. Every step is a real screen from the app.">تلات حاجات بس: تضيف قائمة IPTV بتاعتك، تنزّل التطبيق، ولو عندك تليفزيون تركّبه عليه. كل خطوة بصورة من شاشات التطبيق نفسه.</p>
+
+    <!-- ================= 1) إضافة قائمة IPTV ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">1</span>
+        <div>
+          <h3 class="gx-t" data-en="Add your IPTV list">إضافة قائمة IPTV</h3>
+          <p class="gx-sub" data-en="Works with any M3U link or Xtream server. The channels load inside the app and open from the IPTV tab.">بتشتغل مع أي لينك M3U أو سيرفر Xtream. القنوات بتنزل جوه التطبيق وبتتفتح من تاب IPTV.</p>
+        </div>
+      </div>
+
+      <ol class="gx-steps">
+        <li data-en="Open the <b>IPTV</b> tab in the bottom bar.">افتح تاب <b>IPTV</b> من الشريط اللي تحت.</li>
+        <li data-en="Tap <b>فلترة</b> at the top, then choose <b>＋ إضافة قائمة</b> at the bottom of the sheet.">دوس <b>فلترة</b> فوق، وفي آخر النافذة اختار <b>＋ إضافة قائمة</b>.</li>
+        <li data-en="Give the list a name, then paste the M3U link. For an Xtream server add the username and password too. If you have the playlist file itself, paste its content in the same field.">اكتب اسم للقائمة، والصق لينك الـM3U. لو السيرفر Xtream اكتب اسم المستخدم وكلمة السر كمان، ولو معاك محتوى القائمة نفسه الصقه في نفس الخانة.</li>
+        <li data-en="Tap <b>حفظ</b> and give it a second while the channels load on the same screen.">دوس <b>حفظ</b>، واستنى ثانية لحد ما القنوات تنزل في نفس الشاشة.</li>
+        <li data-en="To switch between lists: <b>فلترة</b> then <b>تغيير المصدر</b>, and pick the list.">عايز تبدّل بين قوائمك؟ <b>فلترة</b> وبعدها <b>تغيير المصدر</b> واختار القائمة.</li>
+      </ol>
+
+      <div class="gx-shots">
+        <figure class="gx-shot">
+          <div class="gx-frame"><img src="iptv-1.webp" width="540" height="1200" loading="lazy" alt="شاشة القنوات في هيرو ونافذة فلترة وفيها بند ＋ إضافة قائمة"></div>
+          <figcaption data-en="1 · Filter, then ＋ Add list">١ · من «فلترة» تختار «＋ إضافة قائمة»</figcaption>
+        </figure>
+        <figure class="gx-shot">
+          <div class="gx-frame"><img src="iptv-2.webp" width="540" height="1200" loading="lazy" alt="نافذة قائمة جديدة فيها اسم القائمة ولينك M3U وحقول Xtream وزرار حفظ"></div>
+          <figcaption data-en="2 · Name and link">٢ · اسم القائمة واللينك</figcaption>
+        </figure>
+        <figure class="gx-shot">
+          <div class="gx-frame"><img src="iptv-3.webp" width="540" height="1200" loading="lazy" alt="نافذة مصدر القنوات بعد الحفظ وفيها القائمة الجديدة جنب قوائم iptv-org"></div>
+          <figcaption data-en="3 · Saved to your sources">٣ · القائمة بقت في لستة المصادر</figcaption>
+        </figure>
+      </div>
+
+      <p class="gx-note" data-en="Tip: name your lists clearly (like «Home channels» or «Sports») so you find them fast when you have more than one."><b>نصيحة:</b> سمّي القوائم بأسماء واضحة زي «قنوات البيت» أو «رياضة»، عشان تلاقيها بسرعة لما تبقى عندك أكتر من قائمة.</p>
+    </div>
+
+    <!-- ================= 2) تحميل التطبيق ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">2</span>
+        <div>
+          <h3 class="gx-t" data-en="Download the app">تحميل التطبيق</h3>
+          <p class="gx-sub" data-en="The app downloads straight from this site. No sign-up and no account.">التطبيق بينزل من الموقع هنا مباشرةً، مفيش تسجيل ولا حساب.</p>
+        </div>
+      </div>
+
+      <div class="gx-grid">
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">1</span><span data-en="From the website">من الموقع</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Open this page in your phone browser.">افتح الصفحة دي من متصفح الموبايل.</li>
+            <li data-en="Tap <b>نزّل هيرو للموبايل</b> in the mobile section.">دوس <b>نزّل هيرو للموبايل</b> في قسم الموبايل.</li>
+            <li data-en="Open the downloaded file. If a warning appears, allow installing from unknown sources.">افتح الملف اللي اتنزّل، ولو ظهر تحذير اسمح بالتثبيت من مصدر غير معروف.</li>
+            <li data-en="Install and open. When a new build is out, download it from this page and install it over the old one.">ثبّت وافتح. ولما تنزل نسخة جديدة نزّلها من الصفحة دي وثبّتها فوق القديمة.</li>
+          </ol>
+          <a class="gx-btn" href="#mobile" data-en="Download Hero for mobile">نزّل هيرو للموبايل</a>
+        </div>
+
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">2</span><span data-en="Prepared store build · v273.0">نسخة المتجر الجاهزة · v273.0</span></h4>
+          <p data-en="This is the prepared store build (versionCode 273), not a Google Play listing. Google Play availability is not implied.">دي نسخة المتجر الجاهزة (versionCode 273)، وليست منشورة على Google Play.</p>
+          <a class="gx-btn" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" target="_blank" rel="noopener" data-en="Download prepared store build v273.0">نزّل نسخة المتجر الجاهزة v273.0</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 3) التركيب على التليفزيون ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">3</span>
+        <div>
+          <h3 class="gx-t" data-en="Installing on your TV">التركيب على التليفزيون</h3>
+          <p class="gx-sub" data-en="Hero TV is a separate app with its own file, made for the big screen. Most Android TVs have no browser, so pick the route that suits you.">هيرو TV نسخة تانية غير نسخة الموبايل وبتنزل بملف لوحدها. معظم تلفزيونات أندرويد مفيهاش متصفح، فاختار أسهل طريق ليك.</p>
+        </div>
+      </div>
+
+      <div class="gx-grid">
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">1</span><span data-en="With the Downloader app">بتطبيق Downloader</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Install <b>Downloader</b> from the Google Play Store on your TV.">نزّل تطبيق <b>Downloader</b> من متجر جوجل على التليفزيون.</li>
+            <li data-en="Open it and type <b class=&quot;gx-url&quot; dir=&quot;ltr&quot;>instinct-ycocoj.github.io/hero</b> in the address bar.">افتحه، واكتب في خانة العنوان <b class="gx-url" dir="ltr">instinct-ycocoj.github.io/hero</b>.</li>
+            <li data-en="From the page, download the <b>Hero TV</b> file.">من الصفحة نزّل ملف <b>هيرو TV</b>.</li>
+            <li data-en="Allow installing from unknown sources, then tap <b>Install</b>.">اسمح بالتثبيت من مصدر غير معروف، وبعدها دوس <b>تثبيت</b>.</li>
+          </ol>
+        </div>
+
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">2</span><span data-en="With a USB stick">بفلاشة</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Download the Hero TV file on your phone or computer.">نزّل ملف هيرو TV على الموبايل أو الكمبيوتر.</li>
+            <li data-en="Copy it to a USB stick.">حطه على فلاشة USB.</li>
+            <li data-en="Plug the stick into the TV, open it with a file manager, and tap the file.">وصّل الفلاشة بالتليفزيون، افتحها بمدير ملفات، ودوس على الملف عشان يثبت.</li>
+          </ol>
+        </div>
+
+        <div class="gx-card gx-dashed">
+          <h4><span class="gx-chip" aria-hidden="true">3</span><span data-en="From APKPure">من APKPure</span><span class="gx-soon" data-en="Soon">قريبًا</span></h4>
+          <p data-en="Once it's published there, search for it inside the APKPure app on your TV and install it from there.">بعد ما ينشر على APKPure، هتلاقيه بالبحث جوه تطبيق APKPure على التليفزيون وتثبته من هناك.</p>
+        </div>
+      </div>
+
+      <p class="gx-note" data-en="Your TV needs to be Android TV or an Android box. If it isn't, play on your phone and send the picture to the screen over DLNA. And if Downloader can't open the page, the USB route above gets you the same file."><b>ملاحظة:</b> التليفزيون لازم يكون أندرويد TV أو بوكس أندرويد. لو تليفزيونك مش أندرويد، شغّل من موبايلك وابعت الصورة للشاشة بالكاست (DLNA). ولو Downloader مش عارف يفتح الصفحة، طريق الفلاشة اللي فوق بيوصّل لنفس الملف.</p>
+    </div>
+  </div>
+</section>
+
+  <section id="screens" class="shots">
+    <h2 data-en="Inside the app">من جوه التطبيق</h2>
+    <div class="phone-strip" role="list">
+      <figure role="listitem"><img src="screen-home.webp" width="540" height="1170" alt="الرئيسية: بانر فيلم وصف قنوات مباشرة" data-en-alt="Home: a film banner and a row of live channels" loading="lazy"><figcaption data-en="Home">الرئيسية</figcaption></figure>
+      <figure role="listitem"><img src="screen-iptv.webp" width="540" height="1170" alt="قائمة القنوات: بحث وتصنيفات وقنوات مصرية" data-en-alt="Channel list: search, categories and Egyptian channels" loading="lazy"><figcaption data-en="Channels">القنوات</figcaption></figure>
+      <figure role="listitem"><img src="screen-library.webp" width="540" height="1170" alt="المكتبة: كمل مشاهدة وأفلام مفتوحة المصدر" data-en-alt="Library: continue watching and open-source films" loading="lazy"><figcaption data-en="Library">المكتبة</figcaption></figure>
+      <figure role="listitem"><img src="screen-kids.webp" width="540" height="1170" alt="ركن الأطفال: حكايات نور وقنوات أطفال" data-en-alt="Kids&#39; corner: Nour&#39;s stories and kids&#39; channels" loading="lazy"><figcaption data-en="Kids&#39; corner">ركن الأطفال</figcaption></figure>
+      <figure role="listitem"><img src="screen-search.webp" width="540" height="1170" alt="بحث القنوات: كتابة اسم القناة وتصفية النتايج" data-en-alt="Channel search: typing a channel name and filtering the results" loading="lazy"><figcaption data-en="Search">البحث</figcaption></figure>
+    </div>
+
+    <h3 data-en="On the big screen">على الشاشة الكبيرة</h3>
+    <div class="tv-grid">
+      <figure><img src="tv-home.webp" width="1280" height="720" alt="هيرو TV: جريد قنوات بشرائح الكل وأطفال وأنمي ورياضة وأفلام" data-en-alt="Hero TV: a channel grid with tabs for All, Kids, Anime, Sports and Movies" loading="lazy"><figcaption data-en="Channel grid on Hero TV">جريد القنوات على هيرو TV</figcaption></figure>
+      <figure><img src="tv-films.webp" width="1280" height="720" alt="هيرو TV: شريحة الأفلام في المكتبة" data-en-alt="Hero TV: the Movies tab in the library" loading="lazy"><figcaption data-en="Movies tab">شريحة الأفلام</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features" class="feats">
+    <h2 data-en="Features">الميزات</h2>
+    <div class="feat-grid">
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg></span>
+        <h3 data-en="Updating the app">تحديث التطبيق</h3>
+        <p data-en="When a new build is out, download the APK from this page and install it over the one you have. Your data stays as it is.">لما تنزل نسخة جديدة، نزّل الـAPK من الصفحة دي وثبّته فوق النسخة اللي عندك. بياناتك بتفضل زي ما هي.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16.2 5.6a3 3 0 010 5.4"/><path d="M18.4 20c0-2.4-1-4-2.6-4.8"/></svg></span>
+        <h3 data-en="Profiles">بروفايلات</h3>
+        <p data-en="More than one profile on the same device, each with its own channels and library. The kids&#39; profile is locked with a PIN.">أكتر من بروفايل على نفس الجهاز، وكل واحد بقنواته ومكتبته. وبروفايل الأطفال مقفول برقم سري.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.8v5.6c0 4.3-2.9 7.6-7 9.6-4.1-2-7-5.3-7-9.6V5.8z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+        <h3 data-en="Kids&#39; corner">ركن الأطفال</h3>
+        <p data-en="Nour&#39;s stories, kids&#39; and learning channels, fully filtered with no adult content.">حكايات نور وقنوات أطفال وتعليمية، مفلترة بالكامل من غير أي محتوى للكبار.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M8 3.5l4 3.5 4-3.5"/><path d="M10.5 11.5l4 2.5-4 2.5z"/></svg></span>
+        <h3 data-en="Anime &amp; cartoons">الأنمي والرسوم</h3>
+        <p data-en="186 anime and cartoon channels in one tab, with Arabic and foreign filters inside the tab.">١٨٦ قناة أنمي ورسوم في تبويب واحد، مع فلترة عربي/أجنبي جوه التبويب.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.8 2.6 2.8 14.4 0 17M12 3.5c-2.8 2.6-2.8 14.4 0 17"/></svg></span>
+        <h3 data-en="Language learning">تعليم اللغات</h3>
+        <p data-en="Videos and podcasts for learning English, Arabic, French and German, split by level.">فيديوهات وبودكاست لتعلم الإنجليزي والعربي والفرنساوي والألماني، مقسّمة بالمستوى.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M3 19.5a8 8 0 018 8"/></svg></span>
+        <h3 data-en="Library &amp; casting">المكتبة والبث</h3>
+        <p data-en="Movies, series and channels in one place, and send whatever you&#39;re watching from your phone to the TV or set-top box.">أفلام ومسلسلات وقنوات في مكان واحد، وابعت اللي بتتفرج عليه من الموبايل على التلفزيون أو الرسيفر.</p>
+      </article>
+      <article class="feat">
+        <span class="feat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0"/><path d="M12 17.5V21M8.5 21h7"/></svg></span>
+        <h3 data-en="Podcasts">بودكاست</h3>
+        <p data-en="Play podcasts inside the app itself, without opening another app.">شغّل البودكاست جوه التطبيق نفسه، من غير ما تفتح تطبيق تاني.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="plans" class="plans">
+    <h2 data-en="Plans">الباقات</h2>
+    <div class="plan-grid">
+      <article class="plan">
+        <h3 data-en="Free">المجاني</h3>
+        <p class="plan-price" data-en="Free">مجانًا</p>
+        <p class="plan-sub" data-en="All content, with ads">كل المحتوى، بإعلانات</p>
+        <ul class="plan-list">
+          <li data-en="All content">كل المحتوى</li>
+          <li data-en="With ads">بإعلانات</li>
+        </ul>
+        <a class="plan-btn plan-btn-ghost" href="#mobile" data-en="Download the app">نزّل التطبيق</a>
+      </article>
+      <article class="plan">
+        <h3 data-en="Monthly">شهري</h3>
+        <p class="plan-price" data-en="EGP 100">١٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="شهري" data-en="Subscribe">اشترك</button>
+      </article>
+      <article class="plan plan-featured">
+        <h3 data-en="Yearly">سنوي</h3>
+        <p class="plan-price" data-en="EGP 500">٥٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          <li data-en="Cheaper than monthly over a year">أوفر من الشهري على السنة</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="سنوي" data-en="Subscribe">اشترك</button>
+      </article>
+      <article class="plan">
+        <h3 data-en="Lifetime">مدى الحياة</h3>
+        <p class="plan-price" data-en="EGP 900">٩٠٠ جنيه</p>
+        <p class="plan-sub" data-en="No ads">من غير إعلانات</p>
+        <ul class="plan-list">
+          <li data-en="No ads">من غير إعلانات</li>
+          <li data-en="5 profiles">٥ بروفايلات</li>
+          <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          <li data-en="One payment, no renewal">دفعة واحدة، من غير تجديد</li>
+        </ul>
+        <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة" data-en="Subscribe">اشترك</button>
+      </article>
+    </div>
+    <p class="plan-note" id="plans-note" role="status" hidden data-en="Payments are coming soon. We&#39;re setting up checkout and will announce it here as soon as it&#39;s live.">الدفع قريب — بنجهّز طريقة الدفع، وهنعلن هنا أول ما تتوفر.</p>
+  </section>
+
+  <section id="log" class="log">
+    <h2 data-en="Release history">سجل الإصدارات</h2>
+    <p class="body" id="log-intro" data-en="The prepared store build is v273.0 (versionCode 273), the latest build available on the site. It is not on Google Play.">نسخة المتجر الجاهزة هي v273.0 (versionCode 273)، وهي أحدث نسخة متاحة على الموقع. نسخة المتجر ليست متاحة على Google Play.</p>
+
+    <h3 data-en="Hero for mobile">هيرو للموبايل</h3>
+    <div class="rel-list" id="log-mobile">
+      <details open>
+        <summary><span class="rel-ver">v273.0</span><span class="rel-meta">versionCode 273 · الإصدار الحالي</span></summary>
+        <p>بناء جديد.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v273.0</span><span class="rel-meta">versionCode 273 · استُبدلت بـ273.0</span></summary>
+        <p>التسجيل بقى شغّال: الإيميل اللي التطبيق بيسأل عليه مرة واحدة بيتسجل فعلًا من النسخة دي (كان لسه مش متوصل في 268.0).</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v268.0</span><span class="rel-meta">versionCode 268 · استُبدلت بـ269.0</span></summary>
+        <p>التطبيق بقى يسأل على الإيميل مرة واحدة (وينفع تتخطاه)، وتنبيه قبل انتهاء الاشتراك، والتحديث بقى يتشيك كل ساعة ولو التنزيل مكملش بيوديك لصفحة التحميل.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v263.0</span><span class="rel-meta">versionCode 263 · استُبدلت بـ268.0</span></summary>
+        <p>بناء جديد.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v259.0</span><span class="rel-meta">versionCode 259 · استُبدلت بـ263.0</span></summary>
+        <p>شاشة أول تشغيل: خطوة البلد كانت بتترسم بارتفاع صفر ومش بتتقري، فمين ثبّت 257 اتعلق على شاشة مش قادر يكمل منها. النسخة دي بتصلّحها.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v257.0</span><span class="rel-meta">versionCode 257 · استُبدلت بـ259.0</span></summary>
+        <p>شاشة أول تشغيل بترحّب بالمستخدم وتجهّز التطبيق من أول مرة، والرئيسية مش بتفضل فاضية: التطبيق بيحط محتوى افتراضي من أول تشغيل.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v258.0</span><span class="rel-meta">versionCode 249</span></summary>
+        <p>بانر المشغل بيختفي دايمًا (بيعد 3 ثواني من لحظة ما الصورة تبقى قابلة للتشغيل، وبيعيد المحاولة بدل ما يستسلم وقت التحميل)، وكل حاجة كانت بتفتح متصفح برّه بقت جوه هيرو: زرار «افتح في المتصفح» اتشال من مواقعي، وعناصر الويب في الرئيسية والمكتبة بتفتح في متصفح التطبيق، وزرار يوتيوب اتشال من حلقات الأطفال، وكروت القنوات بترجع للصفحة جوه التطبيق، وسطر الترخيص/المصدر بيفتح جوه التطبيق. والإعدادات بقى فيها سطر بيظهر بس لما التطبيق يكرش، بيعرض التتبع وزرار إرسال.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v254.0</span><span class="rel-meta">versionCode 245</span></summary>
+        <p>تصميم جديد: أسطح سوداء أعمق، أحمر واحد للتحديد والأزرار، كروت الأقسام بقت في الموبايل كمان بأسماء أكبر وإطار أحمر واضح على الكارت المختار، وكارتين إحصائيات تحت البانر (68 قائمة و14,901 قناة).</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v252.0</span><span class="rel-meta">versionCode 243</span></summary>
+        <p>تسجيل الدخول بقى اختياري، والقوائم بقت 68 قائمة فيها 14,901 قناة.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v250.0</span><span class="rel-meta">versionCode 241</span></summary>
+        <p>اللي بيتعرض دلوقتي واللي بعده (now/next) في صفوف القنوات، أكتر من مصدر للدليل، مطابقة أذكى للقنوات، الدليل بيفتح على القايمة اللي انت عليها، واختيار الديكودر لكل قناة لوحدها.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v248.0</span><span class="rel-meta">versionCode 239</span></summary>
+        <p>آخر اللي اتفرجت عليه، تنقّل سريع بين القنوات (zapping)، إخفاء القنوات اللي مش عايزها، تغيير مقاس الصورة، مؤقت النوم، ومعلومات البث.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v246.0</span><span class="rel-meta">versionCode 237</span></summary>
+        <p>شيلنا صلاحية «رؤية كل التطبيقات المثبتة»، فالتطبيق مش بيطلب يشوف باقي التطبيقات.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v244.0</span><span class="rel-meta">versionCode 235</span></summary>
+        <p>عدّاد للتحميل وفتح التطبيق، والتحديث التلقائي بيوصّل أحدث نسخة.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v222.0</span><span class="rel-meta">versionCode 213 · 22.1 ميجا</span></summary>
+        <p>بناء جديد</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v220.0</span><span class="rel-meta">versionCode 211 · 22.1 ميجا</span></summary>
+        <p>كل الحوارات في التطبيق بقت بشكل موحد أسود وأحمر</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v218.0</span><span class="rel-meta">versionCode 209 · 22.1 ميجا</span></summary>
+        <p>ترجمة إنجليزية كاملة، قائمة مصادر قنوات جديدة، شاشة تفعيل الاشتراك، وإصلاحات</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v199</span><span class="rel-meta">versionCode 190</span></summary>
+        <p>تسجيل الدخول بجوجل، المساعد الذكي جوّه التطبيق، صف قرآن بالبوسترات، تصميم أنظف وأسرع</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v195</span><span class="rel-meta">versionCode 186</span></summary>
+        <p>المساعد الذكي جوّه التطبيق، صف قرآن بالبوسترات، تصميم أنظف وأسرع</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v193</span><span class="rel-meta">versionCode 184</span></summary>
+        <p>التحديث التلقائي: التطبيق بيعرض شاشة تحديث لما تنزل نسخة جديدة، وينزّلها ويثبتها بضغطة</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v191</span><span class="rel-meta">versionCode 182</span></summary>
+        <p>تبويب «أنمي ورسوم» بكل قنوات الرسوم (186 قناة)، والاسم الجديد في العنوان والشريحة والشريط السفلي، وشرائح فلترة جوه التبويب.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v189</span><span class="rel-meta">versionCode 180</span></summary>
+        <p>الأنمي بقى ظاهر في ٤ أماكن (بلاطة في الرئيسية، شريحة في القنوات، شريحة في الرئيسية، زرار في الشريط السفلي)، والفلتر بتاع ركن الأطفال مش بيأثر على قايمة IPTV.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v187</span><span class="rel-meta">versionCode 178 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>ركن الأطفال: صفوف الحلقات بقى العنوان في عموده والتاريخ سطر لوحده وزرار «بث» في عمود منفصل، بلاطات الأطفال بقت بحرف بلون العلامة، وجريد الأطفال اتظبط. صف البلاطات في آخر الرئيسية بقى بيدخل كامل من غير قص، شرائح الرئيسية بتتقاس على عرض الشاشة، كارت جهاز الكاست بقى بارتفاعه الصح، هيدر IPTV رجع لفوق، ونافذة إضافة قائمة بقت غامقة زي باقي التطبيق.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v185</span><span class="rel-meta">versionCode 176 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>الأنمي اتشال من ركن الأطفال بالكامل، واتضاف فلتر يمنع أي قناة اسمها أو تصنيفها فيه أنمي إنها تظهر في الركن حتى لو جاية من قايمة IPTV مكتوب عليها كرتون. قسم الأنمي اللي كان فيه صفّين روابط اتشال من الشاشة.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v183</span><span class="rel-meta">versionCode 174 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>شرائح الرئيسية بقت تدخل كلها في عرض الشاشة من غير ما آخر شريحة تتقص عند الحافة، وحجم خطها بيتظبط على عدد الشرائح.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v181</span><span class="rel-meta">versionCode 172 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>صفوف فيديوهات ركن الأطفال اتصلحت: العنوان في عموده لوحده على سطرين وبعده «…»، والتاريخ سطر تحته، وزرار «بث» في عمود منفصل على الشمال بدل ما كان راكب على النص.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v173</span><span class="rel-meta">versionCode 164 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>كروت الأطفال بقت ترسم أول حرف من اسم القناة بلون العلامة بدل ما كانت تطلع مربع لون فاضي لما مفيش لوجو في الأصول.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v142</span><span class="rel-meta">versionCode 133 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>إصلاح كراشات: مرجع مخدش في الحسبان في سيرفر الملفات، وخدمة الشاشة بقت توقف نفسها لو البيانات ناقصة بدل ما تكرش، وإصلاح السحب والكابشن.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v101</span><span class="rel-meta">versionCode 92 · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>أول نسخة متجر على الباكدج الجديد <bdi>com.hero.tv</bdi>، ولوحة الإدارة مش موجودة فيها خالص (لا كلاس ولا سطر في المانيڤست).</p>
+      </details>
+    </div>
+    <p class="tiny" id="log-note" data-en="Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.">الإصدارات اللي بين الأرقام دي كانت بناءات سريعة في نفس اليوم أثناء التصليح، من غير سطر تغيير مسجّل، فمش مكتوب لها وصف هنا.</p>
+
+    <h3 data-en="Hero TV">هيرو TV</h3>
+    <div class="rel-list" id="log-tv">
+      <details open>
+        <summary><span class="rel-ver">v2</span><span class="rel-meta">versionCode 2 (1.1) · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>جريد ٨ كروت في الصف بكارت مربع ولوجو كبير واسم القناة في سطرين، شريحة «أفلام» بتعرض مكتبة الأفلام، شاشة مشغل بتحكم ريموت واضح، وأيقونة وبانر التليفزيون الرسميين.</p>
+      </details>
+      <details>
+        <summary><span class="rel-ver">v1</span><span class="rel-meta">versionCode 1 (1.0) · ٧ ديسمبر ٢٠٢٦</span></summary>
+        <p>أول نسخة من تطبيق التليفزيون: شاشة رئيسية فيها جريد قنوات وفوكس بالريموت، وباكدج مستقل <bdi>com.hero.tvapp</bdi>.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <img src="icon-tv.png" width="28" height="28" alt="">
+  <p data-en="Hero · an Android app for channels and casting">هيرو · تطبيق أندرويد للقنوات والكاست</p>
+  <p><a id="privacy-link" href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a></p>
+  <p class="tiny" id="last-updated">آخر تحديث للصفحة: ٩ ديسمبر ٢٠٢٦</p>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll(".js-subscribe").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = btn.getAttribute("data-plan") || "";
+      location.href = "subscribe.html" + (p ? "?plan=" + encodeURIComponent(p) : "");
+    });
+  });
+})();
+</script>
+<script src="app.js" defer></script>
+<style>
+#asst{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;font-family:inherit;font-size:14px;line-height:1.6}
+#asst *{box-sizing:border-box}
+#asst .asst-fab{display:flex;align-items:center;gap:8px;background:var(--red,#ff2f45);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#asst .asst-fab:hover{filter:brightness(1.07)}
+#asst .asst-panel{position:absolute;inset-inline-end:0;bottom:64px;width:min(370px,calc(100vw - 32px));height:min(540px,72vh);display:none;flex-direction:column;background:#111010;color:#f2eeee;border:1px solid #332b2b;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);direction:inherit}
+#asst.open .asst-panel{display:flex}
+#asst .asst-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2323;background:#151313}
+#asst .asst-title{flex:1;font-weight:800;font-size:14px}
+#asst .asst-badge{font-size:11px;font-weight:700;color:#ff8a96;background:rgba(255,47,69,.12);border:1px solid rgba(255,47,69,.35);border-radius:999px;padding:2px 8px}
+#asst .asst-ico{width:30px;height:30px;border-radius:9px;border:1px solid #332b2b;background:#1a1717;color:#f2eeee;cursor:pointer;font:inherit;font-size:15px;line-height:1}
+#asst .asst-ico:hover{border-color:var(--red,#ff2f45)}
+#asst .asst-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+#asst .asst-msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+#asst .asst-msg.me{align-self:flex-start;background:rgba(255,47,69,.16);border:1px solid rgba(255,47,69,.3)}
+#asst .asst-msg.bot{align-self:flex-end;background:#1b1818;border:1px solid #2e2727}
+#asst .asst-msg.err{align-self:stretch;max-width:100%;background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.4);color:#ffc2c2;font-size:12.5px}
+#asst .asst-foot{border-top:1px solid #2a2323;padding:10px;display:flex;gap:8px;background:#151313}
+#asst .asst-in{flex:1;min-width:0;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:10px;font:inherit;resize:none;height:44px}
+#asst .asst-send{background:var(--red,#ff2f45);color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:800;cursor:pointer}
+#asst .asst-send[disabled]{opacity:.5;cursor:default}
+#asst .asst-set{padding:12px;overflow-y:auto;display:none;flex-direction:column;gap:10px}
+#asst.set .asst-set{display:flex}
+#asst.set .asst-body,#asst.set .asst-foot{display:none}
+#asst .asst-set label{font-size:12px;font-weight:700;color:#c9c1c1;display:block;margin-bottom:4px}
+#asst .asst-set select,#asst .asst-set input{width:100%;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:9px 10px;font:inherit}
+#asst .asst-note{font-size:11.5px;color:#9a9090;line-height:1.7}
+#asst .asst-row{display:flex;gap:8px}
+#asst .asst-btn{flex:1;background:#1f1b1b;border:1px solid #332b2b;color:#f2eeee;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
+#asst .asst-btn.pri{background:var(--red,#ff2f45);border-color:transparent;color:#fff}
+#asst .asst-ok{font-size:12px;color:#63d68a;font-weight:700}
+</style>
+<script>
+(function () {
+  'use strict';
+  var LS = { prov: 'hero-asst-provider', key: 'hero-asst-key', model: 'hero-asst-model' };
+  var WORKER = 'https://hero-assistant.hosneyface.workers.dev/';
+  var SYS = [
+    'إنت مساعد موقع تطبيق هيرو (Hero). هيرو تطبيق IPTV عربي للأندرويد والتلفزيون: بيشغّل قنواتك ومسلسلاتك وأفلامك من لينك M3U أو سيرفر Xtream، وفيه كاست على الشاشة (DLNA).',
+    'الموقع: https://instinct-ycocoj.github.io/hero/ — التحميل من قسم الإصدارات، وفيه قسم «شرح IPTV» بالخطوات والصور.',
+    'خطوات إضافة قائمة: تاب IPTV في الشريط اللي تحت ← «قائمة جديدة» ← اكتب اسم ← الصق لينك M3U (أو بيانات Xtream: يوزر + باسورد) ← «حفظ» واستنى القنوات تحمّل.',
+    'لو حد سأل عن الأسعار أو الباقات، قوله يشوف قسم «الباقات» في الموقع بدل ما تخمّن أرقام.',
+    'رد باختصار وبنفس لغة السؤال، ولو مش متأكد من حاجة قول إنك مش متأكد.'
+  ].join('\n');
+  var T = {
+    ar: { fab: 'مساعد هيرو', title: 'مساعد هيرو', ph: 'اكتب سؤالك…', send: 'إرسال', set: 'إعدادات',
+      prov: 'المزوّد', g: 'Gemini (الافتراضي)', o: 'ChatGPT (OpenAI)',
+      key: 'مفتاح API بتاعك', model: 'الموديل (سيبه فاضي = تلقائي)',
+      note: 'Gemini شغال جاهز من غير أي مفتاح. الخانة دي لمفتاحك إنت لو عايز تجرب ChatGPT (OpenAI) — بيتخزن في المتصفح بس ومش بيتبعت لسيرفر الموقع.',
+      save: 'حفظ', saved: 'محفوظ ✓', clear: 'مسح المفتاح', needKey: 'افتح الإعدادات وحط مفتاح OpenAI الأول.',
+      fail: 'معلش، مش قادر أرد دلوقتي. جرّب تاني بعد شوية.',
+      quota: 'المساعد مشغول شوية دلوقتي. جرّب تاني بعد دقيقة.',
+      bad: 'حصلت مشكلة في الطلب. جرّب تصيغ السؤال تاني.',
+      hello: 'أهلاً! أنا مساعد هيرو. اسألني عن التطبيق أو إزاي تضيف قائمتك.', wait: 'بيفكر…', newc: 'محادثة جديدة' },
+    en: { fab: 'Hero assistant', title: 'Hero assistant', ph: 'Ask a question…', send: 'Send', set: 'Settings',
+      prov: 'Provider', g: 'Gemini (default)', o: 'ChatGPT (OpenAI)',
+      key: 'Your API key', model: 'Model (leave empty = auto)',
+      note: 'Gemini works out of the box, no key needed. This field is for your own key only if you want to try ChatGPT (OpenAI); it stays in this browser and is never sent to the site server.',
+      save: 'Save', saved: 'Saved ✓', clear: 'Remove key', needKey: 'Open settings and add your OpenAI key first.',
+      fail: 'Sorry, I cannot answer right now. Please try again in a moment.',
+      quota: 'The assistant is busy right now. Please try again in a minute.',
+      bad: 'Something went wrong with that request. Try asking it another way.',
+      hello: 'Hi! I am the Hero assistant. Ask me about the app or how to add your list.', wait: 'Thinking…', newc: 'New chat' }
+  };
+  var hist = [], busy = false;
+  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+  function t(k) { return (T[lang()] || T.ar)[k]; }
+  function el(id) { return document.getElementById(id); }
+
+  var root = document.createElement('div');
+  root.id = 'asst';
+  root.innerHTML =
+    '<button class="asst-fab" id="asst-fab" type="button">💬 <span id="asst-fab-t"></span></button>' +
+    '<div class="asst-panel" role="dialog" aria-label="assistant">' +
+      '<div class="asst-head"><span class="asst-title" id="asst-title"></span><span class="asst-badge" id="asst-badge"></span>' +
+        '<button class="asst-ico" id="asst-gear" type="button" title="settings">⚙</button>' +
+        '<button class="asst-ico" id="asst-close" type="button" title="close">×</button></div>' +
+      '<div class="asst-body" id="asst-body"></div>' +
+      '<div class="asst-foot"><textarea class="asst-in" id="asst-in" rows="1"></textarea>' +
+        '<button class="asst-send" id="asst-send" type="button"></button></div>' +
+      '<div class="asst-set" id="asst-set">' +
+        '<div><label for="asst-prov"></label><select id="asst-prov"><option value="gemini"></option><option value="openai"></option></select></div>' +
+        '<div><label for="asst-key"></label><input id="asst-key" type="password" autocomplete="off" spellcheck="false"></div>' +
+        '<div><label for="asst-model"></label><input id="asst-model" type="text" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="asst-note" id="asst-note"></div>' +
+        '<div class="asst-row"><button class="asst-btn pri" id="asst-save" type="button"></button>' +
+          '<button class="asst-btn" id="asst-clear" type="button"></button></div>' +
+        '<div class="asst-row"><button class="asst-btn" id="asst-new" type="button"></button></div>' +
+        '<div class="asst-ok" id="asst-ok"></div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(root);
+
+  function paint() {
+    el('asst-fab-t').textContent = t('fab');
+    el('asst-title').textContent = t('title');
+    el('asst-send').textContent = t('send');
+    el('asst-in').placeholder = t('ph');
+    el('asst-in').setAttribute('aria-label', t('ph'));
+    el('asst-gear').setAttribute('aria-label', t('set'));
+    el('asst-close').setAttribute('aria-label', t('set'));
+    el('asst-note').textContent = t('note');
+    el('asst-save').textContent = t('save');
+    el('asst-clear').textContent = t('clear');
+    el('asst-new').textContent = t('newc');
+    document.querySelector('#asst label[for=asst-prov]').textContent = t('prov');
+    document.querySelector('#asst label[for=asst-key]').textContent = t('key');
+    document.querySelector('#asst label[for=asst-model]').textContent = t('model');
+    document.querySelector('#asst #asst-prov option[value=gemini]').textContent = t('g');
+    document.querySelector('#asst #asst-prov option[value=openai]').textContent = t('o');
+    var p = get('prov') || 'gemini';
+    el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
+    var body = el('asst-body');
+    if (!body.childElementCount) bubble('bot', t('hello'));
+    else if (!hist.length && body.childElementCount === 1) body.firstChild.textContent = t('hello');
+  }
+  function get(k) { try { return localStorage.getItem(LS[k]); } catch (e) { return null; } }
+  function set(k, v) { try { if (v) localStorage.setItem(LS[k], v); else localStorage.removeItem(LS[k]); } catch (e) {} }
+
+  function bubble(who, text) {
+    var d = document.createElement('div');
+    d.className = 'asst-msg ' + who;
+    d.textContent = text;
+    el('asst-body').appendChild(d);
+    el('asst-body').scrollTop = el('asst-body').scrollHeight;
+    return d;
+  }
+
+  function apiKey() { return get('key') || ''; }
+  function provider() { return get('prov') === 'openai' ? 'openai' : 'gemini'; }
+  function model() { return get('model') || ''; }
+
+  function resolveModel(prov, key) {
+    var url = prov === 'openai'
+      ? 'https://api.openai.com/v1/models'
+      : 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key);
+    var opt = prov === 'openai' ? { headers: { Authorization: 'Bearer ' + key } } : {};
+    return fetch(url, opt).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (prov === 'openai') {
+        var ids = (d.data || []).map(function (m) { return m.id; });
+        var pick = ids.filter(function (i) { return i === 'gpt-4o-mini'; })[0]
+          || ids.filter(function (i) { return /mini/.test(i) && /^gpt/.test(i); })[0]
+          || ids.filter(function (i) { return /^gpt/.test(i); })[0] || '';
+        return pick;
+      }
+      var ms = (d.models || []).filter(function (m) {
+        return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
+      }).map(function (m) { return (m.name || '').replace(/^models\//, ''); });
+      return ms.filter(function (n) { return /flash/.test(n) && !/thinking|image|live|tts/.test(n); })[0]
+        || ms.filter(function (n) { return /flash/.test(n); })[0]
+        || ms[0] || '';
+    });
+  }
+
+  function ask(prov, key, mdl, msgs) {
+    if (prov === 'openai') {
+      return fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        body: JSON.stringify({
+          model: mdl || 'gpt-4o-mini',
+          messages: [{ role: 'system', content: SYS }].concat(msgs.map(function (m) {
+            return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
+          }))
+        })
+      }).then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok) throw new Error((d.error && d.error.message) || ('HTTP ' + r.status));
+          return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '';
+        });
+      });
+    }
+    return fetch(WORKER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: msgs.map(function (m) {
+          return { role: m.role === 'assistant' ? 'assistant' : 'user', text: m.text };
+        })
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d || !d.reply) { var e2 = new Error('http'); e2.code = r.status; throw e2; }
+        return String(d.reply).trim();
+      });
+    });
+  }
+
+  function send() {
+    if (busy) return;
+    var box = el('asst-in');
+    var text = (box.value || '').trim();
+    if (!text) return;
+    if (provider() === 'openai' && !apiKey()) { bubble('err', t('needKey')); openSet(); return; }
+    box.value = '';
+    bubble('me', text);
+    hist.push({ role: 'user', text: text });
+    var wait = bubble('bot', t('wait'));
+    busy = true; el('asst-send').disabled = true;
+    var prov = provider(), key = apiKey(), mdl = model();
+    var go = (prov === 'openai' && !mdl) ? resolveModel(prov, key).then(function (m) {
+      if (m) set('model', m);
+      return m;
+    }).catch(function () { return ''; }) : Promise.resolve(mdl);
+    go.then(function (m) { return ask(prov, key, m, hist); }).then(function (out) {
+      wait.remove();
+      if (!out) out = '(empty reply)';
+      hist.push({ role: 'assistant', text: out });
+      bubble('bot', out);
+    }).catch(function (e) {
+      wait.remove();
+      var c = e && e.code;
+      var msg = t('fail');
+      if (c === 429 || c === 403) msg = t('quota');
+      else if (c === 400 || c === 401 || c === 404) msg = t('bad');
+      bubble('err', msg + (c ? ' (' + c + ')' : ''));
+    }).then(function () { busy = false; el('asst-send').disabled = false; });
+  }
+
+  function openSet() { root.classList.add('set'); el('asst-prov').value = provider(); el('asst-key').value = ''; el('asst-model').value = model(); el('asst-ok').textContent = apiKey() ? t('saved') : ''; }
+
+  el('asst-fab').addEventListener('click', function () { root.classList.toggle('open'); if (root.classList.contains('open')) { root.classList.remove('set'); el('asst-in').focus(); } });
+  el('asst-close').addEventListener('click', function () { root.classList.remove('open'); });
+  el('asst-gear').addEventListener('click', function () { if (root.classList.contains('set')) root.classList.remove('set'); else openSet(); });
+  el('asst-send').addEventListener('click', send);
+  el('asst-in').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+  el('asst-save').addEventListener('click', function () {
+    var p = el('asst-prov').value === 'openai' ? 'openai' : 'gemini';
+    set('prov', p);
+    var k = (el('asst-key').value || '').trim();
+    if (k) set('key', k);
+    var m = (el('asst-model').value || '').trim();
+    set('model', m);
+    el('asst-key').value = '';
+    el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
+    el('asst-ok').textContent = t('saved');
+    if (!m && p === 'openai' && apiKey()) {
+      resolveModel(p, apiKey()).then(function (r) {
+        if (r) { set('model', r); el('asst-model').value = r; }
+      }).catch(function () {});
+    }
+  });
+  el('asst-clear').addEventListener('click', function () {
+    set('key', ''); set('model', ''); el('asst-key').value = ''; el('asst-model').value = '';
+    el('asst-ok').textContent = '';
+  });
+  el('asst-new').addEventListener('click', function () {
+    hist = []; el('asst-body').innerHTML = ''; root.classList.remove('set'); bubble('bot', t('hello'));
+  });
+
+  paint();
+  var lt = el('lang-toggle');
+  if (lt) lt.addEventListener('click', function () { setTimeout(paint, 60); });
+  try {
+    new MutationObserver(function () { paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  function txt(el,fn){ if(el) el.textContent = fn(el.textContent); }
+  function setM(v){
+    var els=document.querySelectorAll('#cta-mobile .ver, #cta-store .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
+    txt(document.getElementById('mobile-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
+    txt(document.getElementById('mobile-meta'), function(){ return ((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Latest v'+v.versionName+' · versionCode '+v.versionCode) : ('آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'); });
+  }
+  function setStore(v){
+    var st=document.getElementById('cta-store');
+    if(st){
+      st.setAttribute('data-en','Prepared store build v'+v.versionName+' (not on Google Play)');
+      var sp=st.querySelector('.ver');
+      if(sp) sp.textContent='v'+v.versionName;
+      else st.textContent=((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Prepared store build v'+v.versionName+' (not on Google Play)') : ('نسخة المتجر الجاهزة v'+v.versionName);
+    }
+    var _cs=document.querySelectorAll('.gx-card'),s=null,p=null,a=null;
+    for(var _i=0;_i<_cs.length;_i++){ if(_cs[_i].querySelector('a.gx-btn[href*="counter/download?file=mobile"]')){ s=_cs[_i].querySelector('h4 span[data-en]'); p=_cs[_i].querySelector('p[data-en]'); a=_cs[_i].querySelector('a.gx-btn'); } }
+    if(s){ s.textContent='نسخة المتجر الجاهزة · v'+v.versionName; s.setAttribute('data-en','Prepared store build · v'+v.versionName); }
+    if(p){ p.textContent='دي نسخة المتجر الجاهزة (versionCode '+v.versionCode+')، وليست منشورة على Google Play.'; p.setAttribute('data-en','This is the prepared store build (versionCode '+v.versionCode+'), not a Google Play listing. Google Play availability is not implied.'); }
+    if(a){ a.textContent='نزّل نسخة المتجر الجاهزة v'+v.versionName; a.setAttribute('data-en','Download prepared store build v'+v.versionName); }
+  }
+  function setT(v){
+    var els=document.querySelectorAll('#cta-tv .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
+    txt(document.getElementById('tv-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
+  }
+  function keep(fn,v){ var n=0; var iv=setInterval(function(){ fn(v); if(++n>14) clearInterval(iv); },400); fn(v); }
+  function run(){
+    fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName){ keep(setM,v); keep(setStore,v); } }).catch(function(){});
+    fetch('version-tv.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setT,v); }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+</body>
+</html>
