@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v257.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v259.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v257.0",
-    "versionCode": "257",
+    "version": "v259.0",
+    "versionCode": "259",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,13 +42,18 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v257.0 (versionCode 257), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v259.0 (versionCode 259), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v259.0",
+        "meta": "versionCode 259 · current release",
+        "notes": "First run: the country step rendered with zero height, so anyone who installed 257 was stuck on a screen they could not dismiss. This build fixes it."
+      },
+      {
         "version": "v257.0",
-        "meta": "versionCode 257 · current release",
-        "notes": "A first-run screen that welcomes you and sets the app up on first launch, and the home screen never stays empty: the app seeds default content from the first run."
+        "meta": "versionCode 257",
+        "notes": "A first-run screen that welcomes you and sets the app up on first launch, and the home screen never stays empty: the app seeds default content from the first run. Replaced by 259.0."
       },
       {
         "version": "v258.0",
