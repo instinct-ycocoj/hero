@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v252.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v254.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v252.0",
-    "versionCode": "243",
+    "version": "v254.0",
+    "versionCode": "245",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,12 +42,17 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v252.0 (versionCode 243), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v254.0 (versionCode 245), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v254.0",
+        "meta": "versionCode 245 · current release",
+        "notes": "New build"
+      },
+      {
         "version": "v252.0",
-        "meta": "versionCode 243 · current release",
+        "meta": "versionCode 243",
         "notes": "Sign-in is now optional, and there are 68 playlists with 14,901 channels."
       },
       {
