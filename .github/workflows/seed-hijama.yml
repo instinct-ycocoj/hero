@@ -1,0 +1,30 @@
+name: seed-hijama
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site into hijama/
+        run: |
+          set -e
+          TAR=$(ls *-hijama-site.tar-*.gz | head -1)
+          echo "using $TAR"
+          rm -rf hijama
+          mkdir -p hijama
+          tar xzf "$TAR" -C hijama --strip-components=1
+          rm -f "$TAR"
+          find hijama -type f | sort
+          echo "count: $(find hijama -type f | wc -l)"
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "seed-bot"
+          git config user.email "seed-bot@users.noreply.github.com"
+          git rm -q .github/workflows/seed-hijama.yml || true
+          git add -A hijama
+          git commit -m "Publish hijama site"
+          git push
