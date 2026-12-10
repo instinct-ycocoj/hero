@@ -842,22 +842,23 @@
 <script>
 (function(){
   function txt(el,fn){ if(el) el.textContent = fn(el.textContent); }
-  function ver(sel,name){
-    var els=document.querySelectorAll(sel);
-    for(var i=0;i<els.length;i++) els[i].textContent='v'+name;
-  }
-  function load(file,cb){
-    try{ fetch(file,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) cb(v); }).catch(function(){}); }catch(e){}
-  }
-  load('version-mobile.json',function(v){
-    ver('#cta-mobile .ver, #cta-store .ver', v.versionName);
+  function setM(v){
+    var els=document.querySelectorAll('#cta-mobile .ver, #cta-store .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
     txt(document.getElementById('mobile-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
-    txt(document.getElementById('mobile-meta'), function(t){ return 'آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'; });
-  });
-  load('version-tv.json',function(v){
-    ver('#cta-tv .ver', v.versionName);
+    txt(document.getElementById('mobile-meta'), function(){ return 'آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'; });
+  }
+  function setT(v){
+    var els=document.querySelectorAll('#cta-tv .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
     txt(document.getElementById('tv-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
-  });
+  }
+  function keep(fn,v){ var n=0; var iv=setInterval(function(){ fn(v); if(++n>14) clearInterval(iv); },400); fn(v); }
+  function run(){
+    fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setM,v); }).catch(function(){});
+    fetch('version-tv.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setT,v); }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 </script>
 </body>
