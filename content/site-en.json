@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v269.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v273.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v269.0",
-    "versionCode": "269",
+    "version": "v273.0",
+    "versionCode": "273",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,12 +42,17 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v269.0 (versionCode 269), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v273.0 (versionCode 273), the latest build available on the site. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v273.0",
+        "meta": "versionCode 273 · current release",
+        "notes": "New build."
+      },
+      {
         "version": "v269.0",
-        "meta": "versionCode 269 · current release",
+        "meta": "versionCode 269 · replaced by 273.0",
         "notes": "Signing up works now: the email the app asks for once is actually saved from this build (it was not connected yet in 268.0)."
       },
       {
@@ -200,7 +205,7 @@
     ]
   },
   "footer": {
-    "lastUpdated": "December 9, 2026",
+    "lastUpdated": "December 10, 2026",
     "privacyUrl": "privacy.html"
   }
 }
