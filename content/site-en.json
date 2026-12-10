@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v242.0 (prepared store build, not on Google Play), and TV 1.5.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v248.0 (prepared store build, not on Google Play), and TV 1.5.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "Direct download. No sign-up, no account.",
   "mobile": {
-    "version": "v246.0",
-    "versionCode": "237",
+    "version": "v248.0",
+    "versionCode": "239",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,13 +42,23 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v242.0 (versionCode 233), the same build as the current mobile version. It is not on Google Play.",
+    "intro": "The prepared store build is v248.0 (versionCode 239), the same build as the current mobile version. It is not on Google Play.",
     "note": "Versions between these numbers were quick builds made the same day while fixes were landing. No change line was recorded for them, so they have no notes here.",
     "mobile": [
       {
+        "version": "v248.0",
+        "meta": "versionCode 239 · current release",
+        "notes": "Recently watched, quick channel zapping, hiding channels you do not want, picture size, a sleep timer, and stream info."
+      },
+      {
         "version": "v246.0",
-        "meta": "versionCode 233 · current release",
-        "notes": "New podcast sections for men, women, kids and comedy, plus live-stream caption fixes and duplicate-channel cleanup."
+        "meta": "versionCode 237",
+        "notes": "Removed the broad app-visibility permission, so the app no longer asks to see every installed app."
+      },
+      {
+        "version": "v244.0",
+        "meta": "versionCode 235",
+        "notes": "A download and app-open counter, and automatic updates that bring the newest build."
       },
       {
         "version": "v230.0",
