@@ -27,9 +27,10 @@ a.dl.tv{background:#1b1214;color:#fff;border:1.5px solid var(--red);box-shadow:n
 .qr svg{display:block;width:100%;height:auto}
 .qr-cap{margin:10px 0 0;font-size:13px;color:#4a4444;font-weight:700}
 .foot{margin:26px 0 0;font-size:12px;color:#6f6767}
-ol.steps{margin:24px 0 0;padding:0 20px 0 0;text-align:right}
-ol.steps li{margin:0 0 14px;font-size:15px;color:#d8d0d0;line-height:1.85}
+ol.steps{margin:24px 0 0;padding:0;list-style:none;counter-reset:step}
+ol.steps li{position:relative;margin:0 0 15px;padding:0 36px 0 0;font-size:15px;color:#d8d0d0;line-height:1.85}
 ol.steps li b{color:#fff}
+ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;right:0;top:3px;width:24px;height:24px;border-radius:50%;background:rgba(255,47,69,.18);color:#ff7a86;font-weight:800;font-size:13px;line-height:24px;text-align:center}
 p.alt{margin:22px 0 0;font-size:14px;color:var(--dim)}
 p.alt a{color:var(--red);font-weight:700;text-decoration:none}
 hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
