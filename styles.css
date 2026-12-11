@@ -402,3 +402,7 @@ details p {
 
   .features { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Keep Hero video guides inside their responsive cards. */
+.hv-video { display: block; max-width: 100%; height: auto; }
