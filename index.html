@@ -70,6 +70,7 @@
     <a href="#tv" data-en="Hero TV">هيرو TV</a>
     <a href="#screens" data-en="Screens">الشاشات</a>
     <a href="#iptv-guide" data-en="IPTV guide">شرح IPTV</a>
+    <a href="#hero-video-guides" data-en="Video guides">شرح بالفيديو</a>
     <a href="#log" data-en="Releases">الإصدارات</a>
   </nav>
   <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
@@ -366,6 +367,66 @@
     </div>
   </div>
 </section>
+
+
+<section id="hero-video-guides" aria-labelledby="hero-video-guides-title">
+  <div class="hv-wrap">
+    <p class="hv-kicker" data-en="Watch and learn">شرح بالفيديو</p>
+    <h2 id="hero-video-guides-title" data-en="Hero video guides">فيديوهات شرح هيرو</h2>
+    <p class="hv-lede" data-en="Short walkthroughs for the key features in Hero, with Arabic and English versions.">شروحات قصيرة لأهم خطوات استخدام هيرو، بالعربي والإنجليزي.</p>
+
+    <article class="hv-card" data-guide="hero-guide" data-title-ar="شرح هيرو: النقطة الحمرا والاسكرين ميرور وIPTV والتنقل" data-title-en="Hero guide: background play, screen mirroring, IPTV and switching apps">
+      <div class="hv-head">
+        <div>
+          <h3 data-en="Getting started with Hero">شرح استخدام هيرو</h3>
+          <p data-en="Background play, screen mirroring, IPTV and moving between apps.">النقطة الحمرا، الاسكرين ميرور، IPTV والتنقل بين التطبيقات.</p>
+        </div>
+        <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
+      </div>
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-guide/guide-ar.jpg" aria-label="شرح استخدام هيرو بالعربي">
+        <source src="media/hero-guide/guide-ar.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
+    </article>
+
+    <article class="hv-card" data-guide="hero-anime" data-title-ar="شرح قسم الأنمي في هيرو" data-title-en="Hero anime section guide">
+      <div class="hv-head">
+        <div>
+          <h3 data-en="Anime and cartoons">قسم الأنمي</h3>
+          <p data-en="Open the anime tab, choose Arabic or foreign anime, then play and browse.">تاب أنمي ورسوم، ثم أنمي عربي أو أنمي أجنبي، والتشغيل والتنقل.</p>
+        </div>
+        <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
+      </div>
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-anime/anime-ar.jpg" aria-label="شرح قسم الأنمي بالعربي">
+        <source src="media/hero-anime/anime-ar.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#hero-video-guides [data-guide]'));
+  function setCard(card,lang){
+    var video=card.querySelector('video'),source=video&&video.querySelector('source'),button=card.querySelector('.hv-lang');
+    if(!video||!source||!button)return;
+    var base=card.getAttribute('data-guide'),src='media/'+base+'/'+(base==='hero-guide'?'guide':'anime')+'-'+lang+'.mp4';
+    var poster='media/'+base+'/'+(base==='hero-guide'?'guide':'anime')+'-'+lang+'.jpg';
+    if(source.getAttribute('src')!==src){source.setAttribute('src',src);video.setAttribute('poster',poster);video.load();}
+    video.setAttribute('aria-label',card.getAttribute('data-title-'+lang));
+    button.textContent=lang==='ar'?'EN':'AR';
+    button.setAttribute('aria-label',lang==='ar'?'Switch this video to English':'بدّل لغة الفيديو للعربي');
+    button.setAttribute('aria-pressed',lang==='en'?'true':'false');
+  }
+  function setAll(lang){cards.forEach(function(card){setCard(card,lang);});}
+  cards.forEach(function(card){
+    var button=card.querySelector('.hv-lang');
+    button.addEventListener('click',function(){var current=(card.querySelector('video').querySelector('source').getAttribute('src')||'').indexOf('-en.mp4')!==-1?'en':'ar';setCard(card,current==='ar'?'en':'ar');});
+  });
+  setAll(document.documentElement.lang==='en'?'en':'ar');
+  new MutationObserver(function(){setAll(document.documentElement.lang==='en'?'en':'ar');}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 
   <section id="screens" class="shots">
     <h2 data-en="Inside the app">من جوه التطبيق</h2>
