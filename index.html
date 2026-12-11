@@ -383,8 +383,8 @@
         </div>
         <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
       </div>
-      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-guide/guide-ar.jpg" aria-label="شرح استخدام هيرو بالعربي">
-        <source src="media/hero-guide/guide-ar.mp4" type="video/mp4">
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-guide/6-guide-ar.jpg" aria-label="شرح استخدام هيرو بالعربي">
+        <source src="media/hero-guide/hero-guide-ar.mp4" type="video/mp4">
         المتصفح لا يدعم تشغيل الفيديو.
       </video>
     </article>
@@ -397,8 +397,8 @@
         </div>
         <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
       </div>
-      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-anime/anime-ar.jpg" aria-label="شرح قسم الأنمي بالعربي">
-        <source src="media/hero-anime/anime-ar.mp4" type="video/mp4">
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-anime/7-anime-ar.jpg" aria-label="شرح قسم الأنمي بالعربي">
+        <source src="media/hero-anime/9-anime-ar.mp4" type="video/mp4">
         المتصفح لا يدعم تشغيل الفيديو.
       </video>
     </article>
@@ -410,8 +410,9 @@
   function setCard(card,lang){
     var video=card.querySelector('video'),source=video&&video.querySelector('source'),button=card.querySelector('.hv-lang');
     if(!video||!source||!button)return;
-    var base=card.getAttribute('data-guide'),src='media/'+base+'/'+(base==='hero-guide'?'guide':'anime')+'-'+lang+'.mp4';
-    var poster='media/'+base+'/'+(base==='hero-guide'?'guide':'anime')+'-'+lang+'.jpg';
+    var base=card.getAttribute('data-guide');
+    var src=base==='hero-guide'?'media/hero-guide/hero-guide-'+lang+'.mp4':(lang==='ar'?'media/hero-anime/9-anime-ar.mp4':'media/hero-anime/16-animeen720.mp4');
+    var poster=base==='hero-guide'?(lang==='ar'?'media/hero-guide/6-guide-ar.jpg':'media/hero-guide/12-guide-en.jpg'):(lang==='ar'?'media/hero-anime/7-anime-ar.jpg':'media/hero-anime/8-anime-en.jpg');
     if(source.getAttribute('src')!==src){source.setAttribute('src',src);video.setAttribute('poster',poster);video.load();}
     video.setAttribute('aria-label',card.getAttribute('data-title-'+lang));
     button.textContent=lang==='ar'?'EN':'AR';
