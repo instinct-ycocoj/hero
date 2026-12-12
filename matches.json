@@ -1,0 +1,718 @@
+{
+  "updated": "2026-12-12",
+  "credit": "Football data provided by the Football-Data.org API",
+  "compNames": {
+    "egy-pl": "الدوري المصري",
+    "egy-cup": "كأس مصر",
+    "CL": "دوري أبطال أوروبا",
+    "PL": "الدوري الإنجليزي",
+    "BL1": "الدوري الألماني",
+    "SA": "الدوري الإيطالي",
+    "PD": "الدوري الإسباني",
+    "FL1": "الدوري الفرنسي"
+  },
+  "channels": {
+    "egy-pl": [
+      "ON Sport",
+      "أون سبورت",
+      "On Sport"
+    ],
+    "egy-cup": [
+      "ON Sport",
+      "أون سبورت"
+    ],
+    "CL": [
+      "beIN",
+      "بين سبورت",
+      "beIN Sports"
+    ],
+    "PL": [
+      "beIN",
+      "بين سبورت",
+      "beIN Sports"
+    ],
+    "BL1": [
+      "beIN",
+      "بين سبورت"
+    ],
+    "SA": [
+      "beIN",
+      "بين سبورت"
+    ],
+    "PD": [
+      "beIN",
+      "بين سبورت"
+    ],
+    "FL1": [
+      "beIN",
+      "بين سبورت"
+    ]
+  },
+  "matches": [
+    {
+      "id": "fd:558498",
+      "comp": "SA",
+      "home": "SS Lazio",
+      "away": "AS Roma",
+      "start": "2026-12-13T11:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564787",
+      "comp": "PD",
+      "home": "Club Atlético de Madrid",
+      "away": "Valencia CF",
+      "start": "2026-12-13T13:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560682",
+      "comp": "PL",
+      "home": "Sunderland AFC",
+      "away": "Nottingham Forest FC",
+      "start": "2026-12-13T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560685",
+      "comp": "PL",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Everton FC",
+      "start": "2026-12-13T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560688",
+      "comp": "PL",
+      "home": "Arsenal FC",
+      "away": "AFC Bournemouth",
+      "start": "2026-12-13T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558495",
+      "comp": "SA",
+      "home": "FC Internazionale Milano",
+      "away": "Torino FC",
+      "start": "2026-12-13T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559601",
+      "comp": "FL1",
+      "home": "FC Lorient",
+      "away": "Lille OSC",
+      "start": "2026-12-13T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565889",
+      "comp": "BL1",
+      "home": "1. FSV Mainz 05",
+      "away": "SC Freiburg",
+      "start": "2026-12-13T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564781",
+      "comp": "PD",
+      "home": "RC Deportivo La Coruña",
+      "away": "Athletic Club",
+      "start": "2026-12-13T15:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559600",
+      "comp": "FL1",
+      "home": "Stade Rennais FC 1901",
+      "away": "AS Monaco FC",
+      "start": "2026-12-13T16:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560687",
+      "comp": "PL",
+      "home": "Coventry City FC",
+      "away": "Aston Villa FC",
+      "start": "2026-12-13T16:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565891",
+      "comp": "BL1",
+      "home": "TSG 1899 Hoffenheim",
+      "away": "FC Bayern München",
+      "start": "2026-12-13T16:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558493",
+      "comp": "SA",
+      "home": "Parma Calcio 1913",
+      "away": "ACF Fiorentina",
+      "start": "2026-12-13T17:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564786",
+      "comp": "PD",
+      "home": "Real Sociedad de Fútbol",
+      "away": "Getafe CF",
+      "start": "2026-12-13T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565885",
+      "comp": "BL1",
+      "home": "SV Werder Bremen",
+      "away": "Bayer 04 Leverkusen",
+      "start": "2026-12-13T18:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560683",
+      "comp": "PL",
+      "home": "Crystal Palace FC",
+      "away": "Manchester United FC",
+      "start": "2026-12-13T19:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558489",
+      "comp": "SA",
+      "home": "SSC Napoli",
+      "away": "AC Milan",
+      "start": "2026-12-13T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559594",
+      "comp": "FL1",
+      "home": "Olympique Lyonnais",
+      "away": "Olympique de Marseille",
+      "start": "2026-12-13T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564780",
+      "comp": "PD",
+      "home": "Real Madrid CF",
+      "away": "CA Osasuna",
+      "start": "2026-12-13T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "egy-pl-2026-12-14-zamalek",
+      "comp": "egy-pl",
+      "home": "الزمالك",
+      "away": "سموحة",
+      "start": "2026-12-14T15:00:00Z",
+      "venue": "استاد برج العرب",
+      "channel": "ON Sport|أون سبورت"
+    },
+    {
+      "id": "fd:558497",
+      "comp": "SA",
+      "home": "Atalanta BC",
+      "away": "Genoa CFC",
+      "start": "2026-12-14T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "egy-pl-2026-12-14-ahly",
+      "comp": "egy-pl",
+      "home": "الأهلي",
+      "away": "بترول أسيوط",
+      "start": "2026-12-14T18:00:00Z",
+      "channel": "ON Sport|أون سبورت"
+    },
+    {
+      "id": "fd:558496",
+      "comp": "SA",
+      "home": "Juventus FC",
+      "away": "AC Monza",
+      "start": "2026-12-14T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560684",
+      "comp": "PL",
+      "home": "Hull City AFC",
+      "away": "Tottenham Hotspur FC",
+      "start": "2026-12-14T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564778",
+      "comp": "PD",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "RC Celta de Vigo",
+      "start": "2026-12-14T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558482",
+      "comp": "SA",
+      "home": "Frosinone Calcio",
+      "away": "SS Lazio",
+      "start": "2026-12-18T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565894",
+      "comp": "BL1",
+      "home": "FC Bayern München",
+      "away": "SV Werder Bremen",
+      "start": "2026-12-18T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558486",
+      "comp": "SA",
+      "home": "US Lecce",
+      "away": "FC Internazionale Milano",
+      "start": "2026-12-18T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560695",
+      "comp": "PL",
+      "home": "Brentford FC",
+      "away": "Newcastle United FC",
+      "start": "2026-12-19T12:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564797",
+      "comp": "PD",
+      "home": "Sevilla FC",
+      "away": "Real Racing Club de Santander",
+      "start": "2026-12-19T13:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558480",
+      "comp": "SA",
+      "home": "US Sassuolo Calcio",
+      "away": "Parma Calcio 1913",
+      "start": "2026-12-19T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565895",
+      "comp": "BL1",
+      "home": "SV 07 Elversberg",
+      "away": "Hamburger SV",
+      "start": "2026-12-19T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565896",
+      "comp": "BL1",
+      "home": "Bayer 04 Leverkusen",
+      "away": "Eintracht Frankfurt",
+      "start": "2026-12-19T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565899",
+      "comp": "BL1",
+      "home": "1. FSV Mainz 05",
+      "away": "1. FC Köln",
+      "start": "2026-12-19T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565901",
+      "comp": "BL1",
+      "home": "FC Augsburg",
+      "away": "SC Paderborn 07",
+      "start": "2026-12-19T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560692",
+      "comp": "PL",
+      "home": "Leeds United FC",
+      "away": "Fulham FC",
+      "start": "2026-12-19T15:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560696",
+      "comp": "PL",
+      "home": "Manchester City FC",
+      "away": "Hull City AFC",
+      "start": "2026-12-19T15:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560698",
+      "comp": "PL",
+      "home": "AFC Bournemouth",
+      "away": "Coventry City FC",
+      "start": "2026-12-19T15:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564791",
+      "comp": "PD",
+      "home": "Valencia CF",
+      "away": "RCD Espanyol de Barcelona",
+      "start": "2026-12-19T15:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558479",
+      "comp": "SA",
+      "home": "AC Milan",
+      "away": "Como 1907",
+      "start": "2026-12-19T17:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560700",
+      "comp": "PL",
+      "home": "Liverpool FC",
+      "away": "Tottenham Hotspur FC",
+      "start": "2026-12-19T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565898",
+      "comp": "BL1",
+      "home": "RB Leipzig",
+      "away": "Borussia Dortmund",
+      "start": "2026-12-19T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564792",
+      "comp": "PD",
+      "home": "CA Osasuna",
+      "away": "Villarreal CF",
+      "start": "2026-12-19T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558481",
+      "comp": "SA",
+      "home": "AS Roma",
+      "away": "Juventus FC",
+      "start": "2026-12-19T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564793",
+      "comp": "PD",
+      "home": "FC Barcelona",
+      "away": "Real Sociedad de Fútbol",
+      "start": "2026-12-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558484",
+      "comp": "SA",
+      "home": "ACF Fiorentina",
+      "away": "Bologna FC 1909",
+      "start": "2026-12-20T11:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564795",
+      "comp": "PD",
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Málaga CF",
+      "start": "2026-12-20T13:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560693",
+      "comp": "PL",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Ipswich Town FC",
+      "start": "2026-12-20T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565897",
+      "comp": "BL1",
+      "home": "SC Freiburg",
+      "away": "VfB Stuttgart",
+      "start": "2026-12-20T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564794",
+      "comp": "PD",
+      "home": "RC Celta de Vigo",
+      "away": "Club Atlético de Madrid",
+      "start": "2026-12-20T15:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565900",
+      "comp": "BL1",
+      "home": "1. FC Union Berlin",
+      "away": "TSG 1899 Hoffenheim",
+      "start": "2026-12-20T16:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564789",
+      "comp": "PD",
+      "home": "Getafe CF",
+      "away": "Levante UD",
+      "start": "2026-12-20T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565893",
+      "comp": "BL1",
+      "home": "FC Schalke 04",
+      "away": "Borussia Mönchengladbach",
+      "start": "2026-12-20T18:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559587",
+      "comp": "FL1",
+      "home": "Stade Brestois 29",
+      "away": "Olympique de Marseille",
+      "start": "2027-01-02T16:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559588",
+      "comp": "FL1",
+      "home": "ES Troyes AC",
+      "away": "Stade Rennais FC 1901",
+      "start": "2027-01-02T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559589",
+      "comp": "FL1",
+      "home": "Toulouse FC",
+      "away": "Angers SCO",
+      "start": "2027-01-02T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559590",
+      "comp": "FL1",
+      "home": "AS Monaco FC",
+      "away": "OGC Nice",
+      "start": "2027-01-02T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559592",
+      "comp": "FL1",
+      "home": "FC Lorient",
+      "away": "AJ Auxerre",
+      "start": "2027-01-02T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559586",
+      "comp": "FL1",
+      "home": "Le Mans FC",
+      "away": "Olympique Lyonnais",
+      "start": "2027-01-03T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559591",
+      "comp": "FL1",
+      "home": "Paris FC",
+      "away": "Le Havre AC",
+      "start": "2027-01-03T16:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559593",
+      "comp": "FL1",
+      "home": "Lille OSC",
+      "away": "RC Strasbourg Alsace",
+      "start": "2027-01-03T16:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:559585",
+      "comp": "FL1",
+      "home": "Racing Club de Lens",
+      "away": "Paris Saint-Germain FC",
+      "start": "2027-01-03T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575292",
+      "comp": "CL",
+      "home": "FK Bodø/Glimt",
+      "away": "Club Atlético de Madrid",
+      "start": "2027-01-19T17:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575318",
+      "comp": "CL",
+      "home": "Galatasaray SK",
+      "away": "Feyenoord Rotterdam",
+      "start": "2027-01-19T17:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575282",
+      "comp": "CL",
+      "home": "Real Madrid CF",
+      "away": "LASK Linz",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575285",
+      "comp": "CL",
+      "home": "FC Internazionale Milano",
+      "away": "Liverpool FC",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575302",
+      "comp": "CL",
+      "home": "VfB Stuttgart",
+      "away": "Club Brugge KV",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575303",
+      "comp": "CL",
+      "home": "Aston Villa FC",
+      "away": "Borussia Dortmund",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575307",
+      "comp": "CL",
+      "home": "PAE AEK",
+      "away": "AS Roma",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575308",
+      "comp": "CL",
+      "home": "FC Porto",
+      "away": "SK Slavia Praha",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575321",
+      "comp": "CL",
+      "home": "Lille OSC",
+      "away": "ŠK Slovan Bratislava",
+      "start": "2027-01-19T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575314",
+      "comp": "CL",
+      "home": "Fenerbahçe SK",
+      "away": "Villarreal CF",
+      "start": "2027-01-20T17:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575320",
+      "comp": "CL",
+      "home": "Sabah FK",
+      "away": "SSC Napoli",
+      "start": "2027-01-20T17:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:575284",
+      "comp": "CL",
+      "home": "Racing Club de Lens",
+      "away": "Manchester City FC",
+      "start": "2027-01-20T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    }
+  ]
+}
