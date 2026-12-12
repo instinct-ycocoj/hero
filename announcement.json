@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "showFrom": "2026-12-12T12:00:00Z",
+  "title": "تحديث جديد في Hero",
+  "body": "أضفنا تحسينات ومميزات جديدة للتطبيق. افتح الرابط لمعرفة التفاصيل.",
+  "buttonText": "اعرف التفاصيل",
+  "buttonUrl": "https://instinct-ycocoj.github.io/hero/",
+  "minVersionCode": 300
+}
