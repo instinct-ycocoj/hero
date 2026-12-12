@@ -45,8 +45,8 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
   <p class="sub">قنواتك ومكتبتك في تطبيق واحد، وابعت اللي بتتفرج عليه للتلفزيون بضغطة.</p>
 
   <div class="group">
-    <a class="dl" id="dlBtnMobile" href="https://drive.usercontent.google.com/download?id=1zcMA859CG5ml8MOlh6v4ayxr0IXhsmLv&export=download&confirm=t" rel="noopener">نزّل هيرو للموبايل</a>
-    <p class="meta"><span id="verMobile">الإصدار الحالي</span> · <span id="verDate">١٠ ديسمبر ٢٠٢٦</span> · أندرويد</p>
+    <a class="dl" id="dlBtnMobile" href="https://drive.usercontent.google.com/download?id=10uWw-QqebxtrVPOR70v4ybTS7PuocvOa&export=download&confirm=t" rel="noopener">نزّل هيرو للموبايل</a>
+    <p class="meta"><span id="verMobile">الإصدار الحالي</span> · <span id="verDate">١٣ ديسمبر ٢٠٢٦</span> · أندرويد</p>
   </div>
 
   <ol class="steps">
@@ -83,7 +83,13 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
         .catch(function(){});
     }catch(e){}
   }
-  load('version-mobile.json',function(v){set(document.getElementById('verMobile'),v);});
+  // Point the buttons at whatever the site says the current build is, so the QR never lands on an
+  // old APK. The TV link stays on the counter endpoint, which already redirects to the current file.
+  load('version-mobile.json',function(v){
+    set(document.getElementById('verMobile'),v);
+    var a=document.getElementById('dlBtnMobile');
+    if(a && v && v.url) a.setAttribute('href',v.url);
+  });
   load('version-tv.json',function(v){set(document.getElementById('verTv'),v);});
 })();
 </script>
