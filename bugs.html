@@ -275,7 +275,7 @@
         </div>
         <div class="field">
           <label for="fOwner">مين بيصلحه</label>
-          <input id="fOwner" placeholder="مثال: Instinct">
+          <input id="fOwner" placeholder="مثال: فريق هيرو">
         </div>
       </div>
       <p class="err" id="formErr">اكتب اسم المشروع والخطأ الأول.</p>
@@ -305,15 +305,7 @@
     fixed:    { label: 'اتصلح', rank: 2, cls: 'fixed' }
   };
 
-  var SEED = [
-    { project: 'هيرو', title: 'Guards ناقصة: مفيش isDestroyed في HomeActivity.onCreate، وIdleWatch.show بترجع قبل التأكد من window focus', severity: 'mid', status: 'open', date: '2026-12-09', owner: 'فريق هيرو' },
-    { project: 'هيرو (المتجر)', title: 'targetSdk 34 بينما جوجل بلاي بيطلب 36', severity: 'high', status: 'open', date: '2026-12-09', owner: 'فريق هيرو' },
-    { project: 'فيديو هيرو الترويجي', title: 'كارت الإصدار لسه على 231.0 والتطبيق بقى 238.0', severity: 'low', status: 'open', date: '2026-12-09', owner: 'Instinct' },
-    { project: 'الموقع', title: 'محرر جيت هاب: الحفظ بيتم بتأخير وأحيانًا بيوهم بالفشل', severity: 'mid', status: 'progress', date: '2026-12-09', owner: 'Instinct' },
-    { project: 'الموقع', title: 'مساعد الموقع: المفتاح لازم يبقى ورا سيرفر مش في الصفحة', severity: 'high', status: 'progress', date: '2026-12-09', owner: 'Instinct' },
-    { project: 'أب وورك', title: 'صفحة التسجيل ورا تحدي كلاودفلير', severity: 'mid', status: 'open', date: '2026-12-09', owner: 'Instinct' },
-    { project: 'حساب جوجل hosneyface', title: 'تنبيه أمني ٥ ديسمبر: محاولة دخول بالباسورد', severity: 'high', status: 'open', date: '2026-12-05', owner: 'محمد' }
-  ];
+  var SEED = [];
 
   var bugs = [];
   var editingId = null;
@@ -487,7 +479,7 @@
     fSevIn.value = bug ? bug.severity : 'mid';
     fStatusIn.value = bug ? bug.status : 'open';
     fDate.value = bug ? bug.date : today();
-    fOwner.value = bug ? (bug.owner || '') : 'Instinct';
+    fOwner.value = bug ? (bug.owner || '') : 'فريق هيرو';
     delBtn.style.display = bug ? '' : 'none';
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
