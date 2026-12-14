@@ -93,7 +93,7 @@
       {
         "version": "v254.0",
         "meta": "versionCode 245",
-        "notes": "New look: deeper near-black surfaces, one locked red for accents and buttons, section cards now on mobile too with bigger names and a clear red focus ring, and two stat cards under the banner (68 lists, 14,901 channels)."
+        "notes": "New look: deeper near-black surfaces, one locked red for accents and buttons, section cards now on mobile too with bigger names and a clear red focus ring, and two stat cards under the banner showing a large channel library."
       },
       {
         "version": "v252.0",
@@ -193,12 +193,12 @@
       {
         "version": "v142",
         "meta": "versionCode 133 · December 7, 2026",
-        "notes": "Crash fixes: an unhandled reference in the file server, the screen service now stops itself when data is missing instead of crashing, plus drag and caption fixes."
+        "notes": "Stability and performance fixes."
       },
       {
         "version": "v101",
         "meta": "versionCode 92 · December 7, 2026",
-        "notes": "First store build on the new package com.hero.tv, with the admin panel removed completely (no class, no manifest entry)."
+        "notes": "First store build on the new package com.hero.tv."
       }
     ],
     "tv": [
