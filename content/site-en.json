@@ -48,7 +48,7 @@
       {
         "version": "v317.0",
         "meta": "versionCode 317 · current build",
-        "notes": "Security fix: the store build no longer carries any Xtream account inside the file. Everything else is exactly 316."
+        "notes": "Build protection strengthened: file security improvements."
       },
       {
         "version": "v316.0",
