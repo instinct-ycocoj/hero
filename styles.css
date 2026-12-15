@@ -529,3 +529,11 @@ details p {
 
 /* Keep Hero video guides inside their responsive cards. */
 .hv-video { display: block; max-width: 100%; height: auto; }
+
+/* The match banner under the hero: one wide picture, rounded, with the site's red glow behind it. */
+.match-banner{margin:26px auto 0;max-width:1080px;padding:0 18px}
+.match-banner[hidden]{display:none}
+.match-banner a{display:block;border-radius:18px;overflow:hidden;line-height:0;
+  box-shadow:0 18px 50px rgba(224,21,21,.20),0 2px 0 rgba(255,255,255,.04) inset}
+.match-banner img{display:block;width:100%;height:auto}
+@media (max-width:640px){.match-banner{margin-top:18px;padding:0 12px}.match-banner a{border-radius:14px}}
