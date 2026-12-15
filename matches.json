@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "credit": "Football data provided by the Football-Data.org API",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -65,15 +65,6 @@
       "away": "بترول أسيوط",
       "start": "2026-12-14T18:00:00Z",
       "channel": "ON Sport|أون سبورت"
-    },
-    {
-      "id": "fd:558496",
-      "comp": "SA",
-      "home": "Juventus FC",
-      "away": "AC Monza",
-      "start": "2026-12-14T19:45:00Z",
-      "venue": "",
-      "postponed": false
     },
     {
       "id": "fd:560684",
@@ -468,6 +459,15 @@
       "home": "Rayo Vallecano de Madrid",
       "away": "Club Atlético de Madrid",
       "start": "2027-01-02T13:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558474",
+      "comp": "SA",
+      "home": "Torino FC",
+      "away": "Venezia FC",
+      "start": "2027-01-02T14:00:00Z",
       "venue": "",
       "postponed": false
     },
