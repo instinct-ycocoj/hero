@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح هيرو — إضافة القنوات والتثبيت</title>
+<meta name="description" content="تحميل هيرو: تطبيق أندرويد للقنوات والمكتبة والكاست على الشاشة الكبيرة، ونسخة مخصوصة لأندرويد TV. الموبايل v319.0 (نسخة المتجر الجاهزة، ليست على Google Play)، ونسخة هيرو TV v3.2.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هيرو — تحميل التطبيق">
+<meta property="og:description" content="الموبايل v319.0 (نسخة المتجر الجاهزة، غير متاحة على Google Play)، ونسخة هيرو TV v3.2.">
+<meta property="og:image" content="https://instinct-ycocoj.github.io/hero/banner.webp">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-mobile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .pitch{margin:16px 0 0;font-weight:600;font-size:15px;color:var(--ink);border-right:3px solid var(--red);padding:2px 10px 2px 0}
+  #features,#mobile,#tv,#screens,#log{scroll-margin-top:84px}
+  #plans{scroll-margin-top:84px}
+  .plans{max-width:1080px;margin:56px auto;padding:0 18px}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:18px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px}
+  .plan h3{margin:0;font-size:17px}
+  .plan-price{margin:8px 0 2px;font-size:26px;font-weight:800;color:var(--ink)}
+  .plan-sub{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+  .plan-list{list-style:none;margin:0 0 16px;padding:0;font-size:14px;color:var(--ink-2);line-height:1.9;flex:1}
+  .plan-list li{position:relative;padding-right:18px}
+  .plan-list li::before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .plan-btn{display:block;text-align:center;padding:11px 14px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
+  .plan-btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .plan-featured{border-color:var(--red);box-shadow:0 0 0 1px rgba(225,29,46,.35),0 18px 44px -22px rgba(225,29,46,.6);transform:translateY(-4px)}
+  .plan-featured .plan-price{color:var(--red-2)}
+  .plan-featured .plan-btn{box-shadow:0 10px 26px -14px rgba(225,29,46,.9)}
+  .plan-note{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:14px}
+
+  .feats{max-width:1080px;margin:56px auto;padding:0 18px}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .feat h3{margin:10px 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
+  .feat-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(225,29,46,.14);color:var(--red-2)}
+  .feat-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lang-btn{margin-inline-start:10px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+  .lang-btn:hover{border-color:var(--red)}
+  .lang-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  html[dir="ltr"] .pitch{border-right:0;border-left:3px solid var(--red);padding:2px 0 2px 10px}
+  .qr{margin:16px auto 0;background:#fff;border-radius:16px;padding:12px 12px 10px;width:196px;max-width:100%;display:block}
+  .qr svg{display:block;width:172px;height:172px;max-width:100%}
+  .qr p{margin:8px 0 0;color:#4a4444;font-size:12px;line-height:1.6;font-weight:700;text-align:center}
+  html[dir="ltr"] .plan-list li{padding-right:0;padding-left:18px}
+  html[dir="ltr"] .plan-list li::before{right:auto;left:0}
+  .hv-card .hv-video { display:block; width:100%; max-width:100%; height:auto; }
+</style>
+<style>
+  /* كل حاجة معزولة تحت #iptv-guide عشان ما تأثرش على باقي الصفحة */
+  #iptv-guide { scroll-margin-top: 84px; }
+  #iptv-guide .gx { max-width: 1040px; margin: 56px auto; padding: 0 20px; }
+  #iptv-guide .gx-eyebrow { color: var(--red-2, #ff2f45); font-size: 13px; font-weight: 700; letter-spacing: .04em; margin: 0 0 6px; }
+  #iptv-guide h2 { font-size: 26px; font-weight: 800; margin: 0; }
+  #iptv-guide .gx-lede { color: var(--ink-2, #a3a3ad); font-size: 15px; line-height: 1.8; margin: 10px 0 0; max-width: 700px; }
+
+  #iptv-guide .gx-part {
+    position: relative; overflow: hidden;
+    margin-top: 18px; padding: 20px 20px 22px;
+    background: var(--panel, #121216);
+    border: 1px solid var(--line, #26262d);
+    border-radius: 24px;
+  }
+  #iptv-guide .gx-part::before {
+    content: ""; position: absolute; top: 0; inset-inline: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(225,29,46,.55), transparent);
+  }
+  #iptv-guide .gx-head { display: flex; align-items: flex-start; gap: 12px; }
+  #iptv-guide .gx-num {
+    flex: none; width: 40px; height: 40px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px; color: #fff;
+    background: linear-gradient(180deg, var(--red-2, #ff2f45), #cf0f1e);
+    box-shadow: 0 10px 24px -12px rgba(225,29,46,.95);
+  }
+  #iptv-guide .gx-t { font-size: 19px; font-weight: 800; margin: 2px 0 0; }
+  #iptv-guide .gx-sub { margin: 6px 0 0; color: var(--ink-2, #a3a3ad); font-size: 14px; line-height: 1.8; }
+
+  #iptv-guide .gx-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 11px; counter-reset: gx; }
+  #iptv-guide .gx-steps li {
+    counter-increment: gx; position: relative;
+    padding-inline-start: 34px; font-size: 15px; color: #d3d3da; line-height: 1.8;
+  }
+  #iptv-guide .gx-steps li::before {
+    content: counter(gx); position: absolute; inset-inline-start: 0; top: 3px;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff;
+    background: rgba(225,29,46,.16); border: 1px solid rgba(225,29,46,.55);
+  }
+  #iptv-guide .gx-steps b { color: #fff; font-weight: 700; }
+  #iptv-guide .gx-url { unicode-bidi: isolate; white-space: nowrap; font-weight: 700; color: #fff; }
+  #iptv-guide .gx-card .gx-steps { gap: 9px; margin-top: 12px; }
+  #iptv-guide .gx-card .gx-steps li { font-size: 14px; }
+
+  #iptv-guide .gx-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 0; }
+  #iptv-guide .gx-shot { margin: 0; }
+  #iptv-guide .gx-frame {
+    border-radius: 18px; overflow: hidden; line-height: 0;
+    background: #0b0b0e; border: 1px solid #2c2c34;
+    box-shadow: 0 22px 46px -26px rgba(225,29,46,.6), 0 10px 30px rgba(0,0,0,.5);
+  }
+  #iptv-guide .gx-frame img { width: 100%; display: block; }
+  #iptv-guide .gx-shot figcaption { margin-top: 9px; text-align: center; font-size: 13px; color: var(--ink-2, #a3a3ad); line-height: 1.6; }
+
+  #iptv-guide .gx-note {
+    margin: 16px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: var(--panel-2, #17171c); border: 1px solid var(--line, #26262d);
+    border-inline-start: 3px solid var(--red, #e11d2e);
+    color: #d3d3da; font-size: 14px; line-height: 1.85;
+  }
+  #iptv-guide .gx-note b { color: #fff; font-weight: 700; }
+
+  #iptv-guide .gx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 16px; }
+  #iptv-guide .gx-card {
+    display: flex; flex-direction: column;
+    padding: 16px 16px 18px; border-radius: 18px;
+    background: var(--panel-2, #17171c); border: 1px solid var(--line, #26262d);
+  }
+  #iptv-guide .gx-card h4 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #iptv-guide .gx-chip { flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; background: rgba(225,29,46,.2); border: 1px solid rgba(225,29,46,.5); }
+  #iptv-guide .gx-soon { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(225,29,46,.14); color: var(--red-2, #ff2f45); border: 1px solid rgba(225,29,46,.35); }
+  #iptv-guide .gx-card p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2, #a3a3ad); line-height: 1.85; }
+  #iptv-guide .gx-card.gx-dashed { border-style: dashed; border-color: #3a3a44; background: transparent; }
+
+  #iptv-guide .gx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: auto; min-height: 44px; padding: 10px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; text-decoration: none; color: #fff;
+    background: linear-gradient(180deg, var(--red-2, #ff2f45), #cf0f1e);
+    box-shadow: 0 10px 26px -14px rgba(225,29,46,.9);
+  }
+  #iptv-guide .gx-card .gx-btn { margin-top: 14px; align-self: flex-start; }
+
+  @media (max-width: 700px) {
+    #iptv-guide .gx-shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+    #iptv-guide .gx-shots::-webkit-scrollbar { display: none; }
+    #iptv-guide .gx-shot { flex: none; width: 72%; max-width: 230px; scroll-snap-align: start; }
+    #iptv-guide .gx-part { padding: 18px 16px 20px; border-radius: 20px; }
+  }
+</style>
+<style>
+#asst{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;font-family:inherit;font-size:14px;line-height:1.6}
+#asst *{box-sizing:border-box}
+#asst .asst-fab{display:flex;align-items:center;gap:8px;background:var(--red,#ff2f45);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#asst .asst-fab:hover{filter:brightness(1.07)}
+#asst .asst-panel{position:absolute;inset-inline-end:0;bottom:64px;width:min(370px,calc(100vw - 32px));height:min(540px,72vh);display:none;flex-direction:column;background:#111010;color:#f2eeee;border:1px solid #332b2b;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);direction:inherit}
+#asst.open .asst-panel{display:flex}
+#asst .asst-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2323;background:#151313}
+#asst .asst-title{flex:1;font-weight:800;font-size:14px}
+#asst .asst-badge{font-size:11px;font-weight:700;color:#ff8a96;background:rgba(255,47,69,.12);border:1px solid rgba(255,47,69,.35);border-radius:999px;padding:2px 8px}
+#asst .asst-ico{width:30px;height:30px;border-radius:9px;border:1px solid #332b2b;background:#1a1717;color:#f2eeee;cursor:pointer;font:inherit;font-size:15px;line-height:1}
+#asst .asst-ico:hover{border-color:var(--red,#ff2f45)}
+#asst .asst-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+#asst .asst-msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+#asst .asst-msg.me{align-self:flex-start;background:rgba(255,47,69,.16);border:1px solid rgba(255,47,69,.3)}
+#asst .asst-msg.bot{align-self:flex-end;background:#1b1818;border:1px solid #2e2727}
+#asst .asst-msg.err{align-self:stretch;max-width:100%;background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.4);color:#ffc2c2;font-size:12.5px}
+#asst .asst-foot{border-top:1px solid #2a2323;padding:10px;display:flex;gap:8px;background:#151313}
+#asst .asst-in{flex:1;min-width:0;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:10px;font:inherit;resize:none;height:44px}
+#asst .asst-send{background:var(--red,#ff2f45);color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:800;cursor:pointer}
+#asst .asst-send[disabled]{opacity:.5;cursor:default}
+#asst .asst-set{padding:12px;overflow-y:auto;display:none;flex-direction:column;gap:10px}
+#asst.set .asst-set{display:flex}
+#asst.set .asst-body,#asst.set .asst-foot{display:none}
+#asst .asst-set label{font-size:12px;font-weight:700;color:#c9c1c1;display:block;margin-bottom:4px}
+#asst .asst-set select,#asst .asst-set input{width:100%;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:9px 10px;font:inherit}
+#asst .asst-note{font-size:11.5px;color:#9a9090;line-height:1.7}
+#asst .asst-row{display:flex;gap:8px}
+#asst .asst-btn{flex:1;background:#1f1b1b;border:1px solid #332b2b;color:#f2eeee;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
+#asst .asst-btn.pri{background:var(--red,#ff2f45);border-color:transparent;color:#fff}
+#asst .asst-ok{font-size:12px;color:#63d68a;font-weight:700}
+</style>
+<style>
+  .pitch{margin:16px 0 0;font-weight:600;font-size:15px;color:var(--ink);border-right:3px solid var(--red);padding:2px 10px 2px 0}
+  #features,#mobile,#tv,#screens,#log{scroll-margin-top:84px}
+  #plans{scroll-margin-top:84px}
+  .plans{max-width:1080px;margin:56px auto;padding:0 18px}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:18px;align-items:stretch}
+  .plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 16px 16px}
+  .plan h3{margin:0;font-size:17px}
+  .plan-price{margin:8px 0 2px;font-size:26px;font-weight:800;color:var(--ink)}
+  .plan-sub{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+  .plan-list{list-style:none;margin:0 0 16px;padding:0;font-size:14px;color:var(--ink-2);line-height:1.9;flex:1}
+  .plan-list li{position:relative;padding-right:18px}
+  .plan-list li::before{content:"";position:absolute;right:0;top:11px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .plan-btn{display:block;text-align:center;padding:11px 14px;border-radius:12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;border:1px solid var(--red);background:var(--red);color:#fff}
+  .plan-btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .plan-featured{border-color:var(--red);box-shadow:0 0 0 1px rgba(225,29,46,.35),0 18px 44px -22px rgba(225,29,46,.6);transform:translateY(-4px)}
+  .plan-featured .plan-price{color:var(--red-2)}
+  .plan-featured .plan-btn{box-shadow:0 10px 26px -14px rgba(225,29,46,.9)}
+  .plan-note{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:14px}
+
+  .feats{max-width:1080px;margin:56px auto;padding:0 18px}
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .feat h3{margin:10px 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.75}
+  .feat-ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:rgba(225,29,46,.14);color:var(--red-2)}
+  .feat-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .lang-btn{margin-inline-start:10px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+  .lang-btn:hover{border-color:var(--red)}
+  .lang-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  html[dir="ltr"] .pitch{border-right:0;border-left:3px solid var(--red);padding:2px 0 2px 10px}
+  .qr{margin:16px auto 0;background:#fff;border-radius:16px;padding:12px 12px 10px;width:196px;max-width:100%;display:block}
+  .qr svg{display:block;width:172px;height:172px;max-width:100%}
+  .qr p{margin:8px 0 0;color:#4a4444;font-size:12px;line-height:1.6;font-weight:700;text-align:center}
+  html[dir="ltr"] .plan-list li{padding-right:0;padding-left:18px}
+  html[dir="ltr"] .plan-list li::before{right:auto;left:0}
+  .hv-card .hv-video { display:block; width:100%; max-width:100%; height:auto; }
+</style>
+
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="index.html"><img src="icon-mobile.png" width="32" height="32" alt=""><span data-en="Hero">هيرو</span></a>
+  <nav aria-label="أقسام الصفحة" data-en-aria-label="Page sections">
+    <a href="index.html#download" data-en="Download">التحميل</a>
+    <a href="index.html#features" data-en="Features">الميزات</a>
+    <a href="index.html#plans" data-en="Plans">الباقات</a>
+  </nav>
+  <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
+</header>
+
+<main id="top">
+<section id="iptv-guide">
+  <div class="gx">
+    <p class="gx-eyebrow" data-en="Step by step">شرح مصوّر</p>
+    <h2 data-en="Adding your channels and getting the app">إزاي تضيف قنواتك وتنزّل التطبيق</h2>
+    <p class="gx-lede" data-en="Three things: add your own IPTV list, download the app, and install it on your TV. Every step is a real screen from the app.">تلات حاجات بس: تضيف قائمة IPTV بتاعتك، تنزّل التطبيق، ولو عندك تليفزيون تركّبه عليه. كل خطوة بصورة من شاشات التطبيق نفسه.</p>
+
+    <!-- ================= 1) إضافة قائمة IPTV ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">1</span>
+        <div>
+          <h3 class="gx-t" data-en="Add your IPTV list">إضافة قائمة IPTV</h3>
+          <p class="gx-sub" data-en="Works with any M3U link or Xtream server. The channels load inside the app and open from the IPTV tab.">بتشتغل مع أي لينك M3U أو سيرفر Xtream. القنوات بتنزل جوه التطبيق وبتتفتح من تاب IPTV.</p>
+        </div>
+      </div>
+
+      <ol class="gx-steps">
+        <li data-en="Open the <b>IPTV</b> tab in the bottom bar.">افتح تاب <b>IPTV</b> من الشريط اللي تحت.</li>
+        <li data-en="Tap <b>فلترة</b> at the top, then choose <b>＋ إضافة قائمة</b> at the bottom of the sheet.">دوس <b>فلترة</b> فوق، وفي آخر النافذة اختار <b>＋ إضافة قائمة</b>.</li>
+        <li data-en="Give the list a name, then paste the M3U link. For an Xtream server add the username and password too. If you have the playlist file itself, paste its content in the same field.">اكتب اسم للقائمة، والصق لينك الـM3U. لو السيرفر Xtream اكتب اسم المستخدم وكلمة السر كمان، ولو معاك محتوى القائمة نفسه الصقه في نفس الخانة.</li>
+        <li data-en="Tap <b>حفظ</b> and give it a second while the channels load on the same screen.">دوس <b>حفظ</b>، واستنى ثانية لحد ما القنوات تنزل في نفس الشاشة.</li>
+        <li data-en="To switch between lists: <b>فلترة</b> then <b>تغيير المصدر</b>, and pick the list.">عايز تبدّل بين قوائمك؟ <b>فلترة</b> وبعدها <b>تغيير المصدر</b> واختار القائمة.</li>
+      </ol>
+
+      <!-- صور الشرح مؤقتًا مش موجودة: لازم تطلع من جهاز نضيف من غير بيانات القوائم. -->
+      </div>
+
+      <p class="gx-note" data-en="Tip: name your lists clearly (like «Home channels» or «Sports») so you find them fast when you have more than one."><b>نصيحة:</b> سمّي القوائم بأسماء واضحة زي «قنوات البيت» أو «رياضة»، عشان تلاقيها بسرعة لما تبقى عندك أكتر من قائمة.</p>
+    </div>
+
+    <!-- ================= 2) تحميل التطبيق ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">2</span>
+        <div>
+          <h3 class="gx-t" data-en="Download the app">تحميل التطبيق</h3>
+          <p class="gx-sub" data-en="The app downloads straight from this site. No sign-up and no account.">التطبيق بينزل من الموقع هنا مباشرةً، مفيش تسجيل ولا حساب.</p>
+        </div>
+      </div>
+
+      <div class="gx-grid">
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">1</span><span data-en="From the website">من الموقع</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Open this page in your phone browser.">افتح الصفحة دي من متصفح الموبايل.</li>
+            <li data-en="Tap <b>نزّل هيرو للموبايل</b> in the mobile section.">دوس <b>نزّل هيرو للموبايل</b> في قسم الموبايل.</li>
+            <li data-en="Open the downloaded file. If a warning appears, allow installing from unknown sources.">افتح الملف اللي اتنزّل، ولو ظهر تحذير اسمح بالتثبيت من مصدر غير معروف.</li>
+            <li data-en="Install and open. When a new build is out, download it from this page and install it over the old one.">ثبّت وافتح. ولما تنزل نسخة جديدة نزّلها من الصفحة دي وثبّتها فوق القديمة.</li>
+          </ol>
+          <a class="gx-btn" href="#mobile" data-en="Download Hero for mobile">نزّل هيرو للموبايل</a>
+        </div>
+
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">2</span><span data-en="Prepared store build · v319.0">نسخة المتجر الجاهزة · v319.0</span></h4>
+          <p data-en="This is the prepared store build (versionCode 319), not a Google Play listing. Google Play availability is not implied.">دي نسخة المتجر الجاهزة (versionCode 319)، وليست منشورة على Google Play.</p>
+          <a class="gx-btn" href="https://drive.usercontent.google.com/download?id=10mq1yxfwFjO8CU1ozCY6S5tIT9ymMaCB&export=download&confirm=t" target="_blank" rel="noopener" data-en="Download prepared store build v319.0">نزّل نسخة المتجر الجاهزة v319.0</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 3) التركيب على التليفزيون ================= -->
+    <div class="gx-part">
+      <div class="gx-head">
+        <span class="gx-num" aria-hidden="true">3</span>
+        <div>
+          <h3 class="gx-t" data-en="Installing on your TV">التركيب على التليفزيون</h3>
+          <p class="gx-sub" data-en="Hero TV is a separate app with its own file, made for the big screen. Most Android TVs have no browser, so pick the route that suits you.">هيرو TV نسخة تانية غير نسخة الموبايل وبتنزل بملف لوحدها. معظم تلفزيونات أندرويد مفيهاش متصفح، فاختار أسهل طريق ليك.</p>
+        </div>
+      </div>
+
+      <div class="gx-grid">
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">1</span><span data-en="With the Downloader app">بتطبيق Downloader</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Install <b>Downloader</b> from the Google Play Store on your TV.">نزّل تطبيق <b>Downloader</b> من متجر جوجل على التليفزيون.</li>
+            <li data-en="Open it and type <b class=&quot;gx-url&quot; dir=&quot;ltr&quot;>instinct-ycocoj.github.io/hero</b> in the address bar.">افتحه، واكتب في خانة العنوان <b class="gx-url" dir="ltr">instinct-ycocoj.github.io/hero</b>.</li>
+            <li data-en="From the page, download the <b>Hero TV</b> file.">من الصفحة نزّل ملف <b>هيرو TV</b>.</li>
+            <li data-en="Allow installing from unknown sources, then tap <b>Install</b>.">اسمح بالتثبيت من مصدر غير معروف، وبعدها دوس <b>تثبيت</b>.</li>
+          </ol>
+        </div>
+
+        <div class="gx-card">
+          <h4><span class="gx-chip" aria-hidden="true">2</span><span data-en="With a USB stick">بفلاشة</span></h4>
+          <ol class="gx-steps">
+            <li data-en="Download the Hero TV file on your phone or computer.">نزّل ملف هيرو TV على الموبايل أو الكمبيوتر.</li>
+            <li data-en="Copy it to a USB stick.">حطه على فلاشة USB.</li>
+            <li data-en="Plug the stick into the TV, open it with a file manager, and tap the file.">وصّل الفلاشة بالتليفزيون، افتحها بمدير ملفات، ودوس على الملف عشان يثبت.</li>
+          </ol>
+        </div>
+
+        <div class="gx-card gx-dashed">
+          <h4><span class="gx-chip" aria-hidden="true">3</span><span data-en="From APKPure">من APKPure</span><span class="gx-soon" data-en="Soon">قريبًا</span></h4>
+          <p data-en="Once it's published there, search for it inside the APKPure app on your TV and install it from there.">بعد ما ينشر على APKPure، هتلاقيه بالبحث جوه تطبيق APKPure على التليفزيون وتثبته من هناك.</p>
+        </div>
+      </div>
+
+      <p class="gx-note" data-en="Your TV needs to be Android TV or an Android box. If it isn't, play on your phone and send the picture to the screen over DLNA. And if Downloader can't open the page, the USB route above gets you the same file."><b>ملاحظة:</b> التليفزيون لازم يكون أندرويد TV أو بوكس أندرويد. لو تليفزيونك مش أندرويد، شغّل من موبايلك وابعت الصورة للشاشة بالكاست (DLNA). ولو Downloader مش عارف يفتح الصفحة، طريق الفلاشة اللي فوق بيوصّل لنفس الملف.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="hero-video-guides" aria-labelledby="hero-video-guides-title">
+  <div class="hv-wrap">
+    <p class="hv-kicker" data-en="Watch and learn">شرح بالفيديو</p>
+    <h2 id="hero-video-guides-title" data-en="Hero video guides">فيديوهات شرح هيرو</h2>
+    <p class="hv-lede" data-en="Short walkthroughs for the key features in Hero, with Arabic and English versions.">شروحات قصيرة لأهم خطوات استخدام هيرو، بالعربي والإنجليزي.</p>
+
+    <article class="hv-card" data-guide="hero-guide" data-title-ar="شرح هيرو: النقطة الحمرا والاسكرين ميرور وIPTV والتنقل" data-title-en="Hero guide: background play, screen mirroring, IPTV and switching apps">
+      <div class="hv-head">
+        <div>
+          <h3 data-en="Getting started with Hero">شرح استخدام هيرو</h3>
+          <p data-en="Background play, screen mirroring, IPTV and moving between apps.">النقطة الحمرا، الاسكرين ميرور، IPTV والتنقل بين التطبيقات.</p>
+        </div>
+        <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
+      </div>
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-guide/6-guide-ar.jpg" aria-label="شرح استخدام هيرو بالعربي">
+        <source src="media/hero-guide/hero-guide-ar.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
+    </article>
+
+    <article class="hv-card" data-guide="hero-anime" data-title-ar="شرح قسم الأنمي في هيرو" data-title-en="Hero anime section guide">
+      <div class="hv-head">
+        <div>
+          <h3 data-en="Anime and cartoons">قسم الأنمي</h3>
+          <p data-en="Open the anime tab, choose Arabic or foreign anime, then play and browse.">تاب أنمي ورسوم، ثم أنمي عربي أو أنمي أجنبي، والتشغيل والتنقل.</p>
+        </div>
+        <button class="hv-lang" type="button" aria-label="Switch this video to English" data-en-aria-label="بدّل لغة الفيديو للعربي">EN</button>
+      </div>
+      <video class="hv-video" controls playsinline preload="metadata" poster="media/hero-anime/7-anime-ar.jpg" aria-label="شرح قسم الأنمي بالعربي">
+        <source src="media/hero-anime/9-anime-ar.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو.
+      </video>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#hero-video-guides [data-guide]'));
+  function setCard(card,lang){
+    var video=card.querySelector('video'),source=video&&video.querySelector('source'),button=card.querySelector('.hv-lang');
+    if(!video||!source||!button)return;
+    var base=card.getAttribute('data-guide');
+    var src=base==='hero-guide'?'media/hero-guide/hero-guide-'+lang+'.mp4':(lang==='ar'?'media/hero-anime/9-anime-ar.mp4':'media/hero-anime/16-animeen720.mp4');
+    var poster=base==='hero-guide'?(lang==='ar'?'media/hero-guide/6-guide-ar.jpg':'media/hero-guide/12-guide-en.jpg'):(lang==='ar'?'media/hero-anime/7-anime-ar.jpg':'media/hero-anime/8-anime-en.jpg');
+    if(source.getAttribute('src')!==src){source.setAttribute('src',src);video.setAttribute('poster',poster);video.load();}
+    video.setAttribute('aria-label',card.getAttribute('data-title-'+lang));
+    button.textContent=lang==='ar'?'EN':'AR';
+    button.setAttribute('aria-label',lang==='ar'?'Switch this video to English':'بدّل لغة الفيديو للعربي');
+    button.setAttribute('aria-pressed',lang==='en'?'true':'false');
+  }
+  function setAll(lang){cards.forEach(function(card){setCard(card,lang);});}
+  cards.forEach(function(card){
+    var button=card.querySelector('.hv-lang');
+    button.addEventListener('click',function(){var current=(card.querySelector('video').querySelector('source').getAttribute('src')||'').indexOf('-en.mp4')!==-1?'en':'ar';setCard(card,current==='ar'?'en':'ar');});
+  });
+  setAll(document.documentElement.lang==='en'?'en':'ar');
+  new MutationObserver(function(){setAll(document.documentElement.lang==='en'?'en':'ar');}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+
+  </main>
+
+<footer class="site-foot">
+  <img src="icon-tv.png" width="28" height="28" alt="">
+  <p data-en="Hero · an Android app for channels and casting">هيرو · تطبيق أندرويد للقنوات والكاست</p>
+  <p><a id="privacy-link" href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a></p>
+  <p class="tiny" id="last-updated">آخر تحديث للصفحة: ١٥ ديسمبر ٢٠٢٦</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

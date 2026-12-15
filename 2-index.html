@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيرو — كل ترفيهك في مكان واحد</title>
+<meta name="description" content="تحميل هيرو: تطبيق أندرويد للقنوات والمكتبة والكاست على الشاشة الكبيرة، ونسخة مخصوصة لأندرويد TV.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هيرو — كل ترفيهك في مكان واحد">
+<meta property="og:image" content="https://instinct-ycocoj.github.io/hero/banner.webp">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-mobile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="clean.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top">
+      <img src="icon-mobile.png" width="32" height="32" alt="">
+      <span data-en="Hero">هيرو</span>
+    </a>
+    <nav aria-label="أقسام الصفحة" data-en-aria-label="Page sections">
+      <a href="#features" data-en="Features">الميزات</a>
+      <a href="#mobile" data-en="Mobile">الموبايل</a>
+      <a href="#tv" data-en="TV">التلفزيون</a>
+      <a href="guide.html" data-en="Support">الدعم</a>
+    </nav>
+    <a class="btn-dl" href="#download" data-en="Download now">تحميل الآن</a>
+    <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1><span data-en="All your entertainment">كل ترفيهك</span> <span class="red" data-en="in one place">في&nbsp;مكان&nbsp;واحد</span></h1>
+        <p class="lede" data-en="Your channels, your library and the kids&#39; corner in one app — on your phone and your big screen.">قنواتك ومكتبتك وركن الأطفال في تطبيق واحد — على موبايلك وشاشتك الكبيرة.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+            <span data-en="Download for mobile">تحميل للموبايل</span>
+          </a>
+          <a class="btn btn-dark" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span data-en="Download for TV">تحميل للتلفزيون</span>
+          </a>
+        </div>
+        <p class="tiny" data-en="Android · Free · Regular updates">أندرويد · مجاني · تحديثات مستمرة</p>
+      </div>
+      <div class="hero-art">
+        <img src="hero-devices.png" width="1281" height="782" data-zoom alt="هيرو على الموبايل وهيرو TV على الشاشة الكبيرة" data-en-alt="Hero on a phone and Hero TV on the big screen" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dl-sec" id="download">
+    <div class="wrap">
+      <div class="dl-grid">
+        <article class="dl" id="mobile">
+          <div class="dl-head">
+            <img class="dl-ico" src="icon-mobile.png" width="48" height="48" alt="" data-en-alt="">
+            <div>
+              <h2 data-en="Hero mobile">هيرو للموبايل</h2>
+              <p class="meta" id="mobile-meta">آخر إصدار v318.0 · versionCode 318</p>
+            </div>
+          </div>
+          <p class="body" id="mobile-body">تطبيق واحد فيه الرئيسية والبث المباشر والمكتبة وركن الأطفال.</p>
+          <div class="dl-foot">
+            <a class="btn btn-red" id="mobile-btn" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile">تحميل الموبايل</a>
+            <div class="qr">
+              <img src="qr-mobile.svg" width="74" height="74" alt="كود QR لتحميل هيرو للموبايل" data-en-alt="QR code to download Hero for mobile">
+            </div>
+          </div>
+        </article>
+
+        <article class="dl" id="tv">
+          <div class="dl-head">
+            <img class="dl-ico" src="icon-tv.png" width="48" height="48" alt="" data-en-alt="">
+            <div>
+              <h2 data-en="Hero TV">هيرو TV</h2>
+              <p class="meta" id="tv-meta">آخر إصدار v3.2 · versionCode 23</p>
+            </div>
+          </div>
+          <p class="body" id="tv-body">نسخة للشاشة الكبيرة: جريد قنوات وتنقّل بالريموت.</p>
+          <div class="dl-foot">
+            <a class="btn btn-dark" id="tv-btn" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv">تحميل التلفزيون</a>
+            <div class="qr">
+              <img src="qr-tv.svg" width="74" height="74" alt="كود QR لتحميل هيرو TV" data-en-alt="QR code to download Hero TV">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="rel">
+        <div id="log-mobile">
+          <details open>
+            <summary><span class="rel-ver">v318.0</span><span class="rel-meta">versionCode 318 · الإصدار الحالي</span></summary>
+            <p>تحسينات في الأداء وإحصاءات الاستخدام.</p>
+          </details>
+        </div>
+        <a class="rel-link" href="download.html" data-en="All versions">كل الإصدارات</a>
+      </div>
+      <p class="tiny rel-tiny" data-en="Store build. Not published on Google Play.">نسخة المتجر — مش منشورة على Google Play.</p>
+    </div>
+  </section>
+
+  <section class="promo" id="match-banner" hidden>
+    <div class="wrap">
+      <a id="match-banner-link" href="download.html">
+        <img id="match-banner-img" src="1-hero-match-banner.webp" width="1200" height="675" data-zoom alt="شاهد المباراة المرتقبة على هيرو" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="strip">
+        <div class="strip-item">
+          <span class="strip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5a12 12 0 0116 0"/><path d="M7 12a8 8 0 0110 0"/><path d="M10 15.5a4 4 0 014 0"/><circle cx="12" cy="19" r="1.3"/></svg></span>
+          <h3 data-en="Live channels">بث مباشر</h3>
+          <p data-en="IPTV channels by country and category, plus any M3U list you add.">قنوات IPTV بالبلد والتصنيف، وأي قائمة M3U تضيفها.</p>
+        </div>
+        <div class="strip-item">
+          <span class="strip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 9.5l6 2.5-6 2.5z"/></svg></span>
+          <h3 data-en="Your library">مكتبتك</h3>
+          <p data-en="Your films, series and podcasts in one place.">أفلامك ومسلسلاتك والبودكاست في مكان واحد.</p>
+        </div>
+        <div class="strip-item">
+          <span class="strip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span>
+          <h3 data-en="Kids&#39; corner">ركن الأطفال</h3>
+          <p data-en="Hekayat Noor and kids&#39; channels, with no adult content.">حكايات نور وقنوات أطفال، من غير محتوى للكبار.</p>
+        </div>
+        <div class="strip-item">
+          <span class="strip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="9" rx="1.6"/><path d="M9.5 18h6"/><path d="M19 9.5a4 4 0 010 5"/><path d="M21.5 7.5a7.5 7.5 0 010 9"/></svg></span>
+          <h3 data-en="Send to screen">إرسال للشاشة</h3>
+          <p data-en="Send what you&#39;re watching to the TV or set-top box.">ابعت اللي بتتفرج عليه للتليفزيون أو الرسيفر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Plans">الباقات</h2>
+        <p class="sub" data-en="The free plan has ads. Paid plans have no ads and 5 profiles.">المجاني بإعلانات. باقي الباقات من غير إعلانات و٥ بروفايلات.</p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan">
+          <h3 data-en="Free">المجاني</h3>
+          <p class="plan-price" data-en="Free">مجانًا</p>
+          <p class="plan-sub" data-en="with ads">بإعلانات</p>
+          <ul class="plan-list">
+            <li data-en="All the content">كل المحتوى</li>
+          </ul>
+          <a class="plan-btn" href="#download" data-en="Download the app">نزّل التطبيق</a>
+        </article>
+
+        <article class="plan">
+          <h3 data-en="Monthly">شهري</h3>
+          <p class="plan-price" data-en="EGP 100">١٠٠ جنيه</p>
+          <p class="plan-sub" data-en="per month">في الشهر</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="شهري" data-en="Subscribe">اشترك</button>
+        </article>
+
+        <article class="plan plan-featured">
+          <h3 data-en="Yearly">سنوي</h3>
+          <p class="plan-price" data-en="EGP 500">٥٠٠ جنيه</p>
+          <p class="plan-sub" data-en="per year">في السنة</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="Cheaper than monthly">أوفر من الشهري</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="سنوي" data-en="Subscribe">اشترك</button>
+        </article>
+
+        <article class="plan">
+          <h3 data-en="Lifetime">مدى الحياة</h3>
+          <p class="plan-price" data-en="EGP 900">٩٠٠ جنيه</p>
+          <p class="plan-sub" data-en="one payment">دفعة واحدة</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="No renewal">من غير تجديد</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة" data-en="Subscribe">اشترك</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <img src="icon-tv.png" width="26" height="26" alt="">
+  <p data-en="Hero · an Android app for channels and casting">هيرو · تطبيق أندرويد للقنوات والكاست</p>
+  <p>
+    <a id="privacy-link" href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a>
+    · <a href="bugs.html" data-en="Bug tracker">تتبع الأخطاء</a>
+    · <a href="guide.html" data-en="Support">الدعم</a>
+  </p>
+  <p id="last-updated">آخر تحديث للصفحة: ١٥ ديسمبر ٢٠٢٦</p>
+</footer>
+
+<script>
+(function(){
+  document.querySelectorAll(".js-subscribe, .plan-btn").forEach(function(btn){
+    if (btn.tagName === "A") return;
+    btn.addEventListener("click", function(){
+      var p = btn.getAttribute("data-plan") || "";
+      location.href = "subscribe.html" + (p ? "?plan=" + encodeURIComponent(p) : "");
+    });
+  });
+  var box = document.getElementById("log-mobile");
+  if (box) {
+    var trim = function(){
+      var items = box.querySelectorAll("details");
+      for (var i = 1; i < items.length; i++) items[i].remove();
+    };
+    new MutationObserver(trim).observe(box, { childList: true });
+    trim();
+  }
+})();
+</script>
+<script>
+/* The banner follows banner.json: switched off there means nothing on the page. */
+(function(){
+  var sec=document.getElementById('match-banner');
+  if(!sec) return;
+  fetch('banner.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){
+    if(!b || !b.active){ sec.remove(); return; }
+    var a=document.getElementById('match-banner-link'), img=document.getElementById('match-banner-img');
+    if(b.link){ a.href=b.link; }
+    if(b.image && img){ img.src=b.image; }
+    if(b.title){ img.alt=b.title; }
+    sec.hidden=false;
+  }).catch(function(){ /* no file, no banner */ });
+})();
+</script>
+<div class="dlbar" id="dlbar" aria-label="تحميل سريع" data-en-aria-label="Quick download">
+  <a class="dlbar-main" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+    <span data-en="Download for mobile">تحميل للموبايل</span>
+  </a>
+  <a class="dlbar-alt" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv">Hero TV</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" data-en-aria-label="Image preview" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="إغلاق" data-en-aria-label="Close">✕</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+/* Mobile download bar: leaves the screen once the plans are on it. */
+(function(){
+  var bar = document.getElementById("dlbar");
+  var plans = document.getElementById("plans");
+  if (!bar || !plans || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function(rows){
+    rows.forEach(function(r){ bar.classList.toggle("is-off", r.isIntersecting); });
+  }, { rootMargin: "0px 0px -45% 0px" }).observe(plans);
+})();
+/* Image zoom: click or Enter on a marked image, Escape to close, focus goes back. */
+(function(){
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"),
+      closeBtn = document.getElementById("lb-close"), opener = null;
+  if (!lb) return;
+  function close(){
+    if (lb.hidden) return;
+    lb.hidden = true;
+    document.body.classList.remove("lb-open");
+    lbImg.removeAttribute("src");
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  function open(img){
+    opener = img;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    closeBtn.focus();
+  }
+  document.querySelectorAll("img[data-zoom]").forEach(function(img){
+    img.setAttribute("tabindex", "0");
+    img.setAttribute("role", "button");
+    img.addEventListener("click", function(){ open(img); });
+    img.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+    });
+  });
+  closeBtn.addEventListener("click", close);
+  lb.addEventListener("click", function(e){ if (e.target === lb || e.target === lbImg) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+})();
+</script>
+<script src="app.js" defer></script>
+
+<style>
+#asst{position:fixed;inset-inline-end:16px;bottom:16px;z-index:9999;font-family:inherit;font-size:14px;line-height:1.6}
+#asst *{box-sizing:border-box}
+#asst .asst-fab{display:flex;align-items:center;gap:8px;background:var(--red,#ff2f45);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#asst .asst-fab:hover{filter:brightness(1.07)}
+#asst .asst-panel{position:absolute;inset-inline-end:0;bottom:64px;width:min(370px,calc(100vw - 32px));height:min(540px,72vh);display:none;flex-direction:column;background:#111010;color:#f2eeee;border:1px solid #332b2b;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);direction:inherit}
+#asst.open .asst-panel{display:flex}
+#asst .asst-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #2a2323;background:#151313}
+#asst .asst-title{flex:1;font-weight:800;font-size:14px}
+#asst .asst-badge{font-size:11px;font-weight:700;color:#ff8a96;background:rgba(255,47,69,.12);border:1px solid rgba(255,47,69,.35);border-radius:999px;padding:2px 8px}
+#asst .asst-ico{width:30px;height:30px;border-radius:9px;border:1px solid #332b2b;background:#1a1717;color:#f2eeee;cursor:pointer;font:inherit;font-size:15px;line-height:1}
+#asst .asst-ico:hover{border-color:var(--red,#ff2f45)}
+#asst .asst-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+#asst .asst-msg{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+#asst .asst-msg.me{align-self:flex-start;background:rgba(255,47,69,.16);border:1px solid rgba(255,47,69,.3)}
+#asst .asst-msg.bot{align-self:flex-end;background:#1b1818;border:1px solid #2e2727}
+#asst .asst-msg.err{align-self:stretch;max-width:100%;background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.4);color:#ffc2c2;font-size:12.5px}
+#asst .asst-foot{border-top:1px solid #2a2323;padding:10px;display:flex;gap:8px;background:#151313}
+#asst .asst-in{flex:1;min-width:0;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:10px;font:inherit;resize:none;height:44px}
+#asst .asst-send{background:var(--red,#ff2f45);color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:800;cursor:pointer}
+#asst .asst-send[disabled]{opacity:.5;cursor:default}
+#asst .asst-set{padding:12px;overflow-y:auto;display:none;flex-direction:column;gap:10px}
+#asst.set .asst-set{display:flex}
+#asst.set .asst-body,#asst.set .asst-foot{display:none}
+#asst .asst-set label{font-size:12px;font-weight:700;color:#c9c1c1;display:block;margin-bottom:4px}
+#asst .asst-set select,#asst .asst-set input{width:100%;background:#1b1818;border:1px solid #332b2b;border-radius:10px;color:#f2eeee;padding:9px 10px;font:inherit}
+#asst .asst-note{font-size:11.5px;color:#9a9090;line-height:1.7}
+#asst .asst-row{display:flex;gap:8px}
+#asst .asst-btn{flex:1;background:#1f1b1b;border:1px solid #332b2b;color:#f2eeee;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
+#asst .asst-btn.pri{background:var(--red,#ff2f45);border-color:transparent;color:#fff}
+#asst .asst-ok{font-size:12px;color:#63d68a;font-weight:700}
+</style>
+<script>
+(function () {
+  'use strict';
+  var LS = { prov: 'hero-asst-provider', key: 'hero-asst-key', model: 'hero-asst-model' };
+  var WORKER = 'https://hero-assistant.hosneyface.workers.dev/';
+  var SYS = [
+    'إنت مساعد موقع تطبيق هيرو (Hero). هيرو تطبيق IPTV عربي للأندرويد والتلفزيون: بيشغّل قنواتك ومسلسلاتك وأفلامك من لينك M3U أو سيرفر Xtream، وفيه كاست على الشاشة (DLNA).',
+    'الموقع: https://instinct-ycocoj.github.io/hero/ — التحميل من قسم الإصدارات، وفيه قسم «شرح IPTV» بالخطوات والصور.',
+    'خطوات إضافة قائمة: تاب IPTV في الشريط اللي تحت ← «قائمة جديدة» ← اكتب اسم ← الصق لينك M3U (أو بيانات Xtream: يوزر + باسورد) ← «حفظ» واستنى القنوات تحمّل.',
+    'لو حد سأل عن الأسعار أو الباقات، قوله يشوف قسم «الباقات» في الموقع بدل ما تخمّن أرقام.',
+    'رد باختصار وبنفس لغة السؤال، ولو مش متأكد من حاجة قول إنك مش متأكد.'
+  ].join('\n');
+  var T = {
+    ar: { fab: 'مساعد هيرو', title: 'مساعد هيرو', ph: 'اكتب سؤالك…', send: 'إرسال', set: 'إعدادات',
+      prov: 'المزوّد', g: 'Gemini (الافتراضي)', o: 'ChatGPT (OpenAI)',
+      key: 'مفتاح API بتاعك', model: 'الموديل (سيبه فاضي = تلقائي)',
+      note: 'Gemini شغال جاهز من غير أي مفتاح. الخانة دي لمفتاحك إنت لو عايز تجرب ChatGPT (OpenAI) — بيتخزن في المتصفح بس ومش بيتبعت لسيرفر الموقع.',
+      save: 'حفظ', saved: 'محفوظ ✓', clear: 'مسح المفتاح', needKey: 'افتح الإعدادات وحط مفتاح OpenAI الأول.',
+      fail: 'معلش، مش قادر أرد دلوقتي. جرّب تاني بعد شوية.',
+      quota: 'المساعد مشغول شوية دلوقتي. جرّب تاني بعد دقيقة.',
+      bad: 'حصلت مشكلة في الطلب. جرّب تصيغ السؤال تاني.',
+      hello: 'أهلاً! أنا مساعد هيرو. اسألني عن التطبيق أو إزاي تضيف قائمتك.', wait: 'بيفكر…', newc: 'محادثة جديدة' },
+    en: { fab: 'Hero assistant', title: 'Hero assistant', ph: 'Ask a question…', send: 'Send', set: 'Settings',
+      prov: 'Provider', g: 'Gemini (default)', o: 'ChatGPT (OpenAI)',
+      key: 'Your API key', model: 'Model (leave empty = auto)',
+      note: 'Gemini works out of the box, no key needed. This field is for your own key only if you want to try ChatGPT (OpenAI); it stays in this browser and is never sent to the site server.',
+      save: 'Save', saved: 'Saved ✓', clear: 'Remove key', needKey: 'Open settings and add your OpenAI key first.',
+      fail: 'Sorry, I cannot answer right now. Please try again in a moment.',
+      quota: 'The assistant is busy right now. Please try again in a minute.',
+      bad: 'Something went wrong with that request. Try asking it another way.',
+      hello: 'Hi! I am the Hero assistant. Ask me about the app or how to add your list.', wait: 'Thinking…', newc: 'New chat' }
+  };
+  var hist = [], busy = false;
+  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+  function t(k) { return (T[lang()] || T.ar)[k]; }
+  function el(id) { return document.getElementById(id); }
+
+  var root = document.createElement('div');
+  root.id = 'asst';
+  root.innerHTML =
+    '<button class="asst-fab" id="asst-fab" type="button">💬 <span id="asst-fab-t"></span></button>' +
+    '<div class="asst-panel" role="dialog" aria-label="assistant">' +
+      '<div class="asst-head"><span class="asst-title" id="asst-title"></span><span class="asst-badge" id="asst-badge"></span>' +
+        '<button class="asst-ico" id="asst-gear" type="button" title="settings">⚙</button>' +
+        '<button class="asst-ico" id="asst-close" type="button" title="close">×</button></div>' +
+      '<div class="asst-body" id="asst-body"></div>' +
+      '<div class="asst-foot"><textarea class="asst-in" id="asst-in" rows="1"></textarea>' +
+        '<button class="asst-send" id="asst-send" type="button"></button></div>' +
+      '<div class="asst-set" id="asst-set">' +
+        '<div><label for="asst-prov"></label><select id="asst-prov"><option value="gemini"></option><option value="openai"></option></select></div>' +
+        '<div><label for="asst-key"></label><input id="asst-key" type="password" autocomplete="off" spellcheck="false"></div>' +
+        '<div><label for="asst-model"></label><input id="asst-model" type="text" autocomplete="off" spellcheck="false"></div>' +
+        '<div class="asst-note" id="asst-note"></div>' +
+        '<div class="asst-row"><button class="asst-btn pri" id="asst-save" type="button"></button>' +
+          '<button class="asst-btn" id="asst-clear" type="button"></button></div>' +
+        '<div class="asst-row"><button class="asst-btn" id="asst-new" type="button"></button></div>' +
+        '<div class="asst-ok" id="asst-ok"></div>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(root);
+
+  function paint() {
+    el('asst-fab-t').textContent = t('fab');
+    el('asst-title').textContent = t('title');
+    el('asst-send').textContent = t('send');
+    el('asst-in').placeholder = t('ph');
+    el('asst-in').setAttribute('aria-label', t('ph'));
+    el('asst-gear').setAttribute('aria-label', t('set'));
+    el('asst-close').setAttribute('aria-label', t('set'));
+    el('asst-note').textContent = t('note');
+    el('asst-save').textContent = t('save');
+    el('asst-clear').textContent = t('clear');
+    el('asst-new').textContent = t('newc');
+    document.querySelector('#asst label[for=asst-prov]').textContent = t('prov');
+    document.querySelector('#asst label[for=asst-key]').textContent = t('key');
+    document.querySelector('#asst label[for=asst-model]').textContent = t('model');
+    document.querySelector('#asst #asst-prov option[value=gemini]').textContent = t('g');
+    document.querySelector('#asst #asst-prov option[value=openai]').textContent = t('o');
+    var p = get('prov') || 'gemini';
+    el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
+    var body = el('asst-body');
+    if (!body.childElementCount) bubble('bot', t('hello'));
+    else if (!hist.length && body.childElementCount === 1) body.firstChild.textContent = t('hello');
+  }
+  function get(k) { try { return localStorage.getItem(LS[k]); } catch (e) { return null; } }
+  function set(k, v) { try { if (v) localStorage.setItem(LS[k], v); else localStorage.removeItem(LS[k]); } catch (e) {} }
+
+  function bubble(who, text) {
+    var d = document.createElement('div');
+    d.className = 'asst-msg ' + who;
+    d.textContent = text;
+    el('asst-body').appendChild(d);
+    el('asst-body').scrollTop = el('asst-body').scrollHeight;
+    return d;
+  }
+
+  function apiKey() { return get('key') || ''; }
+  function provider() { return get('prov') === 'openai' ? 'openai' : 'gemini'; }
+  function model() { return get('model') || ''; }
+
+  function resolveModel(prov, key) {
+    var url = prov === 'openai'
+      ? 'https://api.openai.com/v1/models'
+      : 'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=' + encodeURIComponent(key);
+    var opt = prov === 'openai' ? { headers: { Authorization: 'Bearer ' + key } } : {};
+    return fetch(url, opt).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (prov === 'openai') {
+        var ids = (d.data || []).map(function (m) { return m.id; });
+        var pick = ids.filter(function (i) { return i === 'gpt-4o-mini'; })[0]
+          || ids.filter(function (i) { return /mini/.test(i) && /^gpt/.test(i); })[0]
+          || ids.filter(function (i) { return /^gpt/.test(i); })[0] || '';
+        return pick;
+      }
+      var ms = (d.models || []).filter(function (m) {
+        return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0;
+      }).map(function (m) { return (m.name || '').replace(/^models\//, ''); });
+      return ms.filter(function (n) { return /flash/.test(n) && !/thinking|image|live|tts/.test(n); })[0]
+        || ms.filter(function (n) { return /flash/.test(n); })[0]
+        || ms[0] || '';
+    });
+  }
+
+  function ask(prov, key, mdl, msgs) {
+    if (prov === 'openai') {
+      return fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+        body: JSON.stringify({
+          model: mdl || 'gpt-4o-mini',
+          messages: [{ role: 'system', content: SYS }].concat(msgs.map(function (m) {
+            return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.text };
+          }))
+        })
+      }).then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok) throw new Error((d.error && d.error.message) || ('HTTP ' + r.status));
+          return (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '';
+        });
+      });
+    }
+    return fetch(WORKER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: msgs.map(function (m) {
+          return { role: m.role === 'assistant' ? 'assistant' : 'user', text: m.text };
+        })
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d || !d.reply) { var e2 = new Error('http'); e2.code = r.status; throw e2; }
+        return String(d.reply).trim();
+      });
+    });
+  }
+
+  function send() {
+    if (busy) return;
+    var box = el('asst-in');
+    var text = (box.value || '').trim();
+    if (!text) return;
+    if (provider() === 'openai' && !apiKey()) { bubble('err', t('needKey')); openSet(); return; }
+    box.value = '';
+    bubble('me', text);
+    hist.push({ role: 'user', text: text });
+    var wait = bubble('bot', t('wait'));
+    busy = true; el('asst-send').disabled = true;
+    var prov = provider(), key = apiKey(), mdl = model();
+    var go = (prov === 'openai' && !mdl) ? resolveModel(prov, key).then(function (m) {
+      if (m) set('model', m);
+      return m;
+    }).catch(function () { return ''; }) : Promise.resolve(mdl);
+    go.then(function (m) { return ask(prov, key, m, hist); }).then(function (out) {
+      wait.remove();
+      if (!out) out = '(empty reply)';
+      hist.push({ role: 'assistant', text: out });
+      bubble('bot', out);
+    }).catch(function (e) {
+      wait.remove();
+      var c = e && e.code;
+      var msg = t('fail');
+      if (c === 429 || c === 403) msg = t('quota');
+      else if (c === 400 || c === 401 || c === 404) msg = t('bad');
+      bubble('err', msg + (c ? ' (' + c + ')' : ''));
+    }).then(function () { busy = false; el('asst-send').disabled = false; });
+  }
+
+  function openSet() { root.classList.add('set'); el('asst-prov').value = provider(); el('asst-key').value = ''; el('asst-model').value = model(); el('asst-ok').textContent = apiKey() ? t('saved') : ''; }
+
+  el('asst-fab').addEventListener('click', function () { root.classList.toggle('open'); if (root.classList.contains('open')) { root.classList.remove('set'); el('asst-in').focus(); } });
+  el('asst-close').addEventListener('click', function () { root.classList.remove('open'); });
+  el('asst-gear').addEventListener('click', function () { if (root.classList.contains('set')) root.classList.remove('set'); else openSet(); });
+  el('asst-send').addEventListener('click', send);
+  el('asst-in').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+  el('asst-save').addEventListener('click', function () {
+    var p = el('asst-prov').value === 'openai' ? 'openai' : 'gemini';
+    set('prov', p);
+    var k = (el('asst-key').value || '').trim();
+    if (k) set('key', k);
+    var m = (el('asst-model').value || '').trim();
+    set('model', m);
+    el('asst-key').value = '';
+    el('asst-badge').textContent = p === 'openai' ? 'ChatGPT' : 'Gemini';
+    el('asst-ok').textContent = t('saved');
+    if (!m && p === 'openai' && apiKey()) {
+      resolveModel(p, apiKey()).then(function (r) {
+        if (r) { set('model', r); el('asst-model').value = r; }
+      }).catch(function () {});
+    }
+  });
+  el('asst-clear').addEventListener('click', function () {
+    set('key', ''); set('model', ''); el('asst-key').value = ''; el('asst-model').value = '';
+    el('asst-ok').textContent = '';
+  });
+  el('asst-new').addEventListener('click', function () {
+    hist = []; el('asst-body').innerHTML = ''; root.classList.remove('set'); bubble('bot', t('hello'));
+  });
+
+  paint();
+  var lt = el('lang-toggle');
+  if (lt) lt.addEventListener('click', function () { setTimeout(paint, 60); });
+  try {
+    new MutationObserver(function () { paint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  function txt(el,fn){ if(el) el.textContent = fn(el.textContent); }
+  function setM(v){
+    // The link has to move with the number: the label alone left the buttons pointing at an old APK.
+    if(v && v.url){
+      var ids=['cta-mobile','cta-store','mobile-btn'];
+      for(var j=0;j<ids.length;j++){ var a=document.getElementById(ids[j]); if(a) a.setAttribute('href',v.url); }
+      var gx=document.querySelectorAll('.gx-card a.gx-btn[href*="drive.usercontent.google.com"]');
+      for(var k=0;k<gx.length;k++) gx[k].setAttribute('href',v.url);
+    }
+    var els=document.querySelectorAll('#cta-mobile .ver, #cta-store .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
+    txt(document.getElementById('mobile-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
+    txt(document.getElementById('mobile-meta'), function(){ return ((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Latest v'+v.versionName+' · versionCode '+v.versionCode) : ('آخر إصدار v'+v.versionName+' · versionCode '+v.versionCode+' · أندرويد'); });
+  }
+  function setStore(v){
+    var st=document.getElementById('cta-store');
+    if(st){
+      st.setAttribute('data-en','Prepared store build v'+v.versionName+' (not on Google Play)');
+      var sp=st.querySelector('.ver');
+      if(sp) sp.textContent='v'+v.versionName;
+      else st.textContent=((document.documentElement.lang||'ar').toLowerCase().indexOf('en')===0) ? ('Prepared store build v'+v.versionName+' (not on Google Play)') : ('نسخة المتجر الجاهزة v'+v.versionName);
+    }
+    var _cs=document.querySelectorAll('.gx-card'),s=null,p=null,a=null;
+    for(var _i=0;_i<_cs.length;_i++){ if(_cs[_i].querySelector('a.gx-btn[href*="drive.usercontent.google.com"]')){ s=_cs[_i].querySelector('h4 span[data-en]'); p=_cs[_i].querySelector('p[data-en]'); a=_cs[_i].querySelector('a.gx-btn'); } }
+    if(s){ s.textContent='نسخة المتجر الجاهزة · v'+v.versionName; s.setAttribute('data-en','Prepared store build · v'+v.versionName); }
+    if(p){ p.textContent='دي نسخة المتجر الجاهزة (versionCode '+v.versionCode+')، وليست منشورة على Google Play.'; p.setAttribute('data-en','This is the prepared store build (versionCode '+v.versionCode+'), not a Google Play listing. Google Play availability is not implied.'); }
+    if(a){ a.textContent='نزّل نسخة المتجر الجاهزة v'+v.versionName; a.setAttribute('data-en','Download prepared store build v'+v.versionName); }
+  }
+  function setT(v){
+    var els=document.querySelectorAll('#cta-tv .ver');
+    for(var i=0;i<els.length;i++) els[i].textContent='v'+v.versionName;
+    txt(document.getElementById('tv-btn'), function(t){ return t.replace(/\(v[\d.]+\)/, '(v'+v.versionName+')'); });
+  }
+  function keep(fn,v){ var n=0; var iv=setInterval(function(){ fn(v); if(++n>14) clearInterval(iv); },400); fn(v); }
+  function run(){
+    fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName){ keep(setM,v); keep(setStore,v); } }).catch(function(){});
+    fetch('version-tv.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setT,v); }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+
+
+</body>
+</html>
