@@ -98,6 +98,16 @@
     </div>
   </section>
 
+  <!-- The match banner. The picture is in the repo; whether it shows, what it says and where it
+       goes are read from banner.json, so it can be changed or switched off without touching this. -->
+  <section class="match-banner" id="match-banner" hidden>
+    <a id="match-banner-link" href="download.html">
+      <img id="match-banner-img" src="1-hero-match-banner.webp" width="1200" height="675"
+           alt="شاهد المباراة المرتقبة على هيرو" loading="eager" decoding="async">
+    </a>
+  </section>
+
+
   <section id="mobile" class="app-card">
     <div class="app-head">
       <img class="app-icon" src="icon-mobile.png" width="72" height="72" alt="أيقونة تطبيق هيرو للموبايل" data-en-alt="Hero app icon for mobile">
@@ -994,6 +1004,21 @@
     fetch('version-tv.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){ if(v&&v.versionName) keep(setT,v); }).catch(function(){});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
+<script>
+/* The banner follows banner.json: switched off there means nothing on the page. */
+(function(){
+  var sec=document.getElementById('match-banner');
+  if(!sec) return;
+  fetch('banner.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){
+    if(!b || !b.active){ sec.remove(); return; }
+    var a=document.getElementById('match-banner-link'), img=document.getElementById('match-banner-img');
+    if(b.link){ a.href=b.link; }
+    if(b.image && img){ img.src=b.image; }
+    if(b.title){ img.alt=b.title; }
+    sec.hidden=false;
+  }).catch(function(){ /* no file, no banner */ });
 })();
 </script>
 </body>
