@@ -75,6 +75,16 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
     var name=s(v&&v.versionName);
     if(name) el.textContent='\u0627\u0644\u0625\u0635\u062f\u0627\u0631 '+name;
   }
+  // The date the build was published, written in the version file as YYYY-MM-DD so it is never
+  // typed by hand here twice. An absent or malformed date leaves the line as it is.
+  function arDate(iso){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s(iso));
+    if(!m) return '';
+    var months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var mi=parseInt(m[2],10)-1; if(mi<0||mi>11) return '';
+    var ar=function(n){return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];});};
+    return ar(parseInt(m[3],10))+' '+months[mi]+' '+ar(parseInt(m[1],10));
+  }
   function load(file,cb){
     try{
       fetch(file,{cache:'no-store'})
@@ -87,6 +97,8 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
   // old APK. The TV link stays on the counter endpoint, which already redirects to the current file.
   load('version-mobile.json',function(v){
     set(document.getElementById('verMobile'),v);
+    var dt=arDate(v&&v.date);
+    if(dt){var de=document.getElementById('verDate'); if(de) de.textContent=dt;}
     var a=document.getElementById('dlBtnMobile');
     if(a && v && v.url) a.setAttribute('href',v.url);
   });
