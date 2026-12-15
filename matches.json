@@ -67,24 +67,6 @@
       "channel": "ON Sport|أون سبورت"
     },
     {
-      "id": "fd:560684",
-      "comp": "PL",
-      "home": "Hull City AFC",
-      "away": "Tottenham Hotspur FC",
-      "start": "2026-12-14T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564778",
-      "comp": "PD",
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "start": "2026-12-14T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:558482",
       "comp": "SA",
       "home": "Frosinone Calcio",
@@ -445,6 +427,15 @@
       "postponed": false
     },
     {
+      "id": "fd:560705",
+      "comp": "PL",
+      "home": "Everton FC",
+      "away": "Sunderland AFC",
+      "start": "2026-12-26T15:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:558473",
       "comp": "SA",
       "home": "Cagliari Calcio",
@@ -468,6 +459,15 @@
       "home": "Torino FC",
       "away": "Venezia FC",
       "start": "2027-01-02T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564800",
+      "comp": "PD",
+      "home": "Levante UD",
+      "away": "Valencia CF",
+      "start": "2027-01-02T15:15:00Z",
       "venue": "",
       "postponed": false
     },
