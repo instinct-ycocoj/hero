@@ -4,8 +4,8 @@
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "The button opens a Google Drive page: tap Download and the file lands on your phone. The app asks for a simple Google account, used for backup and your subscription.",
   "mobile": {
-    "version": "v319.0",
-    "versionCode": "319",
+    "version": "v320.0",
+    "versionCode": "320",
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -42,12 +42,12 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v319.0 (versionCode 319), the latest build available on the site. It is not on Google Play.",
+    "intro": "The prepared store build is v320.0 (versionCode 320), the latest build available on the site. It is not on Google Play.",
     "mobile": [
       {
-        "version": "v319.0",
-        "meta": "versionCode 319 · current build",
-        "notes": "The match banner on the first screen, and performance improvements."
+        "version": "v320.0",
+        "meta": "versionCode 320 · current build",
+        "notes": "Under-the-hood improvements, with no visible change."
       }
     ],
     "tv": [
