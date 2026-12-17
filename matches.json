@@ -355,6 +355,15 @@
       "postponed": false
     },
     {
+      "id": "fd:564789",
+      "comp": "PD",
+      "home": "Getafe CF",
+      "away": "Levante UD",
+      "start": "2026-12-20T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:564790",
       "comp": "PD",
       "home": "Deportivo Alavés",
@@ -468,15 +477,6 @@
       "home": "Stade Brestois 29",
       "away": "Olympique de Marseille",
       "start": "2027-01-02T16:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564799",
-      "comp": "PD",
-      "home": "Real Sociedad de Fútbol",
-      "away": "CA Osasuna",
-      "start": "2027-01-02T17:30:00Z",
       "venue": "",
       "postponed": false
     },
