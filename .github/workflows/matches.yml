@@ -25,13 +25,17 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: node tools/build-matches.mjs
+      - name: Build football/football.json
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: node tools/build-football.mjs
       - name: Commit if it changed
         run: |
-          if [ -n "$(git status --porcelain matches.json)" ]; then
+          if [ -n "$(git status --porcelain matches.json football/football.json)" ]; then
             git config user.name "hero-matches"
             git config user.email "actions@users.noreply.github.com"
-            git add matches.json
-            git commit -m "matches.json update"
+            git add matches.json football/football.json
+            git commit -m "matches.json and football.json update"
             git push
           else
             echo "no change"
