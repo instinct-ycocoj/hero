@@ -42,12 +42,12 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v320.0 (versionCode 320), the latest build available on the site. It is not on Google Play.",
+    "intro": "The prepared store build is v325.0 (versionCode 325), the latest build available on the site. It is not on Google Play.",
     "mobile": [
       {
-        "version": "v320.0",
-        "meta": "versionCode 320 · current build",
-        "notes": "Under-the-hood improvements, with no visible change."
+        "version": "v325.0",
+        "meta": "versionCode 325 · current build",
+        "notes": "Fixes the banner on the Files screen: it is now its own card below the profile cards, sized to the image ratio, with no clipped text and no overlap."
       }
     ],
     "tv": [
