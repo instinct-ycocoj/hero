@@ -67,15 +67,6 @@
       "channel": "ON Sport|أون سبورت"
     },
     {
-      "id": "fd:558482",
-      "comp": "SA",
-      "home": "Frosinone Calcio",
-      "away": "SS Lazio",
-      "start": "2026-12-18T17:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:565894",
       "comp": "BL1",
       "home": "FC Bayern München",
@@ -458,6 +449,15 @@
       "comp": "SA",
       "home": "Torino FC",
       "away": "Venezia FC",
+      "start": "2027-01-02T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558478",
+      "comp": "SA",
+      "home": "ACF Fiorentina",
+      "away": "SS Lazio",
       "start": "2027-01-02T14:00:00Z",
       "venue": "",
       "postponed": false
