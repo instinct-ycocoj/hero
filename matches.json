@@ -67,24 +67,6 @@
       "channel": "ON Sport|أون سبورت"
     },
     {
-      "id": "fd:565894",
-      "comp": "BL1",
-      "home": "FC Bayern München",
-      "away": "SV Werder Bremen",
-      "start": "2026-12-18T19:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558486",
-      "comp": "SA",
-      "home": "US Lecce",
-      "away": "FC Internazionale Milano",
-      "start": "2026-12-18T19:45:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:560695",
       "comp": "PL",
       "home": "Brentford FC",
@@ -481,6 +463,15 @@
       "postponed": false
     },
     {
+      "id": "fd:558471",
+      "comp": "SA",
+      "home": "AS Roma",
+      "away": "Frosinone Calcio",
+      "start": "2027-01-02T17:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:559588",
       "comp": "FL1",
       "home": "ES Troyes AC",
@@ -575,6 +566,15 @@
       "comp": "BL1",
       "home": "1. FC Köln",
       "away": "SC Freiburg",
+      "start": "2027-01-09T14:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565905",
+      "comp": "BL1",
+      "home": "Eintracht Frankfurt",
+      "away": "FC Schalke 04",
       "start": "2027-01-09T14:30:00Z",
       "venue": "",
       "postponed": false
