@@ -1,0 +1,1379 @@
+{
+  "updatedAt": "2026-12-18T22:40:44.167Z",
+  "matches": [
+    {
+      "id": "fd:558486",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "US Lecce",
+      "homeLogo": "",
+      "awayName": "FC Internazionale Milano",
+      "awayLogo": "",
+      "dateLocal": "١٨‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-18T19:45:00Z"
+    },
+    {
+      "id": "fd:560695",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Brentford FC",
+      "homeLogo": "",
+      "awayName": "Newcastle United FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٤:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-19T12:30:00Z"
+    },
+    {
+      "id": "fd:564797",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Sevilla FC",
+      "homeLogo": "",
+      "awayName": "Real Racing Club de Santander",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٥:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-19T13:00:00Z"
+    },
+    {
+      "id": "fd:558480",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "US Sassuolo Calcio",
+      "homeLogo": "",
+      "awayName": "Parma Calcio 1913",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-19T14:00:00Z"
+    },
+    {
+      "id": "fd:565895",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "SV 07 Elversberg",
+      "homeLogo": "",
+      "awayName": "Hamburger SV",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-19T14:30:00Z"
+    },
+    {
+      "id": "fd:565896",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "Bayer 04 Leverkusen",
+      "homeLogo": "",
+      "awayName": "Eintracht Frankfurt",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-19T14:30:00Z"
+    },
+    {
+      "id": "fd:565899",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "1. FSV Mainz 05",
+      "homeLogo": "",
+      "awayName": "1. FC Köln",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-19T14:30:00Z"
+    },
+    {
+      "id": "fd:565901",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "FC Augsburg",
+      "homeLogo": "",
+      "awayName": "SC Paderborn 07",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-19T14:30:00Z"
+    },
+    {
+      "id": "fd:560692",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Leeds United FC",
+      "homeLogo": "",
+      "awayName": "Fulham FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-19T15:00:00Z"
+    },
+    {
+      "id": "fd:560696",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Manchester City FC",
+      "homeLogo": "",
+      "awayName": "Hull City AFC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-19T15:00:00Z"
+    },
+    {
+      "id": "fd:560698",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "AFC Bournemouth",
+      "homeLogo": "",
+      "awayName": "Coventry City FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-19T15:00:00Z"
+    },
+    {
+      "id": "fd:564791",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Valencia CF",
+      "homeLogo": "",
+      "awayName": "RCD Espanyol de Barcelona",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-19T15:15:00Z"
+    },
+    {
+      "id": "fd:558479",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "AC Milan",
+      "homeLogo": "",
+      "awayName": "Como 1907",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-19T17:00:00Z"
+    },
+    {
+      "id": "fd:560700",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Liverpool FC",
+      "homeLogo": "",
+      "awayName": "Tottenham Hotspur FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-19T17:30:00Z"
+    },
+    {
+      "id": "fd:565898",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "RB Leipzig",
+      "homeLogo": "",
+      "awayName": "Borussia Dortmund",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-19T17:30:00Z"
+    },
+    {
+      "id": "fd:564792",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "CA Osasuna",
+      "homeLogo": "",
+      "awayName": "Villarreal CF",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-19T17:30:00Z"
+    },
+    {
+      "id": "fd:558481",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "AS Roma",
+      "homeLogo": "",
+      "awayName": "Juventus FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-19T19:45:00Z"
+    },
+    {
+      "id": "fd:564793",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "FC Barcelona",
+      "homeLogo": "",
+      "awayName": "Real Sociedad de Fútbol",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-19T20:00:00Z"
+    },
+    {
+      "id": "fd:558484",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "ACF Fiorentina",
+      "homeLogo": "",
+      "awayName": "Bologna FC 1909",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٣:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-20T11:30:00Z"
+    },
+    {
+      "id": "fd:564795",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Rayo Vallecano de Madrid",
+      "homeLogo": "",
+      "awayName": "Málaga CF",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٥:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-20T13:00:00Z"
+    },
+    {
+      "id": "fd:560693",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Brighton & Hove Albion FC",
+      "homeLogo": "",
+      "awayName": "Ipswich Town FC",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "fd:560694",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Nottingham Forest FC",
+      "homeLogo": "",
+      "awayName": "Everton FC",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "fd:560697",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Sunderland AFC",
+      "homeLogo": "",
+      "awayName": "Crystal Palace FC",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "fd:558487",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Torino FC",
+      "homeLogo": "",
+      "awayName": "Cagliari Calcio",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "fd:558488",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Venezia FC",
+      "homeLogo": "",
+      "awayName": "AC Monza",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-20T14:00:00Z"
+    },
+    {
+      "id": "fd:565897",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "SC Freiburg",
+      "homeLogo": "",
+      "awayName": "VfB Stuttgart",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-20T14:30:00Z"
+    },
+    {
+      "id": "fd:564794",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "RC Celta de Vigo",
+      "homeLogo": "",
+      "awayName": "Club Atlético de Madrid",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-20T15:15:00Z"
+    },
+    {
+      "id": "fd:560699",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Arsenal FC",
+      "homeLogo": "",
+      "awayName": "Manchester United FC",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٨:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-20T16:30:00Z"
+    },
+    {
+      "id": "fd:565900",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "1. FC Union Berlin",
+      "homeLogo": "",
+      "awayName": "TSG 1899 Hoffenheim",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٨:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-20T16:30:00Z"
+    },
+    {
+      "id": "fd:558485",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Genoa CFC",
+      "homeLogo": "",
+      "awayName": "Udinese Calcio",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-20T17:00:00Z"
+    },
+    {
+      "id": "fd:564789",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Getafe CF",
+      "homeLogo": "",
+      "awayName": "Levante UD",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-20T17:30:00Z"
+    },
+    {
+      "id": "fd:564790",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Deportivo Alavés",
+      "homeLogo": "",
+      "awayName": "Elche CF",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-20T17:30:00Z"
+    },
+    {
+      "id": "fd:565893",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "FC Schalke 04",
+      "homeLogo": "",
+      "awayName": "Borussia Mönchengladbach",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٠:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2026-12-20T18:30:00Z"
+    },
+    {
+      "id": "fd:558483",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Atalanta BC",
+      "homeLogo": "",
+      "awayName": "SSC Napoli",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2026-12-20T19:45:00Z"
+    },
+    {
+      "id": "fd:564796",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "RC Deportivo La Coruña",
+      "homeLogo": "",
+      "awayName": "Real Madrid CF",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-20T20:00:00Z"
+    },
+    {
+      "id": "fd:560701",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Chelsea FC",
+      "homeLogo": "",
+      "awayName": "Aston Villa FC",
+      "awayLogo": "",
+      "dateLocal": "٢١‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-21T20:00:00Z"
+    },
+    {
+      "id": "fd:564788",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Athletic Club",
+      "homeLogo": "",
+      "awayName": "Real Betis Balompié",
+      "awayLogo": "",
+      "dateLocal": "٢١‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2026-12-21T20:00:00Z"
+    },
+    {
+      "id": "fd:560702",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Aston Villa FC",
+      "homeLogo": "",
+      "awayName": "Leeds United FC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٤:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T12:30:00Z"
+    },
+    {
+      "id": "fd:560705",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Everton FC",
+      "homeLogo": "",
+      "awayName": "Sunderland AFC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "fd:558473",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Cagliari Calcio",
+      "homeLogo": "",
+      "awayName": "Genoa CFC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٣:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-02T11:30:00Z"
+    },
+    {
+      "id": "fd:564807",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Rayo Vallecano de Madrid",
+      "homeLogo": "",
+      "awayName": "Club Atlético de Madrid",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٥:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-02T13:00:00Z"
+    },
+    {
+      "id": "fd:558474",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Torino FC",
+      "homeLogo": "",
+      "awayName": "Venezia FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-02T14:00:00Z"
+    },
+    {
+      "id": "fd:564800",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Levante UD",
+      "homeLogo": "",
+      "awayName": "Valencia CF",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-02T15:15:00Z"
+    },
+    {
+      "id": "fd:559587",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Stade Brestois 29",
+      "homeLogo": "",
+      "awayName": "Olympique de Marseille",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-02T16:00:00Z"
+    },
+    {
+      "id": "fd:559588",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "ES Troyes AC",
+      "homeLogo": "",
+      "awayName": "Stade Rennais FC 1901",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-02T20:00:00Z"
+    },
+    {
+      "id": "fd:559589",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Toulouse FC",
+      "homeLogo": "",
+      "awayName": "Angers SCO",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-02T20:00:00Z"
+    },
+    {
+      "id": "fd:559590",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "AS Monaco FC",
+      "homeLogo": "",
+      "awayName": "OGC Nice",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-02T20:00:00Z"
+    },
+    {
+      "id": "fd:559592",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "FC Lorient",
+      "homeLogo": "",
+      "awayName": "AJ Auxerre",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-02T20:00:00Z"
+    },
+    {
+      "id": "fd:559586",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Le Mans FC",
+      "homeLogo": "",
+      "awayName": "Olympique Lyonnais",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-03T14:00:00Z"
+    },
+    {
+      "id": "fd:559591",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Paris FC",
+      "homeLogo": "",
+      "awayName": "Le Havre AC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-03T16:15:00Z"
+    },
+    {
+      "id": "fd:559593",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Lille OSC",
+      "homeLogo": "",
+      "awayName": "RC Strasbourg Alsace",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-03T16:15:00Z"
+    },
+    {
+      "id": "fd:559585",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Racing Club de Lens",
+      "homeLogo": "",
+      "awayName": "Paris Saint-Germain FC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-03T19:45:00Z"
+    },
+    {
+      "id": "fd:565908",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "Borussia Dortmund",
+      "homeLogo": "",
+      "awayName": "1. FSV Mainz 05",
+      "awayLogo": "",
+      "dateLocal": "٠٨‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-08T19:30:00Z"
+    },
+    {
+      "id": "fd:565902",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "VfB Stuttgart",
+      "homeLogo": "",
+      "awayName": "FC Augsburg",
+      "awayLogo": "",
+      "dateLocal": "٠٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "fd:565904",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "1. FC Köln",
+      "homeLogo": "",
+      "awayName": "SC Freiburg",
+      "awayLogo": "",
+      "dateLocal": "٠٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "fd:559576",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Olympique de Marseille",
+      "homeLogo": "",
+      "awayName": "Lille OSC",
+      "awayLogo": "",
+      "dateLocal": "١٥‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-15T19:45:00Z"
+    },
+    {
+      "id": "fd:559584",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Angers SCO",
+      "homeLogo": "",
+      "awayName": "Paris Saint-Germain FC",
+      "awayLogo": "",
+      "dateLocal": "١٦‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-16T16:15:00Z"
+    },
+    {
+      "id": "fd:559579",
+      "leagueName": "الدوري الفرنسي",
+      "leagueLogo": "",
+      "homeName": "Stade Rennais FC 1901",
+      "homeLogo": "",
+      "awayName": "Racing Club de Lens",
+      "awayLogo": "",
+      "dateLocal": "١٦‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-FL1"
+      ],
+      "startUtc": "2027-01-16T19:45:00Z"
+    },
+    {
+      "id": "fd:575292",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "FK Bodø/Glimt",
+      "homeLogo": "",
+      "awayName": "Club Atlético de Madrid",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T17:45:00Z"
+    },
+    {
+      "id": "fd:575318",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Galatasaray SK",
+      "homeLogo": "",
+      "awayName": "Feyenoord Rotterdam",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T17:45:00Z"
+    },
+    {
+      "id": "fd:575282",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Real Madrid CF",
+      "homeLogo": "",
+      "awayName": "LASK Linz",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575285",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "FC Internazionale Milano",
+      "homeLogo": "",
+      "awayName": "Liverpool FC",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575302",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "VfB Stuttgart",
+      "homeLogo": "",
+      "awayName": "Club Brugge KV",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575303",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Aston Villa FC",
+      "homeLogo": "",
+      "awayName": "Borussia Dortmund",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575307",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "PAE AEK",
+      "homeLogo": "",
+      "awayName": "AS Roma",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575308",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "FC Porto",
+      "homeLogo": "",
+      "awayName": "SK Slavia Praha",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575321",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Lille OSC",
+      "homeLogo": "",
+      "awayName": "ŠK Slovan Bratislava",
+      "awayLogo": "",
+      "dateLocal": "١٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-19T20:00:00Z"
+    },
+    {
+      "id": "fd:575314",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Fenerbahçe SK",
+      "homeLogo": "",
+      "awayName": "Villarreal CF",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-20T17:45:00Z"
+    },
+    {
+      "id": "fd:575320",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Sabah FK",
+      "homeLogo": "",
+      "awayName": "SSC Napoli",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-20T17:45:00Z"
+    },
+    {
+      "id": "fd:575284",
+      "leagueName": "دوري أبطال أوروبا",
+      "leagueLogo": "",
+      "homeName": "Racing Club de Lens",
+      "homeLogo": "",
+      "awayName": "Manchester City FC",
+      "awayLogo": "",
+      "dateLocal": "٢٠‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-CL"
+      ],
+      "startUtc": "2027-01-20T20:00:00Z"
+    }
+  ],
+  "standings": [],
+  "news": [],
+  "channels": [
+    {
+      "id": "comp-egy-pl",
+      "name": "ON Sport",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-egy-cup",
+      "name": "ON Sport",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-CL",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-PL",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-BL1",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-SA",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-PD",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    },
+    {
+      "id": "comp-FL1",
+      "name": "beIN",
+      "group": "قنوات رياضية"
+    }
+  ]
+}
