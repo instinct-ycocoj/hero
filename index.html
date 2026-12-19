@@ -17,6 +17,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="clean.css">
+<style>
+.hero-art{align-items:flex-start}
+.hero-media{position:relative;display:block;width:100%;max-width:660px}
+.hero-media img{display:block;width:100%;max-width:660px}
+.hero-play{position:absolute;bottom:10%;inset-inline-start:13%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,8,10,.62);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:0;z-index:2}
+.hero-play:hover{background:var(--red);border-color:transparent}
+.hero-play svg{width:16px;height:16px;fill:currentColor;margin-inline-start:2px}
+.lb video{max-width:min(94vw,960px);max-height:86vh;width:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.lb video[hidden]{display:none}
+</style>
 </head>
 <body>
 
@@ -57,7 +67,12 @@
         <p class="tiny" data-en="Android · Free · Regular updates">أندرويد · مجاني · تحديثات مستمرة</p>
       </div>
       <div class="hero-art">
-        <img src="hero-devices.png" width="1281" height="782" data-zoom alt="هيرو على الموبايل وهيرو TV على الشاشة الكبيرة" data-en-alt="Hero on a phone and Hero TV on the big screen" fetchpriority="high">
+        <div class="hero-media">
+          <img src="hero-devices.png" width="1281" height="782" data-zoom alt="هيرو على الموبايل وهيرو TV على الشاشة الكبيرة" data-en-alt="Hero on a phone and Hero TV on the big screen" fetchpriority="high">
+          <button class="hero-play" id="hero-play" type="button" aria-label="شاهد فيديو التطبيق" data-en-aria-label="Watch the app video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -264,6 +279,9 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="عرض الصورة" data-en-aria-label="Image preview" hidden>
   <button type="button" class="lb-close" id="lb-close" aria-label="إغلاق" data-en-aria-label="Close">✕</button>
   <img id="lb-img" alt="">
+  <video id="lb-video" playsinline muted loop preload="none" poster="hero_app_16x9_poster.jpg" hidden>
+    <source src="hero_app_16x9_web.mp4" type="video/mp4">
+  </video>
 </div>
 
 <script>
@@ -281,16 +299,21 @@
   var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"),
       closeBtn = document.getElementById("lb-close"), opener = null;
   if (!lb) return;
+  var lbVid = document.getElementById("lb-video");
   function close(){
     if (lb.hidden) return;
     lb.hidden = true;
     document.body.classList.remove("lb-open");
     lbImg.removeAttribute("src");
+    if (lbVid) { try { lbVid.pause(); } catch (e) {} lbVid.hidden = true; }
+    lbImg.hidden = false;
     if (opener && opener.focus) opener.focus();
     opener = null;
   }
   function open(img){
     opener = img;
+    if (lbVid) lbVid.hidden = true;
+    lbImg.hidden = false;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt || "";
     lb.hidden = false;
@@ -308,6 +331,30 @@
   closeBtn.addEventListener("click", close);
   lb.addEventListener("click", function(e){ if (e.target === lb || e.target === lbImg) close(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+})();
+</script>
+<script>
+/* زرار التشغيل على صورة الأجهزة: بيفتح الفيديو الأفقي في نفس الـlightbox */
+(function(){
+  var play = document.getElementById("hero-play"),
+      lb = document.getElementById("lb"),
+      img = document.getElementById("lb-img"),
+      vid = document.getElementById("lb-video"),
+      closeBtn = document.getElementById("lb-close");
+  if (!play || !lb || !vid || !img) return;
+  play.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    img.hidden = true;
+    img.removeAttribute("src");
+    vid.hidden = false;
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    try { vid.currentTime = 0; } catch (err) {}
+    var pr = vid.play();
+    if (pr && pr.catch) pr.catch(function(){});
+    if (closeBtn && closeBtn.focus) closeBtn.focus();
+  });
 })();
 </script>
 <script src="app.js" defer></script>
