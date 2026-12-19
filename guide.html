@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شرح هيرو — إضافة القنوات والتثبيت</title>
-<meta name="description" content="تحميل هيرو: تطبيق أندرويد للقنوات والمكتبة والكاست على الشاشة الكبيرة، ونسخة مخصوصة لأندرويد TV. الموبايل v325.0 (نسخة المتجر الجاهزة، ليست على Google Play)، ونسخة هيرو TV v3.2.">
+<meta name="description" content="تحميل هيرو: تطبيق أندرويد للقنوات والمكتبة والكاست على الشاشة الكبيرة، ونسخة مخصوصة لأندرويد TV. الموبايل v327.0 (نسخة المتجر الجاهزة، ليست على Google Play)، ونسخة هيرو TV v3.2.">
 <meta name="theme-color" content="#08080a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="هيرو — تحميل التطبيق">
-<meta property="og:description" content="الموبايل v325.0 (نسخة المتجر الجاهزة، غير متاحة على Google Play)، ونسخة هيرو TV v3.2.">
+<meta property="og:description" content="الموبايل v327.0 (نسخة المتجر الجاهزة، غير متاحة على Google Play)، ونسخة هيرو TV v3.2.">
 <meta property="og:image" content="https://instinct-ycocoj.github.io/hero/banner.webp">
 <link rel="icon" href="icon-mobile.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-mobile.png">
@@ -286,9 +286,9 @@
         </div>
 
         <div class="gx-card">
-          <h4><span class="gx-chip" aria-hidden="true">2</span><span data-en="Prepared store build · v325.0">نسخة المتجر الجاهزة · v325.0</span></h4>
-          <p data-en="This is the prepared store build (versionCode 325), not a Google Play listing. Google Play availability is not implied.">دي نسخة المتجر الجاهزة (versionCode 325)، وليست منشورة على Google Play.</p>
-          <a class="gx-btn" href="https://github.com/instinct-ycocoj/hero/releases/download/v325/hero-325.0-store.apk" target="_blank" rel="noopener" data-en="Download prepared store build v325.0">نزّل نسخة المتجر الجاهزة v325.0</a>
+          <h4><span class="gx-chip" aria-hidden="true">2</span><span id="gx-store-badge">نسخة المتجر الجاهزة · v327.0</span></h4>
+          <p id="gx-store-note">دي نسخة المتجر الجاهزة (versionCode 327)، وليست منشورة على Google Play.</p>
+          <a class="gx-btn" id="gx-store-btn" href="https://github.com/instinct-ycocoj/hero/releases/download/v327/hero-327.0-store.apk" target="_blank" rel="noopener">نزّل نسخة المتجر الجاهزة v327.0</a>
         </div>
       </div>
     </div>
@@ -403,6 +403,28 @@
   <p><a id="privacy-link" href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a></p>
   <p class="tiny" id="last-updated">آخر تحديث للصفحة: ١٥ ديسمبر ٢٠٢٦</p>
 </footer>
+<script>
+(function(){
+  var badge=document.getElementById('gx-store-badge');
+  var note=document.getElementById('gx-store-note');
+  var btn=document.getElementById('gx-store-btn');
+  if(!btn) return;
+  var ver='', code='';
+  function paint(){
+    var en=document.documentElement.lang==='en';
+    if(badge) badge.textContent=(en?'Prepared store build \u00b7 v':'\u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u062a\u062c\u0631 \u0627\u0644\u062c\u0627\u0647\u0632\u0629 \u00b7 v')+ver;
+    if(note) note.textContent=en?('This is the prepared store build (versionCode '+code+'), not a Google Play listing. Google Play availability is not implied.'):('\u062f\u064a \u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u062a\u062c\u0631 \u0627\u0644\u062c\u0627\u0647\u0632\u0629 (versionCode '+code+')\u060c \u0648\u0644\u064a\u0633\u062a \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 Google Play.');
+    btn.textContent=(en?'Download prepared store build v':'\u0646\u0632\u0651\u0644 \u0646\u0633\u062e\u0629 \u0627\u0644\u0645\u062a\u062c\u0631 \u0627\u0644\u062c\u0627\u0647\u0632\u0629 v')+ver;
+  }
+  fetch('version-mobile.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){
+    if(!v||!v.versionName) return;
+    ver=v.versionName; code=v.versionCode||'';
+    if(v.url) btn.setAttribute('href',v.url);
+    paint();
+  }).catch(function(){});
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 <script src="app.js" defer></script>
 </body>
 </html>
