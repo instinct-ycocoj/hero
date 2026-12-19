@@ -1,254 +1,7 @@
 {
-  "updatedAt": "2026-12-19T12:53:44.555Z",
+  "updatedAt": "2026-12-19T18:47:20.111Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:564797",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "Sevilla FC",
-      "homeLogo": "",
-      "awayName": "Real Racing Club de Santander",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٥:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-19T13:00:00Z"
-    },
-    {
-      "id": "fd:558480",
-      "leagueName": "الدوري الإيطالي",
-      "leagueLogo": "",
-      "homeName": "US Sassuolo Calcio",
-      "homeLogo": "",
-      "awayName": "Parma Calcio 1913",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٦:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-SA"
-      ],
-      "startUtc": "2026-12-19T14:00:00Z"
-    },
-    {
-      "id": "fd:565895",
-      "leagueName": "الدوري الألماني",
-      "leagueLogo": "",
-      "homeName": "SV 07 Elversberg",
-      "homeLogo": "",
-      "awayName": "Hamburger SV",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٦:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-BL1"
-      ],
-      "startUtc": "2026-12-19T14:30:00Z"
-    },
-    {
-      "id": "fd:565896",
-      "leagueName": "الدوري الألماني",
-      "leagueLogo": "",
-      "homeName": "Bayer 04 Leverkusen",
-      "homeLogo": "",
-      "awayName": "Eintracht Frankfurt",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٦:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-BL1"
-      ],
-      "startUtc": "2026-12-19T14:30:00Z"
-    },
-    {
-      "id": "fd:565899",
-      "leagueName": "الدوري الألماني",
-      "leagueLogo": "",
-      "homeName": "1. FSV Mainz 05",
-      "homeLogo": "",
-      "awayName": "1. FC Köln",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٦:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-BL1"
-      ],
-      "startUtc": "2026-12-19T14:30:00Z"
-    },
-    {
-      "id": "fd:565901",
-      "leagueName": "الدوري الألماني",
-      "leagueLogo": "",
-      "homeName": "FC Augsburg",
-      "homeLogo": "",
-      "awayName": "SC Paderborn 07",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٦:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-BL1"
-      ],
-      "startUtc": "2026-12-19T14:30:00Z"
-    },
-    {
-      "id": "fd:560692",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Leeds United FC",
-      "homeLogo": "",
-      "awayName": "Fulham FC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-19T15:00:00Z"
-    },
-    {
-      "id": "fd:560696",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Manchester City FC",
-      "homeLogo": "",
-      "awayName": "Hull City AFC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-19T15:00:00Z"
-    },
-    {
-      "id": "fd:560698",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "AFC Bournemouth",
-      "homeLogo": "",
-      "awayName": "Coventry City FC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-19T15:00:00Z"
-    },
-    {
-      "id": "fd:564791",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "Valencia CF",
-      "homeLogo": "",
-      "awayName": "RCD Espanyol de Barcelona",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:١٥",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-19T15:15:00Z"
-    },
-    {
-      "id": "fd:558479",
-      "leagueName": "الدوري الإيطالي",
-      "leagueLogo": "",
-      "homeName": "AC Milan",
-      "homeLogo": "",
-      "awayName": "Como 1907",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-SA"
-      ],
-      "startUtc": "2026-12-19T17:00:00Z"
-    },
-    {
-      "id": "fd:560700",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Liverpool FC",
-      "homeLogo": "",
-      "awayName": "Tottenham Hotspur FC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-19T17:30:00Z"
-    },
-    {
-      "id": "fd:565898",
-      "leagueName": "الدوري الألماني",
-      "leagueLogo": "",
-      "homeName": "RB Leipzig",
-      "homeLogo": "",
-      "awayName": "Borussia Dortmund",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-BL1"
-      ],
-      "startUtc": "2026-12-19T17:30:00Z"
-    },
     {
       "id": "fd:564792",
       "leagueName": "الدوري الإسباني",
@@ -744,6 +497,82 @@
       "startUtc": "2026-12-26T15:00:00Z"
     },
     {
+      "id": "fd:560709",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Tottenham Hotspur FC",
+      "homeLogo": "",
+      "awayName": "AFC Bournemouth",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "fd:560711",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Ipswich Town FC",
+      "homeLogo": "",
+      "awayName": "Brentford FC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "fd:560710",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Hull City AFC",
+      "homeLogo": "",
+      "awayName": "Liverpool FC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T17:30:00Z"
+    },
+    {
+      "id": "fd:560707",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Newcastle United FC",
+      "homeLogo": "",
+      "awayName": "Manchester City FC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T20:00:00Z"
+    },
+    {
       "id": "fd:558473",
       "leagueName": "الدوري الإيطالي",
       "leagueLogo": "",
@@ -877,6 +706,25 @@
       "startUtc": "2027-01-02T17:00:00Z"
     },
     {
+      "id": "fd:558475",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "AC Monza",
+      "homeLogo": "",
+      "awayName": "AC Milan",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٤٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-02T19:45:00Z"
+    },
+    {
       "id": "fd:559588",
       "leagueName": "الدوري الفرنسي",
       "leagueLogo": "",
@@ -951,6 +799,25 @@
         "comp-FL1"
       ],
       "startUtc": "2027-01-02T20:00:00Z"
+    },
+    {
+      "id": "fd:558476",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "FC Internazionale Milano",
+      "homeLogo": "",
+      "awayName": "US Sassuolo Calcio",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٣:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-03T11:30:00Z"
     },
     {
       "id": "fd:559586",
@@ -1103,6 +970,101 @@
         "comp-BL1"
       ],
       "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "fd:565906",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "TSG 1899 Hoffenheim",
+      "homeLogo": "",
+      "awayName": "SV 07 Elversberg",
+      "awayLogo": "",
+      "dateLocal": "٠٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "fd:565910",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "SC Paderborn 07",
+      "homeLogo": "",
+      "awayName": "RB Leipzig",
+      "awayLogo": "",
+      "dateLocal": "٠٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "fd:565907",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "Borussia Mönchengladbach",
+      "homeLogo": "",
+      "awayName": "FC Bayern München",
+      "awayLogo": "",
+      "dateLocal": "٠٩‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-09T17:30:00Z"
+    },
+    {
+      "id": "fd:565909",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "SV Werder Bremen",
+      "homeLogo": "",
+      "awayName": "1. FC Union Berlin",
+      "awayLogo": "",
+      "dateLocal": "١٠‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-10T14:30:00Z"
+    },
+    {
+      "id": "fd:565903",
+      "leagueName": "الدوري الألماني",
+      "leagueLogo": "",
+      "homeName": "Hamburger SV",
+      "homeLogo": "",
+      "awayName": "Bayer 04 Leverkusen",
+      "awayLogo": "",
+      "dateLocal": "١٠‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-BL1"
+      ],
+      "startUtc": "2027-01-10T16:30:00Z"
     },
     {
       "id": "tsdb:2606386",
@@ -1829,25 +1791,25 @@
         },
         {
           "position": 2,
-          "teamName": "Brentford FC",
-          "teamLogo": "https://crests.football-data.org/402.png",
+          "teamName": "Manchester City FC",
+          "teamLogo": "https://crests.football-data.org/65.png",
           "played": 16,
-          "won": 7,
-          "drawn": 7,
-          "lost": 2,
-          "goalsDiff": 16,
-          "points": 28
+          "won": 9,
+          "drawn": 4,
+          "lost": 3,
+          "goalsDiff": 11,
+          "points": 31
         },
         {
           "position": 3,
-          "teamName": "Manchester City FC",
-          "teamLogo": "https://crests.football-data.org/65.png",
-          "played": 15,
+          "teamName": "Liverpool FC",
+          "teamLogo": "https://crests.football-data.org/64.png",
+          "played": 16,
           "won": 8,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 3,
-          "goalsDiff": 10,
-          "points": 28
+          "goalsDiff": 7,
+          "points": 29
         },
         {
           "position": 4,
@@ -1862,39 +1824,50 @@
         },
         {
           "position": 5,
-          "teamName": "Liverpool FC",
-          "teamLogo": "https://crests.football-data.org/64.png",
-          "played": 15,
+          "teamName": "Leeds United FC",
+          "teamLogo": "https://crests.football-data.org/341.png",
+          "played": 16,
           "won": 7,
-          "drawn": 5,
+          "drawn": 6,
           "lost": 3,
-          "goalsDiff": 6,
-          "points": 26
+          "goalsDiff": 10,
+          "points": 27
         },
         {
           "position": 6,
-          "teamName": "Hull City AFC",
-          "teamLogo": "https://crests.football-data.org/322.png",
-          "played": 15,
+          "teamName": "Brentford FC",
+          "teamLogo": "https://crests.football-data.org/402.png",
+          "played": 16,
           "won": 6,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 3,
-          "goalsDiff": 7,
-          "points": 24
+          "goalsDiff": 12,
+          "points": 25
         },
         {
           "position": 7,
-          "teamName": "Leeds United FC",
-          "teamLogo": "https://crests.football-data.org/341.png",
-          "played": 15,
-          "won": 6,
-          "drawn": 6,
-          "lost": 3,
-          "goalsDiff": 7,
-          "points": 24
+          "teamName": "Newcastle United FC",
+          "teamLogo": "https://crests.football-data.org/67.png",
+          "played": 16,
+          "won": 7,
+          "drawn": 4,
+          "lost": 5,
+          "goalsDiff": 4,
+          "points": 25
         },
         {
           "position": 8,
+          "teamName": "Hull City AFC",
+          "teamLogo": "https://crests.football-data.org/322.png",
+          "played": 16,
+          "won": 6,
+          "drawn": 6,
+          "lost": 4,
+          "goalsDiff": 6,
+          "points": 24
+        },
+        {
+          "position": 9,
           "teamName": "Chelsea FC",
           "teamLogo": "https://crests.football-data.org/61.png",
           "played": 15,
@@ -1905,7 +1878,18 @@
           "points": 23
         },
         {
-          "position": 9,
+          "position": 10,
+          "teamName": "AFC Bournemouth",
+          "teamLogo": "https://crests.football-data.org/bournemouth.png",
+          "played": 16,
+          "won": 6,
+          "drawn": 5,
+          "lost": 5,
+          "goalsDiff": 0,
+          "points": 23
+        },
+        {
+          "position": 11,
           "teamName": "Aston Villa FC",
           "teamLogo": "https://crests.football-data.org/58.png",
           "played": 15,
@@ -1916,36 +1900,14 @@
           "points": 22
         },
         {
-          "position": 10,
-          "teamName": "AFC Bournemouth",
-          "teamLogo": "https://crests.football-data.org/bournemouth.png",
-          "played": 15,
-          "won": 6,
-          "drawn": 4,
-          "lost": 5,
-          "goalsDiff": 0,
-          "points": 22
-        },
-        {
-          "position": 10,
-          "teamName": "Newcastle United FC",
-          "teamLogo": "https://crests.football-data.org/67.png",
-          "played": 16,
-          "won": 6,
-          "drawn": 4,
-          "lost": 6,
-          "goalsDiff": 0,
-          "points": 22
-        },
-        {
           "position": 12,
           "teamName": "Tottenham Hotspur FC",
           "teamLogo": "https://crests.football-data.org/73.png",
-          "played": 15,
+          "played": 16,
           "won": 5,
           "drawn": 5,
-          "lost": 5,
-          "goalsDiff": 1,
+          "lost": 6,
+          "goalsDiff": 0,
           "points": 20
         },
         {
@@ -1961,6 +1923,17 @@
         },
         {
           "position": 14,
+          "teamName": "Coventry City FC",
+          "teamLogo": "https://crests.football-data.org/1076.png",
+          "played": 16,
+          "won": 5,
+          "drawn": 1,
+          "lost": 10,
+          "goalsDiff": -17,
+          "points": 16
+        },
+        {
+          "position": 15,
           "teamName": "Nottingham Forest FC",
           "teamLogo": "https://crests.football-data.org/351.png",
           "played": 15,
@@ -1971,25 +1944,14 @@
           "points": 15
         },
         {
-          "position": 15,
-          "teamName": "Coventry City FC",
-          "teamLogo": "https://crests.football-data.org/1076.png",
-          "played": 15,
-          "won": 5,
-          "drawn": 0,
-          "lost": 10,
-          "goalsDiff": -17,
-          "points": 15
-        },
-        {
           "position": 16,
           "teamName": "Fulham FC",
           "teamLogo": "https://crests.football-data.org/63.png",
-          "played": 15,
+          "played": 16,
           "won": 2,
           "drawn": 7,
-          "lost": 6,
-          "goalsDiff": -5,
+          "lost": 7,
+          "goalsDiff": -8,
           "points": 13
         },
         {
@@ -2090,15 +2052,26 @@
           "position": 5,
           "teamName": "Sevilla FC",
           "teamLogo": "https://crests.football-data.org/559.png",
-          "played": 16,
-          "won": 7,
+          "played": 17,
+          "won": 8,
           "drawn": 5,
           "lost": 4,
-          "goalsDiff": 5,
-          "points": 26
+          "goalsDiff": 9,
+          "points": 29
         },
         {
           "position": 6,
+          "teamName": "Villarreal CF",
+          "teamLogo": "https://crests.football-data.org/94.png",
+          "played": 17,
+          "won": 8,
+          "drawn": 3,
+          "lost": 6,
+          "goalsDiff": 8,
+          "points": 27
+        },
+        {
+          "position": 7,
           "teamName": "Real Sociedad de Fútbol",
           "teamLogo": "https://crests.football-data.org/92.png",
           "played": 17,
@@ -2109,7 +2082,7 @@
           "points": 25
         },
         {
-          "position": 7,
+          "position": 8,
           "teamName": "Athletic Club",
           "teamLogo": "https://crests.football-data.org/77.png",
           "played": 16,
@@ -2120,18 +2093,18 @@
           "points": 24
         },
         {
-          "position": 8,
-          "teamName": "Villarreal CF",
-          "teamLogo": "https://crests.football-data.org/94.png",
-          "played": 16,
-          "won": 7,
-          "drawn": 3,
+          "position": 9,
+          "teamName": "RCD Espanyol de Barcelona",
+          "teamLogo": "https://crests.football-data.org/80.png",
+          "played": 17,
+          "won": 5,
+          "drawn": 6,
           "lost": 6,
-          "goalsDiff": 6,
-          "points": 24
+          "goalsDiff": 2,
+          "points": 21
         },
         {
-          "position": 9,
+          "position": 10,
           "teamName": "Deportivo Alavés",
           "teamLogo": "https://crests.football-data.org/263.png",
           "played": 16,
@@ -2142,18 +2115,18 @@
           "points": 21
         },
         {
-          "position": 10,
+          "position": 11,
           "teamName": "Real Racing Club de Santander",
           "teamLogo": "https://crests.football-data.org/5335.png",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 3,
-          "lost": 7,
-          "goalsDiff": -11,
+          "lost": 8,
+          "goalsDiff": -15,
           "points": 21
         },
         {
-          "position": 11,
+          "position": 12,
           "teamName": "RC Deportivo La Coruña",
           "teamLogo": "https://crests.football-data.org/560.png",
           "played": 16,
@@ -2164,26 +2137,15 @@
           "points": 19
         },
         {
-          "position": 12,
+          "position": 13,
           "teamName": "CA Osasuna",
           "teamLogo": "https://crests.football-data.org/79.png",
-          "played": 16,
+          "played": 17,
           "won": 5,
           "drawn": 4,
-          "lost": 7,
-          "goalsDiff": -13,
+          "lost": 8,
+          "goalsDiff": -15,
           "points": 19
-        },
-        {
-          "position": 13,
-          "teamName": "RCD Espanyol de Barcelona",
-          "teamLogo": "https://crests.football-data.org/80.png",
-          "played": 16,
-          "won": 4,
-          "drawn": 6,
-          "lost": 6,
-          "goalsDiff": 0,
-          "points": 18
         },
         {
           "position": 14,
@@ -2200,11 +2162,11 @@
           "position": 15,
           "teamName": "Valencia CF",
           "teamLogo": "https://crests.football-data.org/95.png",
-          "played": 16,
+          "played": 17,
           "won": 4,
           "drawn": 5,
-          "lost": 7,
-          "goalsDiff": -8,
+          "lost": 8,
+          "goalsDiff": -10,
           "points": 17
         },
         {
@@ -2294,12 +2256,12 @@
           "position": 3,
           "teamName": "AC Milan",
           "teamLogo": "https://crests.football-data.org/98.png",
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 1,
           "goalsDiff": 16,
-          "points": 34
+          "points": 35
         },
         {
           "position": 4,
@@ -2316,12 +2278,12 @@
           "position": 5,
           "teamName": "Como 1907",
           "teamLogo": "https://crests.football-data.org/7397.png",
-          "played": 15,
+          "played": 16,
           "won": 10,
-          "drawn": 2,
+          "drawn": 3,
           "lost": 3,
           "goalsDiff": 12,
-          "points": 32
+          "points": 33
         },
         {
           "position": 6,
@@ -2424,6 +2386,17 @@
         },
         {
           "position": 15,
+          "teamName": "US Sassuolo Calcio",
+          "teamLogo": "https://crests.football-data.org/471.png",
+          "played": 16,
+          "won": 4,
+          "drawn": 3,
+          "lost": 9,
+          "goalsDiff": -12,
+          "points": 15
+        },
+        {
+          "position": 16,
           "teamName": "US Lecce",
           "teamLogo": "https://crests.football-data.org/5890.png",
           "played": 16,
@@ -2434,7 +2407,7 @@
           "points": 13
         },
         {
-          "position": 16,
+          "position": 17,
           "teamName": "ACF Fiorentina",
           "teamLogo": "https://crests.football-data.org/99.png",
           "played": 15,
@@ -2445,29 +2418,7 @@
           "points": 12
         },
         {
-          "position": 17,
-          "teamName": "US Sassuolo Calcio",
-          "teamLogo": "https://crests.football-data.org/471.png",
-          "played": 15,
-          "won": 3,
-          "drawn": 3,
-          "lost": 9,
-          "goalsDiff": -15,
-          "points": 12
-        },
-        {
           "position": 18,
-          "teamName": "Parma Calcio 1913",
-          "teamLogo": "https://crests.football-data.org/112.png",
-          "played": 15,
-          "won": 3,
-          "drawn": 2,
-          "lost": 10,
-          "goalsDiff": -15,
-          "points": 11
-        },
-        {
-          "position": 19,
           "teamName": "Venezia FC",
           "teamLogo": "https://crests.football-data.org/454.png",
           "played": 15,
@@ -2475,6 +2426,17 @@
           "drawn": 2,
           "lost": 10,
           "goalsDiff": -16,
+          "points": 11
+        },
+        {
+          "position": 19,
+          "teamName": "Parma Calcio 1913",
+          "teamLogo": "https://crests.football-data.org/112.png",
+          "played": 16,
+          "won": 3,
+          "drawn": 2,
+          "lost": 11,
+          "goalsDiff": -18,
           "points": 11
         },
         {
@@ -2496,17 +2458,28 @@
       "rows": [
         {
           "position": 1,
-          "teamName": "Borussia Dortmund",
-          "teamLogo": "https://crests.football-data.org/4.png",
-          "played": 13,
-          "won": 9,
-          "drawn": 3,
-          "lost": 1,
-          "goalsDiff": 12,
-          "points": 30
+          "teamName": "Bayer 04 Leverkusen",
+          "teamLogo": "https://crests.football-data.org/3.png",
+          "played": 14,
+          "won": 10,
+          "drawn": 1,
+          "lost": 3,
+          "goalsDiff": 16,
+          "points": 31
         },
         {
           "position": 2,
+          "teamName": "Borussia Dortmund",
+          "teamLogo": "https://crests.football-data.org/4.png",
+          "played": 14,
+          "won": 9,
+          "drawn": 3,
+          "lost": 2,
+          "goalsDiff": 11,
+          "points": 30
+        },
+        {
+          "position": 3,
           "teamName": "FC Bayern München",
           "teamLogo": "https://crests.football-data.org/5.png",
           "played": 14,
@@ -2515,17 +2488,6 @@
           "lost": 1,
           "goalsDiff": 21,
           "points": 29
-        },
-        {
-          "position": 3,
-          "teamName": "Bayer 04 Leverkusen",
-          "teamLogo": "https://crests.football-data.org/3.png",
-          "played": 13,
-          "won": 9,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": 13,
-          "points": 28
         },
         {
           "position": 4,
@@ -2542,26 +2504,48 @@
           "position": 5,
           "teamName": "RB Leipzig",
           "teamLogo": "https://crests.football-data.org/721.png",
-          "played": 13,
-          "won": 7,
+          "played": 14,
+          "won": 8,
           "drawn": 1,
           "lost": 5,
-          "goalsDiff": 13,
-          "points": 22
+          "goalsDiff": 14,
+          "points": 25
         },
         {
           "position": 6,
-          "teamName": "Eintracht Frankfurt",
-          "teamLogo": "https://crests.football-data.org/19.png",
-          "played": 13,
-          "won": 5,
-          "drawn": 5,
-          "lost": 3,
-          "goalsDiff": -3,
-          "points": 20
+          "teamName": "FC Augsburg",
+          "teamLogo": "https://crests.football-data.org/16.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 3,
+          "lost": 5,
+          "goalsDiff": 7,
+          "points": 21
         },
         {
           "position": 7,
+          "teamName": "SV 07 Elversberg",
+          "teamLogo": "https://crests.football-data.org/719.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "goalsDiff": -1,
+          "points": 20
+        },
+        {
+          "position": 8,
+          "teamName": "Eintracht Frankfurt",
+          "teamLogo": "https://crests.football-data.org/19.png",
+          "played": 14,
+          "won": 5,
+          "drawn": 5,
+          "lost": 4,
+          "goalsDiff": -6,
+          "points": 20
+        },
+        {
+          "position": 9,
           "teamName": "SV Werder Bremen",
           "teamLogo": "https://crests.football-data.org/12.png",
           "played": 14,
@@ -2572,29 +2556,18 @@
           "points": 19
         },
         {
-          "position": 8,
-          "teamName": "SV 07 Elversberg",
-          "teamLogo": "https://crests.football-data.org/719.png",
-          "played": 13,
-          "won": 6,
-          "drawn": 1,
-          "lost": 6,
-          "goalsDiff": -1,
-          "points": 19
-        },
-        {
-          "position": 9,
-          "teamName": "FC Augsburg",
-          "teamLogo": "https://crests.football-data.org/16.png",
-          "played": 13,
-          "won": 5,
-          "drawn": 3,
-          "lost": 5,
-          "goalsDiff": 6,
-          "points": 18
-        },
-        {
           "position": 10,
+          "teamName": "1. FC Köln",
+          "teamLogo": "https://crests.football-data.org/1.png",
+          "played": 14,
+          "won": 4,
+          "drawn": 5,
+          "lost": 5,
+          "goalsDiff": 2,
+          "points": 17
+        },
+        {
+          "position": 11,
           "teamName": "VfB Stuttgart",
           "teamLogo": "https://crests.football-data.org/10.png",
           "played": 13,
@@ -2605,29 +2578,29 @@
           "points": 17
         },
         {
-          "position": 11,
-          "teamName": "1. FC Köln",
-          "teamLogo": "https://crests.football-data.org/1.png",
-          "played": 13,
-          "won": 4,
-          "drawn": 4,
-          "lost": 5,
-          "goalsDiff": 2,
-          "points": 16
-        },
-        {
           "position": 12,
           "teamName": "1. FSV Mainz 05",
           "teamLogo": "https://crests.football-data.org/15.png",
-          "played": 13,
+          "played": 14,
           "won": 5,
-          "drawn": 1,
+          "drawn": 2,
           "lost": 7,
           "goalsDiff": -3,
-          "points": 16
+          "points": 17
         },
         {
           "position": 13,
+          "teamName": "Hamburger SV",
+          "teamLogo": "https://crests.football-data.org/7.png",
+          "played": 14,
+          "won": 5,
+          "drawn": 2,
+          "lost": 7,
+          "goalsDiff": -15,
+          "points": 17
+        },
+        {
+          "position": 14,
           "teamName": "TSG 1899 Hoffenheim",
           "teamLogo": "https://crests.football-data.org/2.png",
           "played": 13,
@@ -2638,25 +2611,14 @@
           "points": 16
         },
         {
-          "position": 14,
-          "teamName": "Hamburger SV",
-          "teamLogo": "https://crests.football-data.org/7.png",
-          "played": 13,
-          "won": 5,
-          "drawn": 1,
-          "lost": 7,
-          "goalsDiff": -15,
-          "points": 16
-        },
-        {
           "position": 15,
           "teamName": "SC Paderborn 07",
           "teamLogo": "https://crests.football-data.org/29.png",
-          "played": 13,
+          "played": 14,
           "won": 3,
           "drawn": 4,
-          "lost": 6,
-          "goalsDiff": -4,
+          "lost": 7,
+          "goalsDiff": -5,
           "points": 13
         },
         {
@@ -2833,7 +2795,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+          "teamLogo": "https://crests.football-data.org/535.png",
           "played": 14,
           "won": 3,
           "drawn": 6,
