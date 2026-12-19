@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>هيرو — معاينة التصميم الجديد</title>
+<meta name="description" content="معاينة تصميم جديدة لصفحة هيرو: كورة وأنمي ومانجا وبودكاست وقرآن وقنوات، كل قسم بهويته.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="clean.css">
+<style>
+/* ===== التصميم الجديد: قاعدة سوداء، صورة حقيقية، عنوان عربي كبير، Cairo ===== */
+body{background:#08080A}
+.pv-badge{position:fixed;top:0;inset-inline-start:50%;transform:translateX(-50%);z-index:9998;background:#E50914;color:#fff;font-size:11.5px;font-weight:800;padding:4px 14px;border-radius:0 0 10px 10px;letter-spacing:.2px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+[dir="rtl"] .pv-badge{transform:translateX(50%)}
+
+/* ---------- الهيرو ---------- */
+.hero2{position:relative;isolation:isolate;overflow:hidden;padding:96px 0 64px;min-height:min(72vh,560px);display:flex;align-items:flex-end}
+.hero2-bg{position:absolute;inset:0;z-index:-2}
+.hero2-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.85) brightness(.75)}
+.hero2::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 80% at 50% 0%, rgba(8,8,10,.35) 0%, rgba(8,8,10,.75) 45%, #08080A 82%),
+  linear-gradient(to top, #08080A 6%, rgba(8,8,10,.86) 30%, rgba(8,8,10,.25) 68%)}
+.hero2-in{position:relative;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#E8E2D5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;margin-bottom:16px;backdrop-filter:blur(6px)}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero2 h1{font-size:clamp(34px,7vw,62px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin:0 0 14px;text-wrap:balance}
+.hero2 h1 .red{color:#E50914}
+.hero2 .lede{font-size:clamp(15px,2.2vw,18px);color:#CFC9C2;max-width:44ch;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ctas .btn{min-width:190px;justify-content:center}
+.hero2 .tiny{color:#9A968E;font-size:12.5px;margin:0}
+
+/* ---------- كروت التحميل ---------- */
+.dl-sec{padding-top:34px}
+.dl{background:linear-gradient(180deg,#121215,#0D0D10)}
+.dl-meta-ver{font-variant-numeric:tabular-nums}
+.dl .qr{background:#fff;border-radius:12px;padding:6px;line-height:0}
+
+/* ---------- شبكة الأقسام ---------- */
+#sections{padding-top:26px}
+.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.grid2{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.tile{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--tline,#232329);min-height:196px;isolation:isolate;text-decoration:none;color:var(--tink,#F5F2EE);transition:transform .18s ease,border-color .18s ease}
+.tile:hover{transform:translateY(-3px);border-color:var(--tacc,#E50914)}
+.tile:focus-visible{outline:2px solid var(--tacc,#E50914);outline-offset:3px}
+.tile-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.62);transition:transform .35s ease}
+.tile:hover .tile-bg{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--tscrim)}
+.tile-body{position:absolute;inset-inline:0;bottom:0;padding:16px 18px 16px}
+.tile-kicker{display:block;font-size:11.5px;font-weight:700;color:var(--tacc,#E50914);letter-spacing:.4px;margin-bottom:4px}
+.tile h3{font-size:22px;font-weight:900;margin:0 0 4px;letter-spacing:-.4px}
+.tile-meta{font-size:12.5px;color:var(--tmeta,#B8B2AA);line-height:1.5;margin:0}
+.tile-count{position:absolute;top:14px;inset-inline-end:14px;font-size:12px;font-weight:800;color:var(--tacc,#fff);background:rgba(0,0,0,.42);border:1px solid var(--tline,#2A2A31);border-radius:999px;padding:3px 10px;backdrop-filter:blur(4px);font-variant-numeric:tabular-nums}
+
+/* هوية كل قسم */
+.t-football{--tacc:#34D399;--tline:rgba(52,211,153,.35);--tmeta:#B7CFC3;--tscrim:linear-gradient(to top,#07231A 8%,rgba(9,40,30,.86) 38%,rgba(9,40,30,.18) 78%)}
+.t-anime{--tacc:#8B5CF6;--tline:rgba(139,92,246,.4);--tmeta:#C4BEE8;--tscrim:linear-gradient(to top,#12102B 8%,rgba(22,18,58,.86) 38%,rgba(22,18,58,.18) 78%)}
+.t-manga{--tacc:#C2410C;--tline:rgba(232,226,213,.55);--tink:#191510;--tmeta:#4A4238;--tscrim:linear-gradient(to top,#EFE9DC 6%,rgba(239,233,220,.92) 42%,rgba(239,233,220,.35) 82%)}
+.t-podcast{--tacc:#F59E0B;--tline:rgba(245,158,11,.35);--tmeta:#D8C3A5;--tscrim:linear-gradient(to top,#1A1206 8%,rgba(38,25,8,.86) 38%,rgba(38,25,8,.16) 78%)}
+.t-quran{--tacc:#D4AF37;--tline:rgba(212,175,55,.4);--tmeta:#CBD9C2;--tscrim:linear-gradient(to top,#07231A 8%,rgba(11,48,36,.88) 38%,rgba(11,48,36,.2) 78%)}
+.t-channels{--tacc:#FF3B30;--tline:rgba(255,59,48,.38);--tmeta:#C9C1C1;--tscrim:linear-gradient(to top,#0B0B0D 8%,rgba(24,8,10,.9) 38%,rgba(24,8,10,.22) 78%)}
+
+/* ---------- شاشات من جوّه التطبيق ---------- */
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+@media (min-width:900px){.shots{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible}}
+.shot{margin:0;scroll-snap-align:center}
+.shot-frame{border-radius:18px;overflow:hidden;border:1px solid var(--sline,#26262C);background:#0E0E11;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.shot-frame img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:8px;font-size:12px;font-weight:700;color:var(--sacc,#A0A0AB);text-align:center}
+.s-football{--sline:rgba(52,211,153,.35);--sacc:#34D399}
+.s-anime{--sline:rgba(139,92,246,.4);--sacc:#A78BFA}
+.s-manga{--sline:rgba(232,226,213,.5);--sacc:#E8E2D5}
+.s-podcast{--sline:rgba(245,158,11,.35);--sacc:#F59E0B}
+.s-quran{--sline:rgba(212,175,55,.4);--sacc:#D4AF37}
+.s-channels{--sline:rgba(255,59,48,.35);--sacc:#FF6B60}
+
+/* ---------- الكاست ---------- */
+.cast{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;background:linear-gradient(135deg,#121215,#0B0B0D);border:1px solid var(--line);border-radius:22px;padding:26px;overflow:hidden}
+@media (max-width:780px){.cast{grid-template-columns:1fr;padding:18px}}
+.cast h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:0 0 10px}
+.cast p{color:var(--ink-2);font-size:14.5px;margin:0 0 16px}
+.cast ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.cast li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#D6D0C9}
+.cast li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#E50914;margin-top:8px}
+.cast-art img{border-radius:16px;border:1px solid var(--line-2);display:block;width:100%}
+
+/* ---------- أزرار الباقات تبقى كما هي ---------- */
+.plan-featured{border-color:rgba(224,21,21,.45)!important}
+
+/* ---------- تذييل ---------- */
+.site-foot{padding-bottom:70px}
+</style>
+</head>
+<body>
+
+<div class="pv-badge" data-en="Design preview — not live yet">معاينة تصميم — مش منشورة</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top">
+      <img src="icon-mobile.png" width="32" height="32" alt="">
+      <span data-en="Hero">هيرو</span>
+    </a>
+    <nav aria-label="أقسام الصفحة" data-en-aria-label="Page sections">
+      <a href="#sections" data-en="Sections">الأقسام</a>
+      <a href="#download" data-en="Download">التحميل</a>
+      <a href="#plans" data-en="Plans">الباقات</a>
+      <a href="guide.html" data-en="Support">الدعم</a>
+    </nav>
+    <a class="btn-dl" href="#download" data-en="Download now">تحميل الآن</a>
+    <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- الهيرو -->
+  <section class="hero2">
+    <div class="hero2-bg"><img src="sec-football.webp" width="822" height="470" alt="" fetchpriority="high"></div>
+    <div class="wrap hero2-in">
+      <p class="kicker"><span class="dot"></span><span data-en="Android · Free · Updated regularly">أندرويد · مجاني · تحديثات مستمرة</span></p>
+      <h1><span data-en="All your entertainment">كل ترفيهك</span> <span class="red" data-en="in one place">في مكان واحد</span></h1>
+      <p class="lede" data-en="Football, anime, manga, podcasts, Quran and your own channels — one app on your phone and your big screen.">كورة وأنمي ومانجا وبودكاست وقرآن وقنواتك — تطبيق واحد على موبايلك وشاشتك الكبيرة.</p>
+      <div class="ctas">
+        <a class="btn btn-red" id="hero-btn-mobile" href="https://github.com/instinct-ycocoj/hero/releases/download/v327/hero-327.0-store.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>
+          <span data-en="Download for mobile">تحميل للموبايل</span>
+        </a>
+        <a class="btn btn-dark" id="hero-btn-tv" href="https://github.com/instinct-ycocoj/hero/releases/download/v320/hero-tv-3.2.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span data-en="Download for TV">تحميل للتلفزيون</span>
+        </a>
+      </div>
+      <p class="tiny" id="hero-ver" data-en="Latest 327.0 · 19 December 2026">آخر إصدار ٣٢٧.٠ · ١٩ ديسمبر ٢٠٢٦</p>
+    </div>
+  </section>
+
+  <!-- كروت التحميل -->
+  <section class="sec dl-sec" id="download">
+    <div class="wrap">
+      <div class="dl-grid">
+        <article class="dl" id="mobile">
+          <div class="dl-head">
+            <img class="dl-ico" src="icon-mobile.png" width="48" height="48" alt="">
+            <div>
+              <h2 data-en="Hero mobile">هيرو للموبايل</h2>
+              <p class="meta dl-meta-ver" id="mobile-meta">آخر إصدار v327.0 · versionCode 327</p>
+            </div>
+          </div>
+          <p class="body" data-en="One app: home, live TV, library, kids, football, anime, manga and podcasts.">تطبيق واحد: الرئيسية والبث المباشر والمكتبة وركن الأطفال والكورة والأنمي والمانجا والبودكاست.</p>
+          <div class="dl-foot">
+            <a class="btn btn-red" id="mobile-btn" href="https://github.com/instinct-ycocoj/hero/releases/download/v327/hero-327.0-store.apk" data-en="Download mobile">تحميل الموبايل</a>
+            <div class="qr"><img src="qr-mobile.svg" width="74" height="74" alt="كود QR لتحميل هيرو للموبايل" data-en-alt="QR code to download Hero for mobile"></div>
+          </div>
+        </article>
+
+        <article class="dl" id="tv">
+          <div class="dl-head">
+            <img class="dl-ico" src="icon-tv.png" width="48" height="48" alt="">
+            <div>
+              <h2 data-en="Hero TV">هيرو TV</h2>
+              <p class="meta dl-meta-ver" id="tv-meta">آخر إصدار v3.2</p>
+            </div>
+          </div>
+          <p class="body" data-en="The big-screen version: channel grid and remote-friendly navigation.">نسخة للشاشة الكبيرة: جريد قنوات وتنقّل بالريموت.</p>
+          <div class="dl-foot">
+            <a class="btn btn-dark" id="tv-btn" href="https://drive.usercontent.google.com/download?id=1m_gI73SzD7LVSUA6r2MEMlyuWLfX7apK&export=download&confirm=t" data-en="Download TV">تحميل التلفزيون</a>
+            <div class="qr"><img src="qr-tv.svg" width="74" height="74" alt="كود QR لتحميل هيرو TV" data-en-alt="QR code to download Hero TV"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- الأقسام -->
+  <section class="sec" id="sections">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Six sections, six identities">ستة أقسام، ست هويات</h2>
+        <p class="sub" data-en="Every section keeps its own colour and its own real content.">كل قسم بلونه ومحتواه الحقيقي — من غير أسطر تسويقية.</p>
+      </div>
+
+      <div class="grid2">
+        <a class="tile t-football" href="#inside">
+          <img class="tile-bg" src="sec-football.webp" width="822" height="470" alt="" loading="lazy" decoding="async">
+          <span class="tile-count" data-en="74">٧٤</span>
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Football">كورة</span>
+            <h3 data-en="Football">الكورة</h3>
+            <p class="tile-meta" data-en="74 matches on the board · Egyptian league and Europe">٧٤ ماتش في الجدول · الدوري المصري وأوروبا</p>
+          </div>
+        </a>
+
+        <a class="tile t-anime" href="#inside">
+          <img class="tile-bg" src="sec-anime.webp" width="822" height="470" alt="" loading="lazy" decoding="async">
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Anime">أنمي</span>
+            <h3 data-en="Anime">أنمي</h3>
+            <p class="tile-meta" data-en="Attack on Titan · Demon Slayer · Jujutsu Kaisen">هجوم العمالقة · قاتل الشياطين · جوجوتسو كايسن</p>
+          </div>
+        </a>
+
+        <a class="tile t-manga" href="#inside">
+          <img class="tile-bg" src="sec-manga.webp" width="800" height="448" alt="" loading="lazy" decoding="async">
+          <span class="tile-count" data-en="24">٢٤</span>
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Manga">مانجا</span>
+            <h3 data-en="Manga">مانجا</h3>
+            <p class="tile-meta" data-en="24 new Arabic chapters · 77 genres">٢٤ فصل عربي جديد · ٧٧ تصنيف</p>
+          </div>
+        </a>
+
+        <a class="tile t-podcast" href="#inside">
+          <img class="tile-bg" src="sec-podcast.webp" width="756" height="423" alt="" loading="lazy" decoding="async">
+          <span class="tile-count" data-en="54">٥٤</span>
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Podcasts">بودكاست</span>
+            <h3 data-en="Podcasts">بودكاست</h3>
+            <p class="tile-meta" data-en="54 episodes in 4 languages">٥٤ حلقة في ٤ لغات</p>
+          </div>
+        </a>
+
+        <a class="tile t-quran" href="#inside">
+          <img class="tile-bg" src="11-poster-islamic.webp" width="400" height="600" alt="" loading="lazy" decoding="async">
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Quran">قرآن</span>
+            <h3 data-en="Quran">قرآن</h3>
+            <p class="tile-meta" data-en="Recitations and radio · Sheikh Al-Sha'rawi">تلاوات وإذاعات · الشيخ الشعراوي</p>
+          </div>
+        </a>
+
+        <a class="tile t-channels" href="#inside">
+          <img class="tile-bg" src="screen-iptv.webp" width="400" height="860" alt="" loading="lazy" decoding="async">
+          <div class="tile-body">
+            <span class="tile-kicker" data-en="Channels &amp; library">قنوات ومكتبة</span>
+            <h3 data-en="Channels &amp; library">قنوات ومكتبة</h3>
+            <p class="tile-meta" data-en="IPTV · M3U · Xtream · your own files">IPTV · M3U · Xtream · ملفاتك</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- من جوّه التطبيق -->
+  <section class="sec" id="inside">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Inside the app">من جوّه التطبيق</h2>
+        <p class="sub" data-en="One real screen per section, each in its own identity.">شاشة حقيقية لكل قسم، كل واحدة بهويتها.</p>
+      </div>
+
+      <div class="shots">
+        <figure class="shot s-football">
+          <div class="shot-frame"><img src="screen-football.webp" width="720" height="3184" alt="شاشة الكورة" data-en-alt="Football screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Football">الكورة</figcaption>
+        </figure>
+        <figure class="shot s-anime">
+          <div class="shot-frame"><img src="screen-anime.webp" width="720" height="2951" alt="شاشة الأنمي" data-en-alt="Anime screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Anime">أنمي</figcaption>
+        </figure>
+        <figure class="shot s-manga">
+          <div class="shot-frame"><img src="screen-manga.webp" width="720" height="3494" alt="شاشة المانجا" data-en-alt="Manga screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Manga">مانجا</figcaption>
+        </figure>
+        <figure class="shot s-podcast">
+          <div class="shot-frame"><img src="screen-podcast.webp" width="720" height="3253" alt="شاشة البودكاست" data-en-alt="Podcasts screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Podcasts">بودكاست</figcaption>
+        </figure>
+        <figure class="shot s-quran">
+          <div class="shot-frame"><img src="screen-library.webp" width="400" height="860" alt="شاشة المكتبة" data-en-alt="Library screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Library">المكتبة</figcaption>
+        </figure>
+        <figure class="shot s-channels">
+          <div class="shot-frame"><img src="screen-iptv.webp" width="400" height="860" alt="شاشة القنوات" data-en-alt="Channels screen" loading="lazy" decoding="async"></div>
+          <figcaption data-en="Channels">القنوات</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- الكاست -->
+  <section class="sec" id="cast">
+    <div class="wrap">
+      <div class="cast">
+        <div>
+          <h2 data-en="Send it to the screen">ابعت اللي بتتفرج عليه للشاشة</h2>
+          <p data-en="Pick anything on your phone and cast it to the TV or the set-top box — no cables, no re-login.">اختار أي حاجة على موبايلك وابعتّها للتليفزيون أو الرسيفر — من غير كابل ومن غير ما تدخل تاني.</p>
+          <ul>
+            <li data-en="Casting works on DLNA screens and boxes">الكاست شغال على شاشات ورسيفرات DLNA</li>
+            <li data-en="Your own M3U list or Xtream account">قائمتك من M3U أو حساب Xtream</li>
+            <li data-en="The same account on the phone and the TV">نفس الحساب على الموبايل والتلفزيون</li>
+          </ul>
+        </div>
+        <div class="cast-art">
+          <img src="tv-home.webp" width="1280" height="720" alt="هيرو TV على الشاشة الكبيرة" data-en-alt="Hero TV on the big screen" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الباقات -->
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Plans">الباقات</h2>
+        <p class="sub" data-en="The free plan has ads. Paid plans have no ads and 5 profiles.">المجاني بإعلانات. باقي الباقات من غير إعلانات و٥ بروفايلات.</p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan">
+          <h3 data-en="Free">المجاني</h3>
+          <p class="plan-price" data-en="Free">مجانًا</p>
+          <p class="plan-sub" data-en="with ads">بإعلانات</p>
+          <ul class="plan-list">
+            <li data-en="All the content">كل المحتوى</li>
+          </ul>
+          <a class="plan-btn" href="#download" data-en="Download the app">نزّل التطبيق</a>
+        </article>
+
+        <article class="plan">
+          <h3 data-en="Monthly">شهري</h3>
+          <p class="plan-price" data-en="EGP 100">١٠٠ جنيه</p>
+          <p class="plan-sub" data-en="per month">في الشهر</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="Phone and TV">تليفون وتلفزيون</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="شهري" data-en="Subscribe">اشترك</button>
+        </article>
+
+        <article class="plan plan-featured">
+          <h3 data-en="Yearly">سنوي</h3>
+          <p class="plan-price" data-en="EGP 500">٥٠٠ جنيه</p>
+          <p class="plan-sub" data-en="per year">في السنة</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="Cheaper than monthly">أوفر من الشهري</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="سنوي" data-en="Subscribe">اشترك</button>
+        </article>
+
+        <article class="plan">
+          <h3 data-en="Lifetime">مدى الحياة</h3>
+          <p class="plan-price" data-en="EGP 900">٩٠٠ جنيه</p>
+          <p class="plan-sub" data-en="one payment">دفعة واحدة</p>
+          <ul class="plan-list">
+            <li data-en="No ads">من غير إعلانات</li>
+            <li data-en="5 profiles">٥ بروفايلات</li>
+            <li data-en="No renewal">من غير تجديد</li>
+          </ul>
+          <button type="button" class="plan-btn js-subscribe" data-plan="مدى الحياة" data-en="Subscribe">اشترك</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- سجل الإصدارات -->
+  <section class="sec" id="log">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Release log">سجل الإصدارات</h2>
+        <p class="sub" id="log-intro" data-en="Every version, what changed and when.">كل إصدار، اللي اتغير فيه وإمتى.</p>
+      </div>
+      <div class="rel">
+        <div id="log-mobile">
+          <details open>
+            <summary><span class="rel-ver">v327.0</span><span class="rel-meta">versionCode 327 · الإصدار الحالي</span></summary>
+            <p>تحسينات جوه التطبيق، من غير تغيير في الشكل.</p>
+          </details>
+        </div>
+        <a class="rel-link" href="download.html" data-en="All versions">كل الإصدارات</a>
+      </div>
+      <p class="tiny rel-tiny" id="log-note" data-en="Store build. Not published on Google Play.">نسخة المتجر — مش منشورة على Google Play.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <img src="icon-tv.png" width="26" height="26" alt="">
+  <p data-en="Hero · an Android app for channels, casting and entertainment">هيرو · تطبيق أندرويد للقنوات والكاست والترفيه</p>
+  <p>
+    <a id="privacy-link" href="privacy.html" data-en="Privacy policy">سياسة الخصوصية</a>
+    · <a href="bugs.html" data-en="Bug tracker">تتبع الأخطاء</a>
+    · <a href="guide.html" data-en="Support">الدعم</a>
+  </p>
+  <p id="last-updated">آخر تحديث للصفحة: ١٩ ديسمبر ٢٠٢٦</p>
+</footer>
+
+<script>
+/* الباقات: نفس سلوك الصفحة الحالية */
+(function(){
+  document.querySelectorAll(".js-subscribe, .plan-btn").forEach(function(btn){
+    if (btn.tagName === "A") return;
+    btn.addEventListener("click", function(){
+      var p = btn.getAttribute("data-plan") || "";
+      location.href = "subscribe.html" + (p ? "?plan=" + encodeURIComponent(p) : "");
+    });
+  });
+})();
+</script>
+
+<script>
+/* الإصدارات بتتقرا وقت الفتح: النسخة والتاريخ واللينك ما يقدروش يبقوا قديمين */
+(function(){
+  function paint(id, data){
+    var meta = document.getElementById(id + '-meta');
+    var btn  = document.getElementById(id + '-btn');
+    if (!data || !data.versionName) return;
+    if (btn && data.url) btn.setAttribute('href', data.url);
+    if (!meta) return;
+    var ar = document.documentElement.lang !== 'en';
+    var name = data.versionName, code = data.versionCode;
+    var d = data.date ? String(data.date).split('-') : null;
+    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var dateTxt = '';
+    if (d && d.length === 3) {
+      dateTxt = ar ? (parseInt(d[2],10) + ' ' + months[parseInt(d[1],10)-1] + ' ' + d[0])
+                   : (months[parseInt(d[1],10)-1] + ' ' + parseInt(d[2],10) + ', ' + d[0]);
+    }
+    if (ar) {
+      meta.textContent = 'آخر إصدار v' + name + (code ? ' · versionCode ' + code : '') + (dateTxt ? ' · ' + dateTxt : '');
+    } else {
+      meta.textContent = 'Latest v' + name + (code ? ' · versionCode ' + code : '') + (dateTxt ? ' · ' + dateTxt : '');
+    }
+    var heroVer = document.getElementById('hero-ver');
+    if (heroVer && id === 'mobile') {
+      heroVer.textContent = ar ? ('آخر إصدار ' + name + (dateTxt ? ' · ' + dateTxt : ''))
+                               : ('Latest ' + name + (dateTxt ? ' · ' + dateTxt : ''));
+    }
+  }
+  function load(id, file){
+    fetch(file, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(v){ paint(id, v); }).catch(function(){});
+  }
+  load('mobile', 'version-mobile.json');
+  load('tv', 'version-tv.json');
+})();
+</script>
+
+<script src="app.js" defer></script>
+</body>
+</html>
