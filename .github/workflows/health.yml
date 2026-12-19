@@ -1,0 +1,49 @@
+name: channel health
+
+# Once a day, off the phone: probe the stream URLs the app ships and write one data file the app
+# reads. A playback probe, not an HTTP status: manifest, variant, first real segment, container
+# bytes. Unknown (403, 451, 429, timeout) is never recorded as dead, because this runner sits on
+# US cloud IPs and a geo-blocked channel is not a broken one.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 03:17 UTC, quiet hours for the lists
+  workflow_dispatch: {}     # the first run is by hand, and it is a report before it is a repair
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channel-health
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Probe every shipped channel and write health/channels.json
+        env:
+          HEALTH_CONCURRENCY: "24"
+        run: node tools/health-probe.mjs --out health/channels.json
+
+      - name: Show the counts this run found
+        run: node -e "const h=require('./health/channels.json');console.log(JSON.stringify(h.counts,null,2));console.log('bytes',require('fs').statSync('health/channels.json').size)"
+
+      - name: Commit the data file only
+        run: |
+          git config user.name "hero-health"
+          git config user.email "health@users.noreply.github.com"
+          git add health/channels.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "health: channel check $(date -u +%FT%TZ)"
+            git push
+          fi
