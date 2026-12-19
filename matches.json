@@ -50,15 +50,6 @@
   },
   "matches": [
     {
-      "id": "fd:560695",
-      "comp": "PL",
-      "home": "Brentford FC",
-      "away": "Newcastle United FC",
-      "start": "2026-12-19T12:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:564797",
       "comp": "PD",
       "home": "Sevilla FC",
@@ -396,6 +387,15 @@
       "comp": "PL",
       "home": "Everton FC",
       "away": "Sunderland AFC",
+      "start": "2026-12-26T15:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560708",
+      "comp": "PL",
+      "home": "Fulham FC",
+      "away": "Brighton & Hove Albion FC",
       "start": "2026-12-26T15:00:00Z",
       "venue": "",
       "postponed": false

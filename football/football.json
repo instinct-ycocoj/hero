@@ -1,26 +1,7 @@
 {
-  "updatedAt": "2026-12-19T06:56:16.523Z",
+  "updatedAt": "2026-12-19T12:53:44.555Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:560695",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Brentford FC",
-      "homeLogo": "",
-      "awayName": "Newcastle United FC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٤:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-19T12:30:00Z"
-    },
     {
       "id": "fd:564797",
       "leagueName": "الدوري الإسباني",
@@ -731,6 +712,25 @@
       "homeName": "Everton FC",
       "homeLogo": "",
       "awayName": "Sunderland AFC",
+      "awayLogo": "",
+      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-26T15:00:00Z"
+    },
+    {
+      "id": "fd:560708",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Fulham FC",
+      "homeLogo": "",
+      "awayName": "Brighton & Hove Albion FC",
       "awayLogo": "",
       "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
       "kickoffLocal": "١٧:٠٠",
@@ -1829,6 +1829,17 @@
         },
         {
           "position": 2,
+          "teamName": "Brentford FC",
+          "teamLogo": "https://crests.football-data.org/402.png",
+          "played": 16,
+          "won": 7,
+          "drawn": 7,
+          "lost": 2,
+          "goalsDiff": 16,
+          "points": 28
+        },
+        {
+          "position": 3,
           "teamName": "Manchester City FC",
           "teamLogo": "https://crests.football-data.org/65.png",
           "played": 15,
@@ -1839,7 +1850,7 @@
           "points": 28
         },
         {
-          "position": 3,
+          "position": 4,
           "teamName": "Brighton & Hove Albion FC",
           "teamLogo": "https://crests.football-data.org/397.png",
           "played": 15,
@@ -1850,7 +1861,7 @@
           "points": 27
         },
         {
-          "position": 4,
+          "position": 5,
           "teamName": "Liverpool FC",
           "teamLogo": "https://crests.football-data.org/64.png",
           "played": 15,
@@ -1859,17 +1870,6 @@
           "lost": 3,
           "goalsDiff": 6,
           "points": 26
-        },
-        {
-          "position": 5,
-          "teamName": "Brentford FC",
-          "teamLogo": "https://crests.football-data.org/402.png",
-          "played": 15,
-          "won": 6,
-          "drawn": 7,
-          "lost": 2,
-          "goalsDiff": 15,
-          "points": 25
         },
         {
           "position": 6,
@@ -1917,23 +1917,23 @@
         },
         {
           "position": 10,
-          "teamName": "Newcastle United FC",
-          "teamLogo": "https://crests.football-data.org/67.png",
-          "played": 15,
-          "won": 6,
-          "drawn": 4,
-          "lost": 5,
-          "goalsDiff": 1,
-          "points": 22
-        },
-        {
-          "position": 11,
           "teamName": "AFC Bournemouth",
           "teamLogo": "https://crests.football-data.org/bournemouth.png",
           "played": 15,
           "won": 6,
           "drawn": 4,
           "lost": 5,
+          "goalsDiff": 0,
+          "points": 22
+        },
+        {
+          "position": 10,
+          "teamName": "Newcastle United FC",
+          "teamLogo": "https://crests.football-data.org/67.png",
+          "played": 16,
+          "won": 6,
+          "drawn": 4,
+          "lost": 6,
           "goalsDiff": 0,
           "points": 22
         },
@@ -2833,7 +2833,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://crests.football-data.org/535.png",
+          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "drawn": 6,
