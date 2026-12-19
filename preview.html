@@ -421,7 +421,7 @@ body{background:#08080A}
     var ar = document.documentElement.lang !== 'en';
     var name = data.versionName, code = data.versionCode;
     var d = data.date ? String(data.date).split('-') : null;
-    var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var months = ar ? ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'] : ['January','February','March','April','May','June','July','August','September','October','November','December'];
     var toAr = function(t){ return t.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
     var dateTxt = '';
     if (d && d.length === 3) {
