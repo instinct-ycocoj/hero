@@ -48,8 +48,10 @@ function cairoTime(iso) {
 const matches = [];
 for (const m of src.matches || []) {
   if (!m || !m.id || !m.home || !m.away || !m.start) continue;
-  // A match that kicked off more than three hours ago is history, not something to list.
-  if (Date.parse(m.start) < Date.now() - 3 * 3600 * 1000) continue;
+  // The provider's rows are filtered by age in build-matches; the Egyptian ones come from the same
+  // filter now, so nothing extra is dropped here. Dropping by age again here is what silently
+  // removed local football from this file.
+  if (!m.start) continue;
   const comp = m.comp || "";
   matches.push({
     id: m.id,
@@ -107,6 +109,8 @@ if (TOKEN) {
 
 const out = {
   updatedAt: new Date().toISOString(),
+  // The attribution the source asks for travels with the data, so the screen can show it.
+  credit: src.credit || "Football data provided by the Football-Data.org API",
   matches,
   standings,
   news: [],
