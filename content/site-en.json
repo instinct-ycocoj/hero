@@ -4,8 +4,8 @@
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "The button opens a Google Drive page: tap Download and the file lands on your phone. The app asks for a simple Google account, used for backup and your subscription.",
   "mobile": {
-    "version": "v325.0",
-    "versionCode": "325",
+    "version": "v327.0",
+    "versionCode": 327,
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -21,7 +21,8 @@
       "Open the file. If a warning appears, allow installing from unknown sources.",
       "Install and open the app."
     ],
-    "buttonLabel": "Download Hero for mobile"
+    "buttonLabel": "Download Hero for mobile",
+    "date": "19 December 2026"
   },
   "tv": {
     "version": "v3.2",
@@ -45,8 +46,13 @@
     "intro": "The prepared store build is v325.0 (versionCode 325), the latest build available on the site. It is not on Google Play.",
     "mobile": [
       {
+        "version": "v327.0",
+        "meta": "versionCode 327 · current build",
+        "notes": "Release 327 of the app."
+      },
+      {
         "version": "v325.0",
-        "meta": "versionCode 325 · current build",
+        "meta": "versionCode 325",
         "notes": "Fixes the banner on the Files screen: it is now its own card below the profile cards, sized to the image ratio, with no clipped text and no overlap."
       }
     ],
