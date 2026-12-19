@@ -48,7 +48,7 @@
       {
         "version": "v327.0",
         "meta": "versionCode 327 · current build",
-        "notes": "Release 327 of the app."
+        "notes": "Release 327: match data source line, a clearer message when no Egyptian matches are available, and small fixes."
       },
       {
         "version": "v325.0",
