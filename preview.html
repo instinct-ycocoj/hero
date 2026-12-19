@@ -71,8 +71,8 @@ body{background:#08080A}
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;padding:4px 4px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 @media (min-width:900px){.shots{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible}}
 .shot{margin:0;scroll-snap-align:center}
-.shot-frame{border-radius:18px;overflow:hidden;border:1px solid var(--sline,#26262C);background:#0E0E11;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.shot-frame img{display:block;width:100%;height:auto}
+.shot-frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--sline,#26262C);background:#0E0E11;box-shadow:0 12px 30px rgba(0,0,0,.45);aspect-ratio:9/16}
+.shot-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .shot figcaption{margin-top:8px;font-size:12px;font-weight:700;color:var(--sacc,#A0A0AB);text-align:center}
 .s-football{--sline:rgba(52,211,153,.35);--sacc:#34D399}
 .s-anime{--sline:rgba(139,92,246,.4);--sacc:#A78BFA}
@@ -422,9 +422,10 @@ body{background:#08080A}
     var name = data.versionName, code = data.versionCode;
     var d = data.date ? String(data.date).split('-') : null;
     var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    var toAr = function(t){ return t.replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
     var dateTxt = '';
     if (d && d.length === 3) {
-      dateTxt = ar ? (parseInt(d[2],10) + ' ' + months[parseInt(d[1],10)-1] + ' ' + d[0])
+      dateTxt = ar ? (toAr(String(parseInt(d[2],10))) + ' ' + months[parseInt(d[1],10)-1] + ' ' + toAr(d[0]))
                    : (months[parseInt(d[1],10)-1] + ' ' + parseInt(d[2],10) + ', ' + d[0]);
     }
     if (ar) {
