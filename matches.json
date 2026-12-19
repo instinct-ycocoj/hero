@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-19",
-  "credit": "Football data provided by the Football-Data.org API",
+  "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
     "egy-cup": "كأس مصر",
@@ -49,23 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "egy-pl-2026-12-14-zamalek",
-      "comp": "egy-pl",
-      "home": "الزمالك",
-      "away": "سموحة",
-      "start": "2026-12-14T15:00:00Z",
-      "venue": "استاد برج العرب",
-      "channel": "ON Sport|أون سبورت"
-    },
-    {
-      "id": "egy-pl-2026-12-14-ahly",
-      "comp": "egy-pl",
-      "home": "الأهلي",
-      "away": "بترول أسيوط",
-      "start": "2026-12-14T18:00:00Z",
-      "channel": "ON Sport|أون سبورت"
-    },
     {
       "id": "fd:560695",
       "comp": "PL",
@@ -391,6 +374,15 @@
       "postponed": false
     },
     {
+      "id": "tsdb:2561180",
+      "comp": "egy-pl",
+      "home": "أبو قير للأسمدة",
+      "away": "وادي دجلة",
+      "start": "2026-12-22T15:00:00",
+      "venue": "Alexandria Stadium",
+      "postponed": false
+    },
+    {
       "id": "fd:560702",
       "comp": "PL",
       "home": "Aston Villa FC",
@@ -577,6 +569,15 @@
       "away": "FC Schalke 04",
       "start": "2027-01-09T14:30:00Z",
       "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "tsdb:2606386",
+      "comp": "egy-cup",
+      "home": "البنك الأهلي",
+      "away": "بيراميدز",
+      "start": "2027-01-12T15:00:00",
+      "venue": "Cairo International Stadium",
       "postponed": false
     },
     {

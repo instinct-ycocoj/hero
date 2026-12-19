@@ -1,5 +1,6 @@
 {
-  "updatedAt": "2026-12-19T01:01:56.375Z",
+  "updatedAt": "2026-12-19T01:25:46.166Z",
+  "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
       "id": "fd:560695",
@@ -686,6 +687,25 @@
       "startUtc": "2026-12-21T20:00:00Z"
     },
     {
+      "id": "tsdb:2561180",
+      "leagueName": "الدوري المصري",
+      "leagueLogo": "",
+      "homeName": "أبو قير للأسمدة",
+      "homeLogo": "",
+      "awayName": "وادي دجلة",
+      "awayLogo": "",
+      "dateLocal": "٢٢‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "Alexandria Stadium",
+      "isLive": false,
+      "channelIds": [
+        "comp-egy-pl"
+      ],
+      "startUtc": "2026-12-22T15:00:00"
+    },
+    {
       "id": "fd:560702",
       "leagueName": "الدوري الإنجليزي",
       "leagueLogo": "",
@@ -1083,6 +1103,25 @@
         "comp-BL1"
       ],
       "startUtc": "2027-01-09T14:30:00Z"
+    },
+    {
+      "id": "tsdb:2606386",
+      "leagueName": "كأس مصر",
+      "leagueLogo": "",
+      "homeName": "البنك الأهلي",
+      "homeLogo": "",
+      "awayName": "بيراميدز",
+      "awayLogo": "",
+      "dateLocal": "١٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "Cairo International Stadium",
+      "isLive": false,
+      "channelIds": [
+        "comp-egy-cup"
+      ],
+      "startUtc": "2027-01-12T15:00:00"
     },
     {
       "id": "fd:559576",
