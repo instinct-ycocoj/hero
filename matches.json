@@ -50,101 +50,11 @@
   },
   "matches": [
     {
-      "id": "fd:564795",
-      "comp": "PD",
-      "home": "Rayo Vallecano de Madrid",
-      "away": "Málaga CF",
-      "start": "2026-12-20T13:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:560693",
-      "comp": "PL",
-      "home": "Brighton & Hove Albion FC",
-      "away": "Ipswich Town FC",
-      "start": "2026-12-20T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:560694",
-      "comp": "PL",
-      "home": "Nottingham Forest FC",
-      "away": "Everton FC",
-      "start": "2026-12-20T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:560697",
-      "comp": "PL",
-      "home": "Sunderland AFC",
-      "away": "Crystal Palace FC",
-      "start": "2026-12-20T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558487",
-      "comp": "SA",
-      "home": "Torino FC",
-      "away": "Cagliari Calcio",
-      "start": "2026-12-20T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558488",
-      "comp": "SA",
-      "home": "Venezia FC",
-      "away": "AC Monza",
-      "start": "2026-12-20T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:565897",
-      "comp": "BL1",
-      "home": "SC Freiburg",
-      "away": "VfB Stuttgart",
-      "start": "2026-12-20T14:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564794",
-      "comp": "PD",
-      "home": "RC Celta de Vigo",
-      "away": "Club Atlético de Madrid",
-      "start": "2026-12-20T15:15:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:560699",
       "comp": "PL",
       "home": "Arsenal FC",
       "away": "Manchester United FC",
       "start": "2026-12-20T16:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:565900",
-      "comp": "BL1",
-      "home": "1. FC Union Berlin",
-      "away": "TSG 1899 Hoffenheim",
-      "start": "2026-12-20T16:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558485",
-      "comp": "SA",
-      "home": "Genoa CFC",
-      "away": "Udinese Calcio",
-      "start": "2026-12-20T17:00:00Z",
       "venue": "",
       "postponed": false
     },
@@ -163,15 +73,6 @@
       "home": "Deportivo Alavés",
       "away": "Elche CF",
       "start": "2026-12-20T17:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:565893",
-      "comp": "BL1",
-      "home": "FC Schalke 04",
-      "away": "Borussia Mönchengladbach",
-      "start": "2026-12-20T18:30:00Z",
       "venue": "",
       "postponed": false
     },
@@ -482,11 +383,38 @@
       "postponed": false
     },
     {
+      "id": "fd:558472",
+      "comp": "SA",
+      "home": "Parma Calcio 1913",
+      "away": "SSC Napoli",
+      "start": "2027-01-03T17:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558477",
+      "comp": "SA",
+      "home": "Bologna FC 1909",
+      "away": "Juventus FC",
+      "start": "2027-01-03T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:559585",
       "comp": "FL1",
       "home": "Racing Club de Lens",
       "away": "Paris Saint-Germain FC",
       "start": "2027-01-03T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558461",
+      "comp": "SA",
+      "home": "Genoa CFC",
+      "away": "AC Monza",
+      "start": "2027-01-05T17:30:00Z",
       "venue": "",
       "postponed": false
     },
@@ -578,6 +506,33 @@
       "away": "بيراميدز",
       "start": "2027-01-12T15:00:00",
       "venue": "Cairo International Stadium",
+      "postponed": false
+    },
+    {
+      "id": "fd:565914",
+      "comp": "BL1",
+      "home": "RB Leipzig",
+      "away": "VfB Stuttgart",
+      "start": "2027-01-12T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565911",
+      "comp": "BL1",
+      "home": "1. FSV Mainz 05",
+      "away": "TSG 1899 Hoffenheim",
+      "start": "2027-01-12T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:565917",
+      "comp": "BL1",
+      "home": "FC Augsburg",
+      "away": "Borussia Mönchengladbach",
+      "start": "2027-01-12T19:30:00Z",
+      "venue": "",
       "postponed": false
     },
     {
