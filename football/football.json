@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:01:26.553Z",
+  "updatedAt": "2026-12-20T06:58:10.756Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
@@ -818,6 +818,25 @@
         "comp-PD"
       ],
       "startUtc": "2027-01-03T13:00:00Z"
+    },
+    {
+      "id": "fd:558469",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Udinese Calcio",
+      "homeLogo": "",
+      "awayName": "Atalanta BC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-03T14:00:00Z"
     },
     {
       "id": "fd:559586",
