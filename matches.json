@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,33 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:564792",
-      "comp": "PD",
-      "home": "CA Osasuna",
-      "away": "Villarreal CF",
-      "start": "2026-12-19T17:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558481",
-      "comp": "SA",
-      "home": "AS Roma",
-      "away": "Juventus FC",
-      "start": "2026-12-19T19:45:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564793",
-      "comp": "PD",
-      "home": "FC Barcelona",
-      "away": "Real Sociedad de Fútbol",
-      "start": "2026-12-19T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "fd:558484",
       "comp": "SA",
@@ -383,11 +356,29 @@
       "postponed": false
     },
     {
+      "id": "fd:564799",
+      "comp": "PD",
+      "home": "Real Sociedad de Fútbol",
+      "away": "CA Osasuna",
+      "start": "2027-01-02T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:558475",
       "comp": "SA",
       "home": "AC Monza",
       "away": "AC Milan",
       "start": "2027-01-02T19:45:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564805",
+      "comp": "PD",
+      "home": "RCD Espanyol de Barcelona",
+      "away": "FC Barcelona",
+      "start": "2027-01-02T20:00:00Z",
       "venue": "",
       "postponed": false
     },
@@ -437,11 +428,29 @@
       "postponed": false
     },
     {
+      "id": "fd:564806",
+      "comp": "PD",
+      "home": "Villarreal CF",
+      "away": "Sevilla FC",
+      "start": "2027-01-03T13:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:559586",
       "comp": "FL1",
       "home": "Le Mans FC",
       "away": "Olympique Lyonnais",
       "start": "2027-01-03T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564798",
+      "comp": "PD",
+      "home": "Real Madrid CF",
+      "away": "Getafe CF",
+      "start": "2027-01-03T15:15:00Z",
       "venue": "",
       "postponed": false
     },

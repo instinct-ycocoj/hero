@@ -1,64 +1,7 @@
 {
-  "updatedAt": "2026-12-19T18:47:20.111Z",
+  "updatedAt": "2026-12-20T01:01:26.553Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:564792",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "CA Osasuna",
-      "homeLogo": "",
-      "awayName": "Villarreal CF",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-19T17:30:00Z"
-    },
-    {
-      "id": "fd:558481",
-      "leagueName": "الدوري الإيطالي",
-      "leagueLogo": "",
-      "homeName": "AS Roma",
-      "homeLogo": "",
-      "awayName": "Juventus FC",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٤٥",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-SA"
-      ],
-      "startUtc": "2026-12-19T19:45:00Z"
-    },
-    {
-      "id": "fd:564793",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "FC Barcelona",
-      "homeLogo": "",
-      "awayName": "Real Sociedad de Fútbol",
-      "awayLogo": "",
-      "dateLocal": "١٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢٢:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-19T20:00:00Z"
-    },
     {
       "id": "fd:558484",
       "leagueName": "الدوري الإيطالي",
@@ -706,6 +649,25 @@
       "startUtc": "2027-01-02T17:00:00Z"
     },
     {
+      "id": "fd:564799",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Real Sociedad de Fútbol",
+      "homeLogo": "",
+      "awayName": "CA Osasuna",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-02T17:30:00Z"
+    },
+    {
       "id": "fd:558475",
       "leagueName": "الدوري الإيطالي",
       "leagueLogo": "",
@@ -723,6 +685,25 @@
         "comp-SA"
       ],
       "startUtc": "2027-01-02T19:45:00Z"
+    },
+    {
+      "id": "fd:564805",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "RCD Espanyol de Barcelona",
+      "homeLogo": "",
+      "awayName": "FC Barcelona",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-02T20:00:00Z"
     },
     {
       "id": "fd:559588",
@@ -820,6 +801,25 @@
       "startUtc": "2027-01-03T11:30:00Z"
     },
     {
+      "id": "fd:564806",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Villarreal CF",
+      "homeLogo": "",
+      "awayName": "Sevilla FC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٥:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-03T13:00:00Z"
+    },
+    {
       "id": "fd:559586",
       "leagueName": "الدوري الفرنسي",
       "leagueLogo": "",
@@ -837,6 +837,25 @@
         "comp-FL1"
       ],
       "startUtc": "2027-01-03T14:00:00Z"
+    },
+    {
+      "id": "fd:564798",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Real Madrid CF",
+      "homeLogo": "",
+      "awayName": "Getafe CF",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-03T15:15:00Z"
     },
     {
       "id": "fd:559591",
@@ -2008,12 +2027,12 @@
           "position": 1,
           "teamName": "FC Barcelona",
           "teamLogo": "https://crests.football-data.org/81.png",
-          "played": 17,
-          "won": 16,
+          "played": 18,
+          "won": 17,
           "drawn": 0,
           "lost": 1,
-          "goalsDiff": 50,
-          "points": 48
+          "goalsDiff": 53,
+          "points": 51
         },
         {
           "position": 2,
@@ -2074,11 +2093,11 @@
           "position": 7,
           "teamName": "Real Sociedad de Fútbol",
           "teamLogo": "https://crests.football-data.org/92.png",
-          "played": 17,
+          "played": 18,
           "won": 8,
           "drawn": 1,
-          "lost": 8,
-          "goalsDiff": -6,
+          "lost": 9,
+          "goalsDiff": -9,
           "points": 25
         },
         {
@@ -2267,11 +2286,11 @@
           "position": 4,
           "teamName": "AS Roma",
           "teamLogo": "https://crests.football-data.org/100.png",
-          "played": 15,
+          "played": 16,
           "won": 10,
           "drawn": 3,
-          "lost": 2,
-          "goalsDiff": 27,
+          "lost": 3,
+          "goalsDiff": 24,
           "points": 33
         },
         {
@@ -2287,6 +2306,17 @@
         },
         {
           "position": 6,
+          "teamName": "Juventus FC",
+          "teamLogo": "https://crests.football-data.org/109.png",
+          "played": 16,
+          "won": 8,
+          "drawn": 3,
+          "lost": 5,
+          "goalsDiff": 10,
+          "points": 27
+        },
+        {
+          "position": 7,
           "teamName": "Frosinone Calcio",
           "teamLogo": "https://crests.football-data.org/470.png",
           "played": 16,
@@ -2295,17 +2325,6 @@
           "lost": 5,
           "goalsDiff": 5,
           "points": 27
-        },
-        {
-          "position": 7,
-          "teamName": "Juventus FC",
-          "teamLogo": "https://crests.football-data.org/109.png",
-          "played": 15,
-          "won": 7,
-          "drawn": 3,
-          "lost": 5,
-          "goalsDiff": 7,
-          "points": 24
         },
         {
           "position": 8,
@@ -2475,7 +2494,7 @@
           "won": 9,
           "drawn": 3,
           "lost": 2,
-          "goalsDiff": 11,
+          "goalsDiff": 10,
           "points": 30
         },
         {
@@ -2508,7 +2527,7 @@
           "won": 8,
           "drawn": 1,
           "lost": 5,
-          "goalsDiff": 14,
+          "goalsDiff": 15,
           "points": 25
         },
         {
