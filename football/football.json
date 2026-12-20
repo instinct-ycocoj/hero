@@ -1,26 +1,7 @@
 {
-  "updatedAt": "2026-12-20T06:58:10.756Z",
+  "updatedAt": "2026-12-20T12:56:11.020Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:558484",
-      "leagueName": "الدوري الإيطالي",
-      "leagueLogo": "",
-      "homeName": "ACF Fiorentina",
-      "homeLogo": "",
-      "awayName": "Bologna FC 1909",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٣:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-SA"
-      ],
-      "startUtc": "2026-12-20T11:30:00Z"
-    },
     {
       "id": "fd:564795",
       "leagueName": "الدوري الإسباني",
@@ -826,6 +807,25 @@
       "homeName": "Udinese Calcio",
       "homeLogo": "",
       "awayName": "Atalanta BC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-03T14:00:00Z"
+    },
+    {
+      "id": "fd:558470",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Como 1907",
+      "homeLogo": "",
+      "awayName": "US Lecce",
       "awayLogo": "",
       "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
       "kickoffLocal": "١٦:٠٠",
@@ -2349,12 +2349,12 @@
           "position": 8,
           "teamName": "Bologna FC 1909",
           "teamLogo": "https://crests.football-data.org/103.png",
-          "played": 15,
+          "played": 16,
           "won": 6,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 5,
           "goalsDiff": 2,
-          "points": 22
+          "points": 23
         },
         {
           "position": 9,
@@ -2435,6 +2435,17 @@
         },
         {
           "position": 16,
+          "teamName": "ACF Fiorentina",
+          "teamLogo": "https://crests.football-data.org/99.png",
+          "played": 16,
+          "won": 3,
+          "drawn": 4,
+          "lost": 9,
+          "goalsDiff": -11,
+          "points": 13
+        },
+        {
+          "position": 17,
           "teamName": "US Lecce",
           "teamLogo": "https://crests.football-data.org/5890.png",
           "played": 16,
@@ -2443,17 +2454,6 @@
           "lost": 11,
           "goalsDiff": -18,
           "points": 13
-        },
-        {
-          "position": 17,
-          "teamName": "ACF Fiorentina",
-          "teamLogo": "https://crests.football-data.org/99.png",
-          "played": 15,
-          "won": 3,
-          "drawn": 3,
-          "lost": 9,
-          "goalsDiff": -11,
-          "points": 12
         },
         {
           "position": 18,

@@ -50,15 +50,6 @@
   },
   "matches": [
     {
-      "id": "fd:558484",
-      "comp": "SA",
-      "home": "ACF Fiorentina",
-      "away": "Bologna FC 1909",
-      "start": "2026-12-20T11:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
       "id": "fd:564795",
       "comp": "PD",
       "home": "Rayo Vallecano de Madrid",
@@ -441,6 +432,15 @@
       "comp": "SA",
       "home": "Udinese Calcio",
       "away": "Atalanta BC",
+      "start": "2027-01-03T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558470",
+      "comp": "SA",
+      "home": "Como 1907",
+      "away": "US Lecce",
       "start": "2027-01-03T14:00:00Z",
       "venue": "",
       "postponed": false
