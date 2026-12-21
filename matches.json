@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,51 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:560699",
-      "comp": "PL",
-      "home": "Arsenal FC",
-      "away": "Manchester United FC",
-      "start": "2026-12-20T16:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564789",
-      "comp": "PD",
-      "home": "Getafe CF",
-      "away": "Levante UD",
-      "start": "2026-12-20T17:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564790",
-      "comp": "PD",
-      "home": "Deportivo Alavés",
-      "away": "Elche CF",
-      "start": "2026-12-20T17:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:558483",
-      "comp": "SA",
-      "home": "Atalanta BC",
-      "away": "SSC Napoli",
-      "start": "2026-12-20T19:45:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564796",
-      "comp": "PD",
-      "home": "RC Deportivo La Coruña",
-      "away": "Real Madrid CF",
-      "start": "2026-12-20T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "fd:560701",
       "comp": "PL",
@@ -181,6 +136,42 @@
       "home": "Newcastle United FC",
       "away": "Manchester City FC",
       "start": "2026-12-26T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560706",
+      "comp": "PL",
+      "home": "Coventry City FC",
+      "away": "Chelsea FC",
+      "start": "2026-12-27T14:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560703",
+      "comp": "PL",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest FC",
+      "start": "2026-12-27T16:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560704",
+      "comp": "PL",
+      "home": "Crystal Palace FC",
+      "away": "Arsenal FC",
+      "start": "2026-12-27T19:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560716",
+      "comp": "PL",
+      "home": "Hull City AFC",
+      "away": "Leeds United FC",
+      "start": "2026-12-29T19:30:00Z",
       "venue": "",
       "postponed": false
     },
@@ -392,6 +383,24 @@
       "postponed": false
     },
     {
+      "id": "fd:564801",
+      "comp": "PD",
+      "home": "Real Racing Club de Santander",
+      "away": "Athletic Club",
+      "start": "2027-01-03T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564802",
+      "comp": "PD",
+      "home": "Málaga CF",
+      "away": "Elche CF",
+      "start": "2027-01-03T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:558477",
       "comp": "SA",
       "home": "Bologna FC 1909",
@@ -410,10 +419,37 @@
       "postponed": false
     },
     {
+      "id": "fd:564804",
+      "comp": "PD",
+      "home": "RC Celta de Vigo",
+      "away": "RC Deportivo La Coruña",
+      "start": "2027-01-03T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564803",
+      "comp": "PD",
+      "home": "Real Betis Balompié",
+      "away": "Deportivo Alavés",
+      "start": "2027-01-04T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:558461",
       "comp": "SA",
       "home": "Genoa CFC",
       "away": "AC Monza",
+      "start": "2027-01-05T17:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:558462",
+      "comp": "SA",
+      "home": "Venezia FC",
+      "away": "AS Roma",
       "start": "2027-01-05T17:30:00Z",
       "venue": "",
       "postponed": false
@@ -424,6 +460,15 @@
       "home": "Borussia Dortmund",
       "away": "1. FSV Mainz 05",
       "start": "2027-01-08T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564809",
+      "comp": "PD",
+      "home": "Elche CF",
+      "away": "Getafe CF",
+      "start": "2027-01-08T20:00:00Z",
       "venue": "",
       "postponed": false
     },

@@ -1,102 +1,7 @@
 {
-  "updatedAt": "2026-12-20T18:54:54.443Z",
+  "updatedAt": "2026-12-21T07:30:08.149Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:560699",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Arsenal FC",
-      "homeLogo": "",
-      "awayName": "Manchester United FC",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٨:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-20T16:30:00Z"
-    },
-    {
-      "id": "fd:564789",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "Getafe CF",
-      "homeLogo": "",
-      "awayName": "Levante UD",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-20T17:30:00Z"
-    },
-    {
-      "id": "fd:564790",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "Deportivo Alavés",
-      "homeLogo": "",
-      "awayName": "Elche CF",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٩:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-20T17:30:00Z"
-    },
-    {
-      "id": "fd:558483",
-      "leagueName": "الدوري الإيطالي",
-      "leagueLogo": "",
-      "homeName": "Atalanta BC",
-      "homeLogo": "",
-      "awayName": "SSC Napoli",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٤٥",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-SA"
-      ],
-      "startUtc": "2026-12-20T19:45:00Z"
-    },
-    {
-      "id": "fd:564796",
-      "leagueName": "الدوري الإسباني",
-      "leagueLogo": "",
-      "homeName": "RC Deportivo La Coruña",
-      "homeLogo": "",
-      "awayName": "Real Madrid CF",
-      "awayLogo": "",
-      "dateLocal": "٢٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢٢:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PD"
-      ],
-      "startUtc": "2026-12-20T20:00:00Z"
-    },
     {
       "id": "fd:560701",
       "leagueName": "الدوري الإنجليزي",
@@ -286,6 +191,82 @@
         "comp-PL"
       ],
       "startUtc": "2026-12-26T20:00:00Z"
+    },
+    {
+      "id": "fd:560706",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Coventry City FC",
+      "homeLogo": "",
+      "awayName": "Chelsea FC",
+      "awayLogo": "",
+      "dateLocal": "٢٧‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-27T14:00:00Z"
+    },
+    {
+      "id": "fd:560703",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Manchester United FC",
+      "homeLogo": "",
+      "awayName": "Nottingham Forest FC",
+      "awayLogo": "",
+      "dateLocal": "٢٧‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٨:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-27T16:30:00Z"
+    },
+    {
+      "id": "fd:560704",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Crystal Palace FC",
+      "homeLogo": "",
+      "awayName": "Arsenal FC",
+      "awayLogo": "",
+      "dateLocal": "٢٧‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢١:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-27T19:00:00Z"
+    },
+    {
+      "id": "fd:560716",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Hull City AFC",
+      "homeLogo": "",
+      "awayName": "Leeds United FC",
+      "awayLogo": "",
+      "dateLocal": "٢٩‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢١:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-29T19:30:00Z"
     },
     {
       "id": "fd:558473",
@@ -725,6 +706,44 @@
       "startUtc": "2027-01-03T17:00:00Z"
     },
     {
+      "id": "fd:564801",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Real Racing Club de Santander",
+      "homeLogo": "",
+      "awayName": "Athletic Club",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-03T17:30:00Z"
+    },
+    {
+      "id": "fd:564802",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Málaga CF",
+      "homeLogo": "",
+      "awayName": "Elche CF",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-03T17:30:00Z"
+    },
+    {
       "id": "fd:558477",
       "leagueName": "الدوري الإيطالي",
       "leagueLogo": "",
@@ -763,12 +782,69 @@
       "startUtc": "2027-01-03T19:45:00Z"
     },
     {
+      "id": "fd:564804",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "RC Celta de Vigo",
+      "homeLogo": "",
+      "awayName": "RC Deportivo La Coruña",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-03T20:00:00Z"
+    },
+    {
+      "id": "fd:564803",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Real Betis Balompié",
+      "homeLogo": "",
+      "awayName": "Deportivo Alavés",
+      "awayLogo": "",
+      "dateLocal": "٠٤‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-04T20:00:00Z"
+    },
+    {
       "id": "fd:558461",
       "leagueName": "الدوري الإيطالي",
       "leagueLogo": "",
       "homeName": "Genoa CFC",
       "homeLogo": "",
       "awayName": "AC Monza",
+      "awayLogo": "",
+      "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-SA"
+      ],
+      "startUtc": "2027-01-05T17:30:00Z"
+    },
+    {
+      "id": "fd:558462",
+      "leagueName": "الدوري الإيطالي",
+      "leagueLogo": "",
+      "homeName": "Venezia FC",
+      "homeLogo": "",
+      "awayName": "AS Roma",
       "awayLogo": "",
       "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
       "kickoffLocal": "١٩:٣٠",
@@ -799,6 +875,25 @@
         "comp-BL1"
       ],
       "startUtc": "2027-01-08T19:30:00Z"
+    },
+    {
+      "id": "fd:564809",
+      "leagueName": "الدوري الإسباني",
+      "leagueLogo": "",
+      "homeName": "Elche CF",
+      "homeLogo": "",
+      "awayName": "Getafe CF",
+      "awayLogo": "",
+      "dateLocal": "٠٨‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢٢:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PD"
+      ],
+      "startUtc": "2027-01-08T20:00:00Z"
     },
     {
       "id": "fd:565902",
@@ -1962,12 +2057,12 @@
           "position": 2,
           "teamName": "Real Madrid CF",
           "teamLogo": "https://crests.football-data.org/86.png",
-          "played": 17,
-          "won": 13,
+          "played": 18,
+          "won": 14,
           "drawn": 1,
           "lost": 3,
-          "goalsDiff": 30,
-          "points": 40
+          "goalsDiff": 33,
+          "points": 43
         },
         {
           "position": 3,
@@ -2043,7 +2138,7 @@
           "won": 6,
           "drawn": 6,
           "lost": 5,
-          "goalsDiff": 2,
+          "goalsDiff": 3,
           "points": 24
         },
         {
@@ -2083,11 +2178,11 @@
           "position": 13,
           "teamName": "RC Deportivo La Coruña",
           "teamLogo": "https://crests.football-data.org/560.png",
-          "played": 16,
+          "played": 17,
           "won": 4,
           "drawn": 7,
-          "lost": 5,
-          "goalsDiff": -4,
+          "lost": 6,
+          "goalsDiff": -7,
           "points": 19
         },
         {
@@ -2114,6 +2209,17 @@
         },
         {
           "position": 16,
+          "teamName": "Getafe CF",
+          "teamLogo": "https://crests.football-data.org/82.png",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goalsDiff": -17,
+          "points": 16
+        },
+        {
+          "position": 17,
           "teamName": "RC Celta de Vigo",
           "teamLogo": "https://crests.football-data.org/558.png",
           "played": 17,
@@ -2124,26 +2230,15 @@
           "points": 14
         },
         {
-          "position": 17,
+          "position": 18,
           "teamName": "Levante UD",
           "teamLogo": "https://crests.football-data.org/88.png",
           "played": 17,
           "won": 2,
-          "drawn": 8,
-          "lost": 7,
-          "goalsDiff": -8,
-          "points": 14
-        },
-        {
-          "position": 18,
-          "teamName": "Getafe CF",
-          "teamLogo": "https://crests.football-data.org/82.png",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goalsDiff": -18,
-          "points": 14
+          "drawn": 7,
+          "lost": 8,
+          "goalsDiff": -9,
+          "points": 13
         },
         {
           "position": 19,
@@ -2153,7 +2248,7 @@
           "won": 2,
           "drawn": 6,
           "lost": 9,
-          "goalsDiff": -10,
+          "goalsDiff": -11,
           "points": 12
         },
         {
@@ -2265,23 +2360,23 @@
           "position": 9,
           "teamName": "Atalanta BC",
           "teamLogo": "https://crests.football-data.org/102.png",
-          "played": 15,
+          "played": 16,
           "won": 6,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 5,
           "goalsDiff": 1,
-          "points": 22
+          "points": 23
         },
         {
           "position": 10,
           "teamName": "SSC Napoli",
           "teamLogo": "https://crests.football-data.org/113.png",
-          "played": 15,
+          "played": 16,
           "won": 5,
-          "drawn": 5,
+          "drawn": 6,
           "lost": 5,
           "goalsDiff": 4,
-          "points": 20
+          "points": 21
         },
         {
           "position": 11,
@@ -2569,25 +2664,14 @@
           "teamName": "FC Schalke 04",
           "teamLogo": "https://crests.football-data.org/6.png",
           "played": 14,
-          "won": 2,
-          "drawn": 5,
+          "won": 3,
+          "drawn": 4,
           "lost": 7,
-          "goalsDiff": -12,
-          "points": 11
+          "goalsDiff": -11,
+          "points": 13
         },
         {
           "position": 17,
-          "teamName": "Borussia Mönchengladbach",
-          "teamLogo": "https://crests.football-data.org/18.png",
-          "played": 14,
-          "won": 1,
-          "drawn": 4,
-          "lost": 9,
-          "goalsDiff": -16,
-          "points": 7
-        },
-        {
-          "position": 18,
           "teamName": "1. FC Union Berlin",
           "teamLogo": "https://crests.football-data.org/28.png",
           "played": 14,
@@ -2596,6 +2680,17 @@
           "lost": 9,
           "goalsDiff": -25,
           "points": 7
+        },
+        {
+          "position": 18,
+          "teamName": "Borussia Mönchengladbach",
+          "teamLogo": "https://crests.football-data.org/18.png",
+          "played": 14,
+          "won": 1,
+          "drawn": 3,
+          "lost": 10,
+          "goalsDiff": -17,
+          "points": 6
         }
       ]
     },
