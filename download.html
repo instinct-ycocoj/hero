@@ -45,7 +45,7 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
   <p class="sub">قنواتك ومكتبتك في تطبيق واحد، وابعت اللي بتتفرج عليه للتلفزيون بضغطة.</p>
 
   <div class="group">
-    <a class="dl" id="dlBtnMobile" href="https://github.com/instinct-ycocoj/hero/releases/download/v327/hero-327.0-store.apk" rel="noopener">نزّل هيرو للموبايل</a>
+    <a class="dl" id="dlBtnMobile" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile" rel="noopener">نزّل هيرو للموبايل</a>
     <p class="meta"><span id="verMobile">الإصدار الحالي</span> · <span id="verDate">١٥ ديسمبر ٢٠٢٦</span> · أندرويد</p>
   </div>
 
@@ -62,7 +62,7 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
     <p class="qr-cap">امسح الكود تفتح الصفحة على الموبايل</p>
   </div>
 
-  <p class="alt">عندك أندرويد TV؟ <a id="dlBtnTv" href="https://github.com/instinct-ycocoj/hero/releases/download/v320/hero-tv-3.2.apk" rel="noopener">نزّل نسخة التلفزيون</a> · <span id="verTv">الإصدار الحالي</span></p>
+  <p class="alt">عندك أندرويد TV؟ <a id="dlBtnTv" href="https://hero-assistant.hosneyface.workers.dev/counter/download?file=tv" rel="noopener">نزّل نسخة التلفزيون</a> · <span id="verTv">الإصدار الحالي</span></p>
 
   <hr>
   <p class="foot">هيرو — تطبيق مجاني، وحساب جوجل اختياري للنسخ الاحتياطي والاشتراك.</p>
@@ -93,16 +93,23 @@ hr{border:0;border-top:1px solid var(--line);margin:26px 0 0}
         .catch(function(){});
     }catch(e){}
   }
-  // Point the buttons at whatever the site says the current build is, so the QR never lands on an
-  // old APK. The TV link stays on the counter endpoint, which already redirects to the current file.
+  // Point each button at the exact file its version file names, so the label and the file it
+  // downloads can never drift apart. The static hrefs are the stable counter redirect, which
+  // already resolves to the current build, so the buttons still work with no script at all.
+  function point(id,v){
+    var el=document.getElementById(id), url=s(v&&v.url);
+    if(el&&url) el.setAttribute('href',url);
+  }
   load('version-mobile.json',function(v){
     set(document.getElementById('verMobile'),v);
     var dt=arDate(v&&v.date);
     if(dt){var de=document.getElementById('verDate'); if(de) de.textContent=dt;}
-    // The download buttons point at the GitHub release asset directly (no Drive page),
-    // so the version file is only read for the version name and date.
+    point('dlBtnMobile',v);
   });
-  load('version-tv.json',function(v){set(document.getElementById('verTv'),v);});
+  load('version-tv.json',function(v){
+    set(document.getElementById('verTv'),v);
+    point('dlBtnTv',v);
+  });
 })();
 </script>
 <script src="counter.js" defer></script>
