@@ -49,6 +49,8 @@
   .chapter { max-width: 760px; margin: 0 auto; padding: 22px 10px 10px; }
   .pg { margin: 0 0 22px; }
   .pg-n { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 0 4px 7px; letter-spacing: 1px; }
+  .pg-title { display: flex; align-items: baseline; gap: 8px; margin: 0 4px 8px; color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1.5; }
+  .pg-title .pg-n { flex: none; padding: 0; color: var(--red-2); font-size: 12px; }
   .pg img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #101014; box-shadow: 0 18px 40px -24px rgba(0,0,0,.9); }
 
   .cap, .bub { margin-top: 12px; }
@@ -100,27 +102,65 @@
   <section class="chapter" aria-label="صفحات الفصل الأول">
 
     <figure class="pg" id="p1">
-      <span class="pg-n">١</span>
-      <img src="pages/01.jpg" width="1080" height="1976" alt="عمار — الفصل الأول — الصفحة ١" fetchpriority="high" decoding="async">
-      <figcaption class="cap"><p>«قبل الحرب»</p></figcaption>
+      <h2 class="pg-title"><span class="pg-n">١</span><span>قبل الحرب</span></h2>
+      <img src="pages/01.jpg" width="1080" height="2042" alt="عمار — الفصل الأول — الصفحة ١" fetchpriority="high" decoding="async">
+
+      <figcaption class="page-text">
+      <div class="cap"><p>قبل الحرب</p></div>
+      <div class="bub"><span class="who">زينب</span><p>محمد… الشاي بيبرد.</p></div>
+      <div class="bub"><span class="who">محمد، من الغرفة</span><p>جاي يا زينب، جاي.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>كل صباح نفس الحكي. تقول جاي وتقعد ساعة.</p></div>
+      <div class="cap"><p>البيت صغير، والإيجار متأخر شهرين، والدنيا ما زالت عادية.</p></div>
+      <div class="bub"><span class="who">محمد</span><p>شو أخبارك إنتِ والصبي؟</p></div>
+      <div class="bub"><span class="who">زينب</span><p>بيتحرك بالليل أكتر من النهار. زي أبوه.</p></div>
+      <div class="bub"><span class="who">محمد</span><p>يعني صبي.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>أو بنت شقيّة زيّك إنت كمان.</p></div>
+      <div class="cap"><p>زينب في شهرها السابع. ومحمد لم يرَ ابنه بعد.</p></div>
+      </figcaption>
     </figure>
 
     <figure class="pg" id="p2">
-      <span class="pg-n">٢</span>
-      <img src="pages/02.jpg" width="1080" height="2310" alt="عمار — الفصل الأول — الصفحة ٢" loading="lazy" decoding="async">
-      <figcaption class="bub"><span class="who">جندي</span><p>«قوم. أي كلمة زيادة وناخد الكل.»</p></figcaption>
+      <h2 class="pg-title"><span class="pg-n">٢</span><span>الاعتقال</span></h2>
+      <img src="pages/02.jpg" width="1080" height="2560" alt="عمار — الفصل الأول — الصفحة ٢" loading="lazy" decoding="async">
+
+      <figcaption class="page-text">
+      <div class="bub"><span class="who">صوت</span><p>دق… دق… دق.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>مين؟</p></div>
+      <div class="bub"><span class="who">محمد</span><p>أنا بفتح.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>انطر… محمد، انطر.</p></div>
+      <div class="bub"><span class="who">جندي</span><p>قوم. أي كلمة زيادة، بناخد الكل.</p></div>
+      <div class="cap"><p>لم يتكلم أحد.</p></div>
+      <div class="bub"><span class="who">صوت</span><p>خطوات… حديد… ومطر بلّش ينزل.</p></div>
+      <div class="bub"><span class="who">جندي، من برّا</span><p>امشي.</p></div>
+      <div class="cap"><p>والشباك اللي كان مفتوح، ضل مفتوح.</p></div>
+      </figcaption>
     </figure>
 
     <figure class="pg" id="p3">
-      <span class="pg-n">٣</span>
-      <img src="pages/03.jpg" width="1080" height="1940" alt="عمار — الفصل الأول — الصفحة ٣" loading="lazy" decoding="async">
-      <figcaption class="cap"><p>«بعدها بأيام»</p></figcaption>
+      <h2 class="pg-title"><span class="pg-n">٣</span><span>بعدها بأيام</span></h2>
+      <img src="pages/03.jpg" width="1080" height="1998" alt="عمار — الفصل الأول — الصفحة ٣" loading="lazy" decoding="async">
+
+      <figcaption class="page-text">
+      <div class="cap"><p>بعدها بأيام</p></div>
+      </figcaption>
     </figure>
 
     <figure class="pg" id="p4">
-      <span class="pg-n">٤</span>
-      <img src="pages/04.jpg" width="1080" height="2428" alt="عمار — الفصل الأول — الصفحة ٤" loading="lazy" decoding="async">
-      <figcaption class="cap"><p>«القصف»</p></figcaption>
+      <h2 class="pg-title"><span class="pg-n">٤</span><span>القصف</span></h2>
+      <img src="pages/04.jpg" width="1080" height="2412" alt="عمار — الفصل الأول — الصفحة ٤" loading="lazy" decoding="async">
+
+      <figcaption class="page-text">
+      <div class="bub"><span class="who">صوت</span><p>هدوء… وبعده صوت بيقسّم الليل.</p></div>
+      <div class="cap"><p>الليل ذاك لم يكن ليلًا.</p></div>
+      <div class="bub"><span class="who">جارة</span><p>الخيام اللي عالناحية التانية… اختفت!</p></div>
+      <div class="bub"><span class="who">جارة تانية</span><p>الدنيا كلها بتضرب… والله الدنيا كلها بتضرب.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>يا رب… يا رب سلّم.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>إحنا ضعفا يا رب. ما إلنا غيرك.</p></div>
+      <div class="bub"><span class="who">زينب</span><p>ومحمد… وينك يا محمد؟</p></div>
+      <div class="bub"><span class="who">صوت</span><p>الزنّانة فوق… زنّها ما بينزل.</p></div>
+      <div class="bub"><span class="who">صوت</span><p>والظل عدّى عالشراع… وما رجعش.</p></div>
+      <div class="cap"><p>ونصف الخيام صار مكانًا فاضيًا.</p></div>
+      </figcaption>
     </figure>
 
     <figure class="pg" id="p5">
@@ -224,3 +264,4 @@
 </script>
 </body>
 </html>
+
