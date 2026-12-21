@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; media-src https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عمار — الفصل الأول | مانجا هيرو</title>
+<meta name="description" content="عمار — الفصل الأول، ستة عشر صفحة، على مانجا هيرو.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="عمار — الفصل الأول">
+<meta property="og:description" content="الفصل الأول من مانجا عمار على هيرو.">
+<meta property="og:image" content="https://instinct-ycocoj.github.io/hero/manga/pages/01.jpg">
+<link rel="icon" href="../icon-mobile.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon-mobile.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../clean.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #08080a; }
+
+  /* ---------- reader header ---------- */
+  .r-top { position: sticky; top: 0; z-index: 30; background: rgba(8,8,10,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .r-top-in { max-width: 760px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .r-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; text-decoration: none; flex: none; }
+  .r-brand img { border-radius: 9px; border: 1px solid var(--line-2); }
+  .r-title { min-width: 0; margin-inline-end: auto; line-height: 1.25; }
+  .r-title b { display: block; font-size: 15px; font-weight: 800; }
+  .r-title span { display: block; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .r-dl { flex: none; font-size: 13px; font-weight: 700; text-decoration: none; color: #fff; background: var(--red); padding: 8px 14px; border-radius: 999px; }
+  .r-dl:hover { filter: brightness(1.08); }
+  .prog { position: sticky; top: 0; z-index: 31; height: 2px; background: transparent; }
+  .prog i { display: block; height: 2px; width: 0; background: linear-gradient(90deg, var(--red), var(--red-2)); transition: width .1s linear; }
+
+  /* ---------- cover ---------- */
+  .cover { position: relative; overflow: hidden; text-align: center; padding: 46px 20px 34px; border-bottom: 1px solid var(--line); }
+  .cover::before { content: ""; position: absolute; inset: -40% -20% auto; height: 420px; background: radial-gradient(ellipse at 50% 0%, rgba(224,21,21,.22), rgba(224,21,21,0) 62%); pointer-events: none; }
+  .cover > * { position: relative; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--red-2); margin: 0 0 10px; }
+  .cover h1 { font-size: clamp(46px, 15vw, 92px); font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 0; }
+  .cover .rule { width: 64px; height: 3px; background: var(--red); border-radius: 2px; margin: 16px auto 14px; }
+  .cover .sub { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0; }
+  .cover .meta { font-size: 13px; color: var(--ink-3); margin: 6px 0 0; font-weight: 600; }
+
+  /* ---------- pages ---------- */
+  .chapter { max-width: 760px; margin: 0 auto; padding: 22px 10px 10px; }
+  .pg { margin: 0 0 22px; }
+  .pg-n { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 0 4px 7px; letter-spacing: 1px; }
+  .pg img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #101014; box-shadow: 0 18px 40px -24px rgba(0,0,0,.9); }
+
+  .cap, .bub { margin-top: 12px; }
+  .cap { text-align: center; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+  .cap p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.95; color: #ECECEF; }
+  .cap p + p { margin-top: 4px; font-size: 16px; color: var(--ink-2); }
+  .cap p:first-child::before { content: ""; display: block; width: 34px; height: 2px; background: var(--red); border-radius: 2px; margin: 0 auto 10px; }
+
+  .bub { background: var(--panel); border: 1px solid var(--line-2); border-inline-start: 3px solid var(--red); border-radius: 12px; padding: 12px 15px 14px; }
+  .bub .who { display: inline-block; font-size: 12px; font-weight: 800; color: var(--red-2); letter-spacing: .5px; margin-bottom: 4px; }
+  .bub p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.9; color: var(--ink); }
+  .bub p + p { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+
+  /* ---------- end ---------- */
+  .end { max-width: 760px; margin: 4px auto 0; padding: 26px 20px 10px; text-align: center; border-top: 1px solid var(--line); }
+  .end p { color: var(--ink-2); font-size: 14px; margin: 0 0 16px; font-weight: 600; }
+  .end .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .end .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 1px solid transparent; }
+  .end .btn-red { background: var(--red); color: #fff; }
+  .end .btn-dark { background: var(--panel); border-color: var(--line-2); color: var(--ink); }
+
+  @media (min-width: 700px) {
+    .chapter { padding: 30px 16px 10px; }
+    .pg { margin-bottom: 30px; }
+    .cap p, .bub p { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="r-top">
+  <div class="r-top-in">
+    <a class="r-brand" href="../"><img src="../icon-mobile.png" width="30" height="30" alt="">هيرو</a>
+    <div class="r-title"><b>عمار</b><span>الفصل الأول</span></div>
+    <a class="r-dl" href="../download.html">تحميل التطبيق</a>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="prog-bar"></i></div>
+</header>
+
+<main>
+  <section class="cover">
+    <p class="kicker">مانجا هيرو</p>
+    <h1>عمار</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub">الفصل الأول</p>
+    <p class="meta">١٦ صفحة · عربي</p>
+  </section>
+
+  <section class="chapter" aria-label="صفحات الفصل الأول">
+
+    <figure class="pg" id="p1">
+      <span class="pg-n">١</span>
+      <img src="pages/01.jpg" width="1080" height="1976" alt="عمار — الفصل الأول — الصفحة ١" fetchpriority="high" decoding="async">
+      <figcaption class="cap"><p>«قبل الحرب»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p2">
+      <span class="pg-n">٢</span>
+      <img src="pages/02.jpg" width="1080" height="2310" alt="عمار — الفصل الأول — الصفحة ٢" loading="lazy" decoding="async">
+      <figcaption class="bub"><span class="who">جندي</span><p>«قوم. أي كلمة زيادة وناخد الكل.»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p3">
+      <span class="pg-n">٣</span>
+      <img src="pages/03.jpg" width="1080" height="1940" alt="عمار — الفصل الأول — الصفحة ٣" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«بعدها بأيام»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p4">
+      <span class="pg-n">٤</span>
+      <img src="pages/04.jpg" width="1080" height="2428" alt="عمار — الفصل الأول — الصفحة ٤" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«القصف»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p5">
+      <span class="pg-n">٥</span>
+      <img src="pages/05.jpg" width="1080" height="2504" alt="عمار — الفصل الأول — الصفحة ٥" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«الصبح»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p6">
+      <span class="pg-n">٦</span>
+      <img src="pages/06.jpg" width="1080" height="1862" alt="عمار — الفصل الأول — الصفحة ٦" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«التهجير»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p7">
+      <span class="pg-n">٧</span>
+      <img src="pages/07.jpg" width="1080" height="2703" alt="عمار — الفصل الأول — الصفحة ٧" loading="lazy" decoding="async">
+    </figure>
+
+    <figure class="pg" id="p8">
+      <span class="pg-n">٨</span>
+      <img src="pages/08.jpg" width="1080" height="2004" alt="عمار — الفصل الأول — الصفحة ٨" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«مكان آخر»</p><p>«لا مستشفى. لا دواء.»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p9">
+      <span class="pg-n">٩</span>
+      <img src="pages/09.jpg" width="1080" height="2592" alt="عمار — الفصل الأول — الصفحة ٩" loading="lazy" decoding="async">
+      <figcaption class="bub"><span class="who">كلام الرؤيا</span><p>«اصبري يا أم عمار فإن الموعد الجنة وإنها لقريبة»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p10">
+      <span class="pg-n">١٠</span>
+      <img src="pages/10.jpg" width="1080" height="2117" alt="عمار — الفصل الأول — الصفحة ١٠" loading="lazy" decoding="async">
+      <figcaption class="bub"><span class="who">زينب</span><p>«اللهم صل على سيدنا محمد»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p11">
+      <span class="pg-n">١١</span>
+      <img src="pages/11.jpg" width="1080" height="2159" alt="عمار — الفصل الأول — الصفحة ١١" loading="lazy" decoding="async">
+    </figure>
+
+    <figure class="pg" id="p12">
+      <span class="pg-n">١٢</span>
+      <img src="pages/12.jpg" width="1080" height="2628" alt="عمار — الفصل الأول — الصفحة ١٢" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«أربع سنوات»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p13">
+      <span class="pg-n">١٣</span>
+      <img src="pages/13.jpg" width="1080" height="3470" alt="عمار — الفصل الأول — الصفحة ١٣" loading="lazy" decoding="async">
+    </figure>
+
+    <figure class="pg" id="p14">
+      <span class="pg-n">١٤</span>
+      <img src="pages/14.jpg" width="1080" height="2859" alt="عمار — الفصل الأول — الصفحة ١٤" loading="lazy" decoding="async">
+      <figcaption class="bub"><span class="who">زينب</span><p>«إنه اللقاء يا رسول الله»</p><p>«إن الجنة فيها ما لا عين رأت ولا أذن سمعت ولا خطر على قلب بشر»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p15">
+      <span class="pg-n">١٥</span>
+      <img src="pages/15.jpg" width="1080" height="2092" alt="عمار — الفصل الأول — الصفحة ١٥" loading="lazy" decoding="async">
+      <figcaption class="cap"><p>«الفجر»</p></figcaption>
+    </figure>
+
+    <figure class="pg" id="p16">
+      <span class="pg-n">١٦</span>
+      <img src="pages/16.jpg" width="1080" height="1194" alt="عمار — الفصل الأول — الصفحة ١٦" loading="lazy" decoding="async">
+    </figure>
+
+  </section>
+
+  <section class="end">
+    <p>نهاية الفصل الأول</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="../download.html">تحميل هيرو</a>
+      <a class="btn btn-dark" href="../">الرئيسية</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <img src="../icon-tv.png" width="26" height="26" alt="">
+  <p>عمار · مانجا هيرو</p>
+  <p><a href="../">الرئيسية</a> · <a href="../privacy.html">سياسة الخصوصية</a> · <a href="../bugs.html">تتبع الأخطاء</a></p>
+</footer>
+
+<script>
+(function(){
+  var bar = document.getElementById('prog-bar');
+  if (!bar) return;
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', upd, {passive:true});
+  addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>
