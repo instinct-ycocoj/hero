@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,24 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:560701",
-      "comp": "PL",
-      "home": "Chelsea FC",
-      "away": "Aston Villa FC",
-      "start": "2026-12-21T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:564788",
-      "comp": "PD",
-      "home": "Athletic Club",
-      "away": "Real Betis Balompié",
-      "start": "2026-12-21T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "tsdb:2561180",
       "comp": "egy-pl",
@@ -171,6 +153,15 @@
       "comp": "PL",
       "home": "Hull City AFC",
       "away": "Leeds United FC",
+      "start": "2026-12-29T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560719",
+      "comp": "PL",
+      "home": "Tottenham Hotspur FC",
+      "away": "Brighton & Hove Albion FC",
       "start": "2026-12-29T19:30:00Z",
       "venue": "",
       "postponed": false
@@ -469,6 +460,15 @@
       "home": "Elche CF",
       "away": "Getafe CF",
       "start": "2027-01-08T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:564813",
+      "comp": "PD",
+      "home": "Club Atlético de Madrid",
+      "away": "Real Racing Club de Santander",
+      "start": "2027-01-09T13:00:00Z",
       "venue": "",
       "postponed": false
     },
