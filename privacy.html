@@ -21,6 +21,7 @@
 <li>فيه كمان عدّاد عام بعدد المستخدمين بيزيد مرة واحدة لكل شخص جديد، ومفيهوش أي بيانات شخصية.</li>
 <li>عدّاد بسيط لعدد الأجهزة اللي فتحت التطبيق: أول ما التطبيق يفتح بيبعت رقم الإصدار ومعرّف عشوائي بيتولّد على جهازك. مفيش اسم، مفيش حساب، ومفيش أي حاجة تدل على صاحب الجهاز. الغرض الوحيد إننا نعرف كام جهاز فتح التطبيق، والمعرّف ده بيتشال لما تشيل التطبيق (لو ثبّت تاني بيتعمل معرّف جديد).</li>
 <li>عدّاد فتح على سيرفرنا: مع كل فتح بيبعت التطبيق رقم الإصدار واسم المنصة بس، من غير أي معرّف للجهاز، والسيرفر بيحتفظ بعدد الفتحات.</li>
+<li>لو بعت طلب إعلان، بنحتفظ بالطلب وبطريقة التواصل اللي كتبتها، وبمفتاح مشفّر من معرّف التثبيت عشان نمنع تكرار الطلبات، مش بنحتفظ بالمعرّف نفسه.</li>
 <li>الموقع بيعدّ ضغطات أزرار التحميل كرقم عام بس، من غير أي معرّف ولا كوكيز ولا أي حاجة تربط الضغطة بشخص.</li>
 </ul>
 <h2>٣. المدرّس الذكي (اختياري)</h2>
@@ -75,6 +76,7 @@
 <li>In Firebase Firestore (a Google service), in a document named after your account, holding your email, name, and first and last sign-in times.</li>
 <li>There is also one public counter of how many people use the app. It goes up once per new person and holds no personal data.</li>
 <li>A simple counter of how many devices have opened the app: on first launch the app sends its version number and a random id created on your device. There is no name, no account, and nothing that identifies the person. Its only purpose is counting how many devices have the app, and uninstalling removes it (reinstalling creates a new id).</li>
+<li>If you send an advertising request we keep the request, the contact you wrote, and a hashed key derived from your install ID to stop repeat submissions. The ID itself is never stored.</li>
 <li>An open count on our own server: on each launch the app sends the app version and a platform label only, with no device identifier, and the server adds it to a count of opens.</li>
 <li>The website counts clicks on its download buttons as a plain number only, with no identifier, no cookies, and nothing that links a click to a person.</li>
 </ul>

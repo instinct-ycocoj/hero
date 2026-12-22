@@ -27,6 +27,23 @@
 .lb video{max-width:min(94vw,960px);max-height:86vh;width:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
 .lb video[hidden]{display:none}
 </style>
+  <style>
+    /* The advertising request form: the site's own colours and type, no new look. */
+    .ad-form { display: grid; gap: 14px; max-width: 640px; }
+    .ad-field { display: grid; gap: 6px; }
+    .ad-field label { font-size: 14px; font-weight: 700; }
+    .ad-form input, .ad-form textarea {
+      width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04);
+      color: inherit; font: inherit; resize: vertical;
+    }
+    .ad-form input:focus, .ad-form textarea:focus { outline: 2px solid var(--red, #E23B3B); outline-offset: 1px; }
+    .ad-send { justify-self: start; }
+    .ad-note { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2, #9AA3B2); }
+    .ad-msg { margin: 2px 0 0; font-size: 14px; }
+    .ad-msg.bad { color: var(--red, #E23B3B); }
+    .ad-msg.good { color: #7ee2a8; }
+  </style>
 </head>
 <body>
 
@@ -221,6 +238,38 @@
     </div>
   </section>
 
+
+  <section class="sec" id="advertise">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-en="Advertise on Hero">إعلان على هيرو</h2>
+        <p class="sub" data-en="We now take advertising requests from members, for a fee. Tell us what you want to advertise and leave a way to reach you, and we come back with the price.">بنستقبل طلبات إعلانات من الأعضاء بمقابل. اكتب اللي عايز تعلن عنه وسيب طريقة تواصل، وهنرجعلك بالسعر.</p>
+      </div>
+      <form id="ad-form" class="ad-form" novalidate>
+        <div class="ad-field">
+          <label for="ad-kind" data-en="What are you advertising?">الإعلان عن إيه؟</label>
+          <input id="ad-kind" type="text" maxlength="120" autocomplete="off"
+                 placeholder="مثال: محل ملابس في مدينة نصر"
+                 data-en-placeholder="For example: a clothes shop in Nasr City">
+        </div>
+        <div class="ad-field">
+          <label for="ad-details" data-en="The details">التفاصيل</label>
+          <textarea id="ad-details" rows="4" maxlength="2000"
+                    placeholder="اكتب اللي تحب الناس تعرفه: النشاط، المكان، والعرض."
+                    data-en-placeholder="What people should know: the business, the place, the offer."></textarea>
+        </div>
+        <div class="ad-field">
+          <label for="ad-contact" data-en="How can we reach you?">طريقة تواصل</label>
+          <input id="ad-contact" type="text" maxlength="120" autocomplete="off"
+                 placeholder="إيميل أو رقم موبايل"
+                 data-en-placeholder="Email or phone number">
+        </div>
+        <button class="btn btn-red ad-send" type="submit" id="ad-send" data-en="Send the request">ابعت الطلب</button>
+        <p class="ad-note" data-en="The developer reads this request, and it is used only to reply to you about the ad.">الطلب ده بيقراه المطوّر، وبيتستخدم عشان نرد عليك على الإعلان بس.</p>
+        <p id="ad-msg" class="ad-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -667,5 +716,106 @@
 </script>
 
 
+<script>
+(function(){
+  // The advertising request, the same endpoint the app posts to. The site posts from its own origin,
+  // which is the origin the backend allows; nothing here rewrites or fakes it.
+  var SEND = 'https://hero-api.hosneyface.workers.dev/v1/ad-requests';
+  var OPEN = 'https://hero-api.hosneyface.workers.dev/v1/events/ad-form-open';
+  var form = document.getElementById('ad-form');
+  if (!form) return;
+  var kind = document.getElementById('ad-kind'), details = document.getElementById('ad-details'),
+      contact = document.getElementById('ad-contact'), msg = document.getElementById('ad-msg'),
+      btn = document.getElementById('ad-send');
+
+  var T = {
+    ar: { kind: 'اكتب الأول الإعلان عن إيه.', det: 'اكتب تفاصيل الإعلان، ١٠ حروف على الأقل.',
+          con: 'سيب طريقة تواصل نقدر نرد بيها عليك.',
+          conBad: 'طريقة التواصل مش مظبوطة. اكتب إيميل زي name@example.com أو رقم موبايل.',
+          sending: 'بيبعت…', send: 'ابعت الطلب',
+          ok: 'وصلنا طلبك. هنبص على الإعلان ونرجعلك بالسعر على ', ok2: '.',
+          already: 'وصلنا طلبك النهاردة، جرّب تاني بكرة.',
+          tooLong: 'التفاصيل طويلة. اختصرها وجرّب تاني.',
+          slow: 'بعتها كتير في وقت قصير. استنى شوية وجرّب تاني.',
+          net: 'الطلب ما وصلش. اتأكد من الاتصال وجرّب تاني — كل اللي كتبته زي ما هو.',
+          generic: 'الطلب ما اتبعتش. جرّب تاني — كل اللي كتبته زي ما هو.' },
+    en: { kind: 'Say what you are advertising first.', det: 'Write the details, ten characters at least.',
+          con: 'Leave a way we can reach you.',
+          conBad: 'That contact does not look right. Use an address like name@example.com or a phone number.',
+          sending: 'Sending…', send: 'Send the request',
+          ok: 'We have your request. We will look at it and come back to you with the price at ', ok2: '.',
+          already: 'We already have your request today. Try again tomorrow.',
+          tooLong: 'The details are too long. Shorten them and try again.',
+          slow: 'That was a lot in a short time. Wait a moment and try again.',
+          net: 'The request did not reach us. Check your connection and try again - everything you wrote is still here.',
+          generic: 'The request did not go through. Try again - everything you wrote is still here.' }
+  };
+  function lang(){ return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'; }
+  function say(t, cls){ msg.textContent = t; msg.className = 'ad-msg ' + (cls || ''); msg.hidden = !t; }
+  function realContact(v){
+    v = (v || '').trim();
+    if (v.indexOf('@') > 0) { var d = v.slice(v.indexOf('@') + 1); return d.indexOf('.') > 0 && v.indexOf(' ') < 0; }
+    var digits = (v.match(/[0-9]/g) || []).length;
+    return digits >= 8 && /^[0-9+\-() ]+$/.test(v);
+  }
+
+  var counted = false;
+  function countOpen(){
+    if (counted) return; counted = true;
+    try { fetch(OPEN, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ platform: 'web' }), keepalive: true }); } catch (e) {}
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) countOpen(); });
+    }, { threshold: 0.35 }).observe(form);
+  } else { countOpen(); }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var L = T[lang()];
+    var k = kind.value.trim(), d = details.value.trim(), c = contact.value.trim();
+    if (k.length < 3) { say(L.kind, 'bad'); kind.focus(); return; }
+    if (d.length < 10) { say(L.det, 'bad'); details.focus(); return; }
+    if (!c) { say(L.con, 'bad'); contact.focus(); return; }
+    if (!realContact(c)) { say(L.conBad, 'bad'); contact.focus(); return; }
+    say('', '');
+    btn.disabled = true; btn.textContent = L.sending;
+    fetch(SEND, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ kind: k, details: d, contact: c, platform: 'web' }) })
+      .then(function (r) { return r.text().then(function (t) {
+          var err = ''; try { err = (JSON.parse(t) || {}).error || ''; } catch (e) {}
+          return { code: r.status, err: err };
+        }); })
+      .then(function (res) {
+        btn.disabled = false; btn.textContent = L.send;
+        if (res.code >= 200 && res.code < 300) {
+          say(L.ok + c + L.ok2, 'good');
+          kind.value = ''; details.value = ''; contact.value = '';
+          btn.disabled = true;
+        } else if (res.code === 409 || res.err === 'already_sent') { say(L.already, 'good'); }
+        else if (res.code === 413 || res.err === 'too_large') { say(L.tooLong, 'bad'); }
+        else if (res.code === 429 || res.err === 'slow_down') { say(L.slow, 'bad'); }
+        else if (res.err === 'contact_required') { say(L.con, 'bad'); }
+        else if (res.err === 'kind_required') { say(L.kind, 'bad'); }
+        else if (res.err === 'details_required') { say(L.det, 'bad'); }
+        else { say(L.generic, 'bad'); }
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = L.send; say(L.net, 'bad'); });
+  });
+
+  function paintPh(){
+    var L = document.documentElement.getAttribute('lang') === 'en';
+    [kind, details, contact].forEach(function (el) {
+      var en = el.getAttribute('data-en-placeholder');
+      if (!el.getAttribute('data-ar-placeholder')) el.setAttribute('data-ar-placeholder', el.getAttribute('placeholder') || '');
+      el.setAttribute('placeholder', L ? (en || '') : (el.getAttribute('data-ar-placeholder') || ''));
+    });
+    if (!btn.disabled) btn.textContent = T[L ? 'en' : 'ar'].send;
+  }
+  try { new MutationObserver(paintPh).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  paintPh();
+})();
+</script>
 </body>
 </html>
