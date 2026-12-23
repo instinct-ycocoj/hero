@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: matches
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,12 +35,17 @@ jobs:
         run: node tools/build-football.mjs
       - name: Commit if it changed
         run: |
-          if [ -n "$(git status --porcelain matches.json football/football.json)" ]; then
-            git config user.name "hero-matches"
-            git config user.email "actions@users.noreply.github.com"
-            git add matches.json football/football.json
-            git commit -m "matches.json and football.json update"
-            git push
-          else
-            echo "no change"
+          if [ -z "$(git status --porcelain matches.json football/football.json)" ]; then
+            echo "no change"; exit 0
           fi
+          git config user.name "hero-matches"
+          git config user.email "actions@users.noreply.github.com"
+          git add matches.json football/football.json
+          git commit -m "matches.json and football.json update"
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "push failed, rebasing on origin/main (attempt $i)"
+            git fetch origin main
+            git pull --rebase --autostash origin main || true
+          done
+          echo "push still failing after 3 attempts"; git status; exit 1
