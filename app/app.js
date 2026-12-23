@@ -334,7 +334,7 @@
     if (!chips.dataset.ready) {
       chips.dataset.ready = "1";
       for (const g of d.groups) {
-        chips.append(h("button", { text: g.name + " · " + AR(g.items.length), "data-g": g.id, onclick: (e) => { chGroup = g.id; renderChannels(); } }));
+        chips.append(h("button", { text: g.name + " (" + AR(g.items.length) + ")", "data-g": g.id, onclick: (e) => { chGroup = g.id; renderChannels(); } }));
       }
       $("#ch-search").addEventListener("input", (e) => { chQuery = e.target.value; paintChannels(d); });
     }
@@ -424,7 +424,7 @@
     for (const s of items) {
       frag.append(h("button", { class: "srow", onclick: () => openSurah(s.n) },
         h("div", { class: "num", text: AR(s.n) }),
-        h("div", { class: "meta" }, h("b", { text: "سورة " + s.name }), h("span", { text: AR(s.ayahs) + " آية · " + s.type })),
+        h("div", { class: "meta" }, h("b", { text: "سورة " + s.name }), h("span", { text: AR(s.ayahs) + " آية - " + s.type })),
         h("div", { class: "go", text: "‹" })));
     }
     list.append(frag);
@@ -445,7 +445,7 @@
   async function openSurah(n, startAyah) {
     const d = data.quran;
     const meta = d.surahs.find((s) => s.n === n);
-    openSheet("سورة " + (meta ? meta.name : n), meta ? AR(meta.ayahs) + " آية · " + meta.type : "", "");
+    openSheet("سورة " + (meta ? meta.name : n), meta ? AR(meta.ayahs) + " آية - " + meta.type : "", "");
     const body = $("#s-body");
     body.append(h("div", { class: "skel", style: "height:120px" }), h("div", { class: "skel", style: "height:120px;margin-top:10px" }));
 
@@ -461,7 +461,7 @@
     body.append(h("div", { class: "q-head" },
       h("div", { class: "k", text: surah.revelationType === "Meccan" ? "مكية" : "مدنية" }),
       h("h2", { text: "سورة " + plain(surah.name) }),
-      h("p", { text: AR(surah.numberOfAyahs) + " آية · رواية حفص عن عاصم" })));
+      h("p", { text: AR(surah.numberOfAyahs) + " آية - رواية حفص عن عاصم" })));
 
     const reciters = h("div", { class: "reciter" });
     for (const r of d.reciters) {
@@ -535,7 +535,7 @@
     if (!d) { body.append(h("p", { class: "empty", text: "مش قادرين نحمّل الحلقات." })); return; }
     if (body.dataset.ready) return;
     body.dataset.ready = "1";
-    $("#kids-sub").textContent = AR(d.videos.length) + " حلقة · " + d.channel.name;
+    const n = d.videos.length; $("#kids-sub").textContent = AR(n) + (n === 1 ? " حلقة واحدة" : n === 2 ? " حلقتين" : n <= 10 ? " حلقات" : " حلقة");
 
     const grid = h("div", { class: "grid", style: "grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" });
     for (const v of d.videos) {
@@ -575,7 +575,7 @@
   function paintManga(d) {
     const body = $("#manga-body");
     body.textContent = "";
-    $("#manga-sub").textContent = AR(d.titles.length) + " عمل · اتحدثت " + relDate(d.generated);
+    $("#manga-sub").textContent = AR(d.titles.length) + " عمل - اتحدثت " + relDate(d.generated);
 
     if (mangaAsList) {
       const list = h("div", { class: "list" });
