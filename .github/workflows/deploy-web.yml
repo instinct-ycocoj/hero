@@ -1,0 +1,38 @@
+# Deploys the Hero web app (app/) and its build tools (tools/) from the release zip.
+# Google Drive is only the transport; the site itself serves everything from GitHub Pages.
+name: deploy-web
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack
+        run: |
+          set -e
+          curl -sSL -o /tmp/hero-web.zip "https://drive.usercontent.google.com/download?id=1GBXjsijVUBd09b71p7XP1PV-m4yu2z9m&export=download&confirm=t"
+          echo "a4cc978d6ffedaaba198a4c4a1f0aca67a49695109d103d18735ba53e3ac1d72  /tmp/hero-web.zip" | sha256sum -c -
+          rm -rf /tmp/hero-web && mkdir -p /tmp/hero-web
+          unzip -q /tmp/hero-web.zip -d /tmp/hero-web
+          find /tmp/hero-web/app /tmp/hero-web/tools -type f | sort
+      - name: Copy app and tools into the site
+        run: |
+          set -e
+          rm -rf app tools
+          cp -R /tmp/hero-web/app app
+          cp -R /tmp/hero-web/tools tools
+          git status --porcelain
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "hero-web"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A app tools
+          git commit -m "Add the iPhone web app under app/ with its build tools"
+          git push
