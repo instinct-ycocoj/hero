@@ -43,6 +43,11 @@
   .sup-form input:focus,.sup-form select:focus,.sup-form textarea:focus{outline:2px solid var(--red,#E23B3B);outline-offset:1px}
   .sup-send{justify-self:start}
   .sup-note{margin:2px 0 0;font-size:12.5px;color:var(--ink-2,#9AA3B2);line-height:1.8}
+  .sup-privacy{margin:4px 0 0;max-width:640px;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+  .sup-privacy p{margin:0;font-size:12.5px;line-height:1.85;color:var(--ink-2,#9AA3B2)}
+  .sup-privacy b{color:#E8E4E0;font-weight:700}
+  .sup-privacy .warn{color:#FFC08A}
   .sup-msg{margin:2px 0 0;font-size:14px;line-height:1.7}
   .sup-msg.bad{color:var(--red,#E23B3B)}
   .sup-msg.good{color:#7ee2a8}
@@ -115,7 +120,13 @@
           <input id="sup-site" type="text" tabindex="-1" autocomplete="off">
         </div>
         <button class="btn btn-red sup-send" type="submit" id="sup-send" data-en="Send">ابعت</button>
-        <p class="sup-note" data-en="What you write reaches Mohamed only. It is not sold, not published, and is kept only so we can reply to you.">اللي بتكتبه بيوصل لمحمد بس. مش بنبيعه ولا بننشره، وبيتخزن عشان نرد عليك.</p>
+        <div class="sup-privacy">
+          <p><b data-en="What is collected:">اللي بيتجمع:</b> <span data-en="your name, the way to reply to you, and what you write about the problem. Nothing else.">اسمك، ووسيلة الرد، واللي بتكتبه عن المشكلة. مفيش حاجة تانية.</span></p>
+          <p><b data-en="Who sees it:">مين بيشوفه:</b> <span data-en="Mohamed only. It is not sold and not published.">محمد بس. مش بنبيعه ولا بننشره.</span></p>
+          <p><b data-en="How long it is kept:">بيتحفظ قد إيه:</b> <span data-en="six months, then it is deleted automatically.">٦ شهور، وبعدها بيتمسح لوحده.</span></p>
+          <p><b data-en="Want it deleted sooner?">عايز تتمسح بدري؟</b> <span data-en="Send delete-my-message from the same contact you left, and we delete it.">ابعت «امسح رسالتي» من نفس وسيلة الرد اللي كتبتها، وهنمسحها.</span></p>
+          <p class="warn"><span data-en="Never write a password, a card number or any payment details here. We do not need them and never ask for them.">⚠ متكتبش هنا باسورد ولا رقم كارت ولا أي بيانات دفع. إحنا مش محتاجينها ومش بنطلبها.</span></p>
+        </div>
         <p id="sup-msg" class="sup-msg" role="status" hidden></p>
       </form>
 
