@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://hero-api.hosneyface.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معنا — هيرو</title>
+<meta name="description" content="تواصل مع فريق هيرو: واتساب، تلجرام، أو فورم الدعم الفني.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="icon-mobile.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="clean.css">
+<style>
+  .sup-head{padding:26px 0 6px}
+  .sup-head h1{margin:0 0 8px;font-size:30px;line-height:1.35}
+  .sup-head p{margin:0;color:var(--ink-2,#9AA3B2);font-size:15px}
+  .doors{display:grid;gap:12px;grid-template-columns:1fr;margin:18px 0 6px;max-width:640px}
+  @media(min-width:640px){.doors{grid-template-columns:1fr 1fr}}
+  .door{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;
+        border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
+        color:inherit;text-decoration:none;transition:background .15s,border-color .15s}
+  .door:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+  .door .ic{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;flex:0 0 40px}
+  .door .ic svg{width:22px;height:22px;fill:#fff}
+  .door b{display:block;font-size:15px;font-weight:700}
+  .door span{display:block;font-size:12.5px;color:var(--ink-2,#9AA3B2);margin-top:2px}
+  .door.wa .ic{background:rgba(37,211,102,.18)}
+  .door.tg .ic{background:rgba(42,171,238,.18)}
+  .door[hidden]{display:none}
+
+  .sup-form{display:grid;gap:14px;max-width:640px;margin-top:8px}
+  .sup-field{display:grid;gap:6px}
+  .sup-field label{font-size:14px;font-weight:700}
+  .sup-field .hint{font-size:12px;color:var(--ink-2,#9AA3B2)}
+  .sup-form input,.sup-form select,.sup-form textarea{
+    width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+    color:inherit;font:inherit;resize:vertical}
+  .sup-form select{appearance:none;background-image:none}
+  .sup-form input:focus,.sup-form select:focus,.sup-form textarea:focus{outline:2px solid var(--red,#E23B3B);outline-offset:1px}
+  .sup-send{justify-self:start}
+  .sup-note{margin:2px 0 0;font-size:12.5px;color:var(--ink-2,#9AA3B2);line-height:1.8}
+  .sup-msg{margin:2px 0 0;font-size:14px;line-height:1.7}
+  .sup-msg.bad{color:var(--red,#E23B3B)}
+  .sup-msg.good{color:#7ee2a8}
+  .hp{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .back{margin-top:26px;font-size:13.5px}
+  .back a{color:var(--ink-2,#9AA3B2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <img src="icon-mobile.png" width="32" height="32" alt="">
+      <span data-en="Hero">هيرو</span>
+    </a>
+    <a class="btn-dl" href="index.html" data-en="Back to the app">رجوع للتطبيق</a>
+    <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch to English" data-en-aria-label="التبديل إلى العربية">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sup-head">
+        <h1><span data-en="Contact us">تواصل معنا</span></h1>
+        <p data-en="A problem, a channel that stopped working, or a suggestion — pick whichever way suits you, and we will reply as soon as we can.">مشكلة، قناة وقفت، أو اقتراح — اختار الطريقة الأنسب ليك، وهنرد عليك في أقرب وقت.</p>
+      </div>
+
+      <div class="doors">
+        <a class="door wa" id="door-wa" href="#" hidden>
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+          <span><b data-en="WhatsApp">واتساب</b><span data-en="Message us directly">كلمنا على واتساب على طول</span></span>
+        </a>
+        <a class="door tg" id="door-tg" href="#" hidden>
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 12.4 1.3 10.9c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.7.2 1.4 2.2z"/></svg></span>
+          <span><b data-en="Telegram">تلجرام</b><span data-en="Send us a message">ابعتلنا رسالة على تلجرام</span></span>
+        </a>
+      </div>
+
+      <form id="sup-form" class="sup-form" novalidate>
+        <div class="sup-field">
+          <label for="sup-name" data-en="Your name">اسمك</label>
+          <input id="sup-name" type="text" maxlength="80" autocomplete="name" placeholder="اسمك" data-en-placeholder="Your name">
+        </div>
+        <div class="sup-field">
+          <label for="sup-contact" data-en="How do we reach you?">طريقة تواصل</label>
+          <input id="sup-contact" type="text" maxlength="120" autocomplete="email" inputmode="email"
+                 placeholder="إيميل أو رقم موبايل" data-en-placeholder="Email or phone number">
+        </div>
+        <div class="sup-field">
+          <label for="sup-kind" data-en="What is it about?">الموضوع</label>
+          <select id="sup-kind">
+            <option value="app" data-en="Something in the app">مشكلة في التطبيق</option>
+            <option value="channel" data-en="A channel or a source">قناة أو مصدر مش شغال</option>
+            <option value="idea" data-en="A suggestion">اقتراح</option>
+            <option value="account" data-en="Account or subscription">حساب أو اشتراك</option>
+            <option value="other" data-en="Something else">حاجة تانية</option>
+          </select>
+        </div>
+        <div class="sup-field">
+          <label for="sup-details" data-en="Tell us what happened">اكتب المشكلة</label>
+          <textarea id="sup-details" rows="6" maxlength="2000"
+                    placeholder="اكتب بالتفصيل: إيه اللي حصل، وإمتى، واسم القناة أو الشاشة لو المشكلة فيها."
+                    data-en-placeholder="What happened, when, and the channel or screen if it is about one."></textarea>
+          <span class="hint" data-en="The more detail, the faster we can fix it.">كل ما تكتب تفاصيل أكتر، نعرف نحلها أسرع.</span>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="sup-site">Website</label>
+          <input id="sup-site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-red sup-send" type="submit" id="sup-send" data-en="Send">ابعت</button>
+        <p class="sup-note" data-en="What you write reaches Mohamed only. It is not sold, not published, and is kept only so we can reply to you.">اللي بتكتبه بيوصل لمحمد بس. مش بنبيعه ولا بننشره، وبيتخزن عشان نرد عليك.</p>
+        <p id="sup-msg" class="sup-msg" role="status" hidden></p>
+      </form>
+
+      <p class="back"><a href="index.html" data-en="Back to Hero">رجوع لهيرو</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> هيرو · <a href="privacy.html" data-en="Privacy">الخصوصية</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = 'https://hero-api.hosneyface.workers.dev';
+  var SEND = API + '/v1/support-requests';
+  // When the app opens this page it adds the build and the side it came from.
+  var qs = new URLSearchParams(location.search);
+  var appVersion = (qs.get('v') || '').slice(0, 24);
+  var fromApp = qs.get('p') === 'phone';
+  var form = document.getElementById('sup-form');
+  var name = document.getElementById('sup-name'),
+      contact = document.getElementById('sup-contact'),
+      kind = document.getElementById('sup-kind'),
+      details = document.getElementById('sup-details'),
+      site = document.getElementById('sup-site'),
+      msg = document.getElementById('sup-msg'),
+      btn = document.getElementById('sup-send');
+
+  var T = {
+    ar: { name: 'اكتب اسمك الأول.', con: 'سيب طريقة تواصل نقدر نرد بيها عليك.',
+          conBad: 'طريقة التواصل مش مظبوطة. اكتب إيميل زي name@example.com أو رقم موبايل.',
+          det: 'اكتب المشكلة، ١٠ حروف على الأقل.',
+          sending: 'بيبعت…', send: 'ابعت',
+          ok: 'وصلتنا رسالتك. هنرد عليك على ', ok2: ' في أقرب وقت.',
+          already: 'وصلتنا رسالة منك النهاردة، هنرد عليها. لو محتاج حاجة تانية استنى لبكرة.',
+          tooLong: 'الكلام طويل. اختصره وجرّب تاني.',
+          slow: 'بعتها كتير في وقت قصير. استنى شوية وجرّب تاني.',
+          net: 'الرسالة ما وصلتش. اتأكد من الاتصال وجرّب تاني — كل اللي كتبته زي ما هو.',
+          generic: 'الرسالة ما اتبعتتش. جرّب تاني — كل اللي كتبته زي ما هو.' },
+    en: { name: 'Write your name first.', con: 'Leave a way we can reach you.',
+          conBad: 'That contact does not look right. Use an address like name@example.com or a phone number.',
+          det: 'Write what happened, ten characters at least.',
+          sending: 'Sending…', send: 'Send',
+          ok: 'We have your message. We will reply to ', ok2: ' as soon as we can.',
+          already: 'We already have a message from you today. Wait for our reply, or try again tomorrow.',
+          tooLong: 'That is too long. Shorten it and try again.',
+          slow: 'That was a lot in a short time. Wait a moment and try again.',
+          net: 'The message did not reach us. Check your connection and try again - everything you wrote is still here.',
+          generic: 'The message did not go through. Try again - everything you wrote is still here.' }
+  };
+  function lang(){ return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'; }
+  function say(t, cls){ msg.textContent = t; msg.className = 'sup-msg ' + (cls || ''); msg.hidden = !t; }
+  function realContact(v){
+    v = (v || '').trim();
+    if (v.indexOf('@') > 0) { var d = v.slice(v.indexOf('@') + 1); return d.indexOf('.') > 0 && v.indexOf(' ') < 0; }
+    var digits = (v.match(/[0-9]/g) || []).length;
+    return digits >= 8 && /^[0-9+\-() ]+$/.test(v);
+  }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // The two quick doors come from contact.json, the same file the app reads: one place to change
+  // a number, and an empty value simply hides its door.
+  fetch('contact.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (c) {
+      if (!c || c.enabled === false) return;
+      var wa = String(c.whatsapp || '').replace(/[^0-9]/g, '');
+      if (wa.length >= 8) {
+        var a = document.getElementById('door-wa');
+        a.href = 'https://wa.me/' + wa + (c.whatsappMessage ? '?text=' + encodeURIComponent(c.whatsappMessage) : '');
+        a.hidden = false;
+      }
+      var tg = String(c.telegram || '').replace(/^@/, '');
+      if (/^[A-Za-z0-9_]{3,32}$/.test(tg)) {
+        var b = document.getElementById('door-tg');
+        b.href = 'https://t.me/' + tg;
+        b.hidden = false;
+      }
+    }).catch(function () {});
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var L = T[lang()];
+    var n = name.value.trim(), c = contact.value.trim(), d = details.value.trim();
+    if (n.length < 2) { say(L.name, 'bad'); name.focus(); return; }
+    if (!c) { say(L.con, 'bad'); contact.focus(); return; }
+    if (!realContact(c)) { say(L.conBad, 'bad'); contact.focus(); return; }
+    if (d.length < 10) { say(L.det, 'bad'); details.focus(); return; }
+    say('', '');
+    btn.disabled = true; btn.textContent = L.sending;
+    fetch(SEND, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: n, contact: c, kind: kind.value, details: d,
+        platform: fromApp ? 'phone' : 'web',
+        app_version: appVersion,
+        website: site.value
+      })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var err = ''; try { err = (JSON.parse(t) || {}).error || ''; } catch (e) {}
+        return { code: r.status, err: err };
+      });
+    }).then(function (res) {
+      btn.disabled = false; btn.textContent = L.send;
+      if (res.code >= 200 && res.code < 300) {
+        say(L.ok + c + L.ok2, 'good');
+        name.value = ''; contact.value = ''; details.value = '';
+        btn.disabled = true;
+      } else if (res.code === 409 || res.err === 'already_sent') { say(L.already, 'good'); }
+      else if (res.code === 413 || res.err === 'too_large') { say(L.tooLong, 'bad'); }
+      else if (res.code === 429 || res.err === 'slow_down') { say(L.slow, 'bad'); }
+      else if (res.err === 'name_required') { say(L.name, 'bad'); }
+      else if (res.err === 'contact_required') { say(L.con, 'bad'); }
+      else if (res.err === 'details_required') { say(L.det, 'bad'); }
+      else { say(L.generic, 'bad'); }
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = L.send; say(L.net, 'bad');
+    });
+  });
+
+  // AR / EN, the same toggle the rest of the site uses.
+  var toggle = document.getElementById('lang-toggle');
+  function paint(){
+    var en = document.documentElement.getAttribute('lang') === 'en';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (!el.dataset.ar) el.dataset.ar = el.textContent;
+      el.textContent = en ? el.getAttribute('data-en') : el.dataset.ar;
+    });
+    document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
+      if (!el.dataset.arPh) el.dataset.arPh = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', en ? el.getAttribute('data-en-placeholder') : el.dataset.arPh);
+    });
+    toggle.textContent = en ? 'ع' : 'EN';
+    toggle.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+  }
+  if (toggle) toggle.addEventListener('click', function () {
+    var en = document.documentElement.getAttribute('lang') === 'en';
+    document.documentElement.setAttribute('lang', en ? 'ar' : 'en');
+    document.documentElement.setAttribute('dir', en ? 'rtl' : 'ltr');
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

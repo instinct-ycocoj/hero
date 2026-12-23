@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://hero-api.hosneyface.workers.dev; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رسايل الدعم — هيرو</title>
+<meta name="theme-color" content="#08080a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="clean.css">
+<style>
+  body{background:#08080a;color:#f2eeee;font-family:Cairo,system-ui,Tahoma,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  h1{font-size:22px;margin:10px 0 4px}
+  .sub{color:#9AA3B2;font-size:13.5px;margin:0 0 16px}
+  .keybar{display:flex;gap:8px;margin:0 0 16px}
+  .keybar input{flex:1;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04);color:inherit;font:inherit}
+  .keybar button{padding:11px 16px;border-radius:12px;border:0;background:#E23B3B;color:#fff;font:inherit;font-weight:700}
+  .bar[hidden]{display:none}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .bar button{padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+    background:transparent;color:#cfc6c6;font:inherit;font-size:12.5px;cursor:pointer}
+  .bar button.on{background:#E23B3B;border-color:transparent;color:#fff}
+  .count{color:#9AA3B2;font-size:12.5px;margin-inline-start:auto}
+  .card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;
+    padding:14px 15px;margin:0 0 10px}
+  .card.done{opacity:.55}
+  .row1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .name{font-weight:700;font-size:15.5px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(226,59,59,.16);color:#ff8a7a}
+  .when{color:#7C7B85;font-size:11.5px;margin-inline-start:auto}
+  .contact{color:#cfc6c6;font-size:13px;margin:6px 0 0;word-break:break-word}
+  .body{font-size:14px;line-height:1.8;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+  .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .acts a,.acts button{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.16);background:transparent;color:#cfc6c6;text-decoration:none;cursor:pointer}
+  .acts button.ok{border-color:rgba(126,226,168,.4);color:#7ee2a8}
+  .empty{color:#9AA3B2;font-size:14px;padding:22px 0;text-align:center}
+  .err{color:#ff8a7a;font-size:13.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رسايل الدعم</h1>
+  <p class="sub">الصفحة دي لمحمد بس. المفتاح بيفتحها، ومش موجود في الصفحة نفسها ولا في الريبو.</p>
+
+  <div class="keybar">
+    <input id="key" type="password" placeholder="المفتاح" autocomplete="current-password">
+    <button id="load" type="button">افتح</button>
+  </div>
+
+  <div class="bar" id="bar" hidden>
+    <button data-f="open" class="on">جديدة</button>
+    <button data-f="done">تم</button>
+    <button data-f="all">الكل</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="err" class="err" hidden></div>
+  <div id="list"></div>
+</div>
+
+<script>
+(function(){
+  var API = 'https://hero-api.hosneyface.workers.dev';
+  var keyEl = document.getElementById('key'),
+      loadEl = document.getElementById('load'),
+      barEl = document.getElementById('bar'),
+      countEl = document.getElementById('count'),
+      errEl = document.getElementById('err'),
+      listEl = document.getElementById('list');
+  var filter = 'open';
+
+  var saved = localStorage.getItem('hero_support_key');
+  if (saved) { keyEl.value = saved; load(); }
+
+  function err(t){ errEl.textContent = t || ''; errEl.hidden = !t; }
+
+  loadEl.addEventListener('click', function () {
+    var k = keyEl.value.trim();
+    if (!k) { err('اكتب المفتاح الأول.'); return; }
+    localStorage.setItem('hero_support_key', k);
+    load();
+  });
+  keyEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') loadEl.click(); });
+
+  barEl.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f');
+      barEl.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      load();
+    });
+  });
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function when(iso){
+    try {
+      var d = new Date(iso);
+      return d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return iso || ''; }
+  }
+  var KINDS = { app: 'مشكلة في التطبيق', channel: 'قناة أو مصدر', idea: 'اقتراح', account: 'حساب أو اشتراك', other: 'حاجة تانية' };
+
+  function load(){
+    var k = keyEl.value.trim();
+    if (!k) return;
+    err('');
+    listEl.innerHTML = '<p class="empty">بيحمّل…</p>';
+    fetch(API + '/v1/support-requests?status=' + encodeURIComponent(filter) + '&limit=100', {
+      headers: { 'X-Support-Key': k }
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error('المفتاح مش مظبوط.');
+      if (!r.ok) throw new Error('السيرفر رد ' + r.status + '.');
+      return r.json();
+    }).then(function (data) {
+      barEl.hidden = false;
+      var items = (data && data.items) || [];
+      countEl.textContent = items.length + ' رسالة';
+      if (!items.length) { listEl.innerHTML = '<p class="empty">مفيش رسايل هنا.</p>'; return; }
+      listEl.innerHTML = items.map(function (t) {
+        var done = t.status === 'done';
+        var wa = String(t.contact || '').replace(/[^0-9]/g, '');
+        return '<div class="card ' + (done ? 'done' : '') + '">' +
+          '<div class="row1"><span class="name">' + esc(t.name || 'بدون اسم') + '</span>' +
+          '<span class="tag">' + esc(KINDS[t.kind] || t.kind || '') + '</span>' +
+          '<span class="when">' + esc(when(t.at)) + (t.platform ? ' · ' + esc(t.platform) : '') + '</span></div>' +
+          '<div class="contact">' + esc(t.contact || '') + '</div>' +
+          '<div class="body">' + esc(t.details || '') + '</div>' +
+          '<div class="acts">' +
+            (wa.length >= 8 ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">واتساب</a>' : '') +
+            (String(t.contact || '').indexOf('@') > 0 ? '<a href="mailto:' + esc(t.contact) + '">إيميل</a>' : '') +
+            (done ? '' : '<button class="ok" data-done="' + esc(t.id) + '">تم</button>') +
+          '</div></div>';
+      }).join('');
+      listEl.querySelectorAll('[data-done]').forEach(function (b) {
+        b.addEventListener('click', function () { mark(b.getAttribute('data-done'), b); });
+      });
+    }).catch(function (e) {
+      listEl.innerHTML = '';
+      err(e.message || 'حصلت مشكلة.');
+    });
+  }
+
+  function mark(id, btn){
+    var k = keyEl.value.trim();
+    btn.disabled = true;
+    fetch(API + '/v1/support-requests/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'X-Support-Key': k },
+      body: JSON.stringify({ status: 'done' })
+    }).then(function (r) { if (!r.ok) throw new Error('مقدرتش أعلّمها.'); load(); })
+      .catch(function (e) { btn.disabled = false; err(e.message); });
+  }
+})();
+</script>
+</body>
+</html>
