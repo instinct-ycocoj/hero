@@ -1,11 +1,11 @@
 {
   "pageTitle": "Hero — download the app for mobile and TV",
-  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v325.0 (prepared store build, not on Google Play), and TV 3.2.",
+  "description": "Download Hero: an Android app for live channels, your own library and casting, plus a dedicated Android TV build. Mobile v340.0 (prepared store build, not on Google Play), and TV 3.2.",
   "lede": "Your channels, your library and the kids' corner in one app. Send whatever you're watching to the TV or set-top box in one tap.",
   "ctaNote": "The button opens a Google Drive page: tap Download and the file lands on your phone. The app asks for a simple Google account, used for backup and your subscription.",
   "mobile": {
-    "version": "v327.0",
-    "versionCode": 327,
+    "version": "v340.0",
+    "versionCode": 340,
     "downloadUrl": "https://hero-assistant.hosneyface.workers.dev/counter/download?file=mobile",
     "body": "One app with home, live TV, your library and the kids' corner. Play a channel inside the app, or cast the video to any screen or set-top box that supports DLNA.",
     "features": [
@@ -22,7 +22,7 @@
       "Install and open the app."
     ],
     "buttonLabel": "Download Hero for mobile",
-    "date": "19 December 2026"
+    "date": "22 December 2026"
   },
   "tv": {
     "version": "v3.2",
@@ -43,11 +43,16 @@
     "buttonLabel": "Download Hero TV"
   },
   "changelog": {
-    "intro": "The prepared store build is v325.0 (versionCode 325), the latest build available on the site. It is not on Google Play.",
+    "intro": "The prepared store build is v340.0 (versionCode 340), the latest build available on the site. It is not on Google Play.",
     "mobile": [
       {
+        "version": "v340.0",
+        "meta": "versionCode 340 · current build",
+        "notes": "Release 340: the manga section is open to everyone; the channel screen shows the full list with a compact player bar while browsing; new \"Advertise with us\" section in the app; stopped channels now say they are stopped and use a verified backup when one exists; small performance fixes."
+      },
+      {
         "version": "v327.0",
-        "meta": "versionCode 327 · current build",
+        "meta": "versionCode 327",
         "notes": "Release 327: match data source line, a clearer message when no Egyptian matches are available, and small fixes."
       },
       {
