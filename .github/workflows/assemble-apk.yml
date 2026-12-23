@@ -1,0 +1,33 @@
+# Assembles apk/hero-341-store.apk from the uploaded chunks in apk/parts/ and commits it.
+# The web uploader cannot commit a 22 MB file, so the APK arrives in 4 MB chunks.
+name: assemble-apk
+
+on:
+  push:
+    paths:
+      - "apk/parts/part05"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          set -e
+          cat apk/parts/part* > apk/hero-341-store.apk
+          echo "8e4a545e9a98cac715160162632d7820c6084ed333230377633498b56014ba53  apk/hero-341-store.apk" | sha256sum -c -
+          ls -l apk/hero-341-store.apk
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "hero-apk"
+          git config user.email "actions@users.noreply.github.com"
+          rm -rf apk/parts
+          git add -A apk
+          git commit -m "Add hero-341-store.apk"
+          git push
