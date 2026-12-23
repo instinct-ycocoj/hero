@@ -1,0 +1,89 @@
+/* Hero web edition service worker.
+   Shell cached on install, catalogue refreshed in the background, Quran text kept
+   once read. Bump VERSION on every deploy so phones pick the new files up. */
+const VERSION = "1";
+const CORE = "hero-core-v" + VERSION;
+const DATA = "hero-data-v" + VERSION;
+const QURAN = "hero-quran-v" + VERSION;
+
+const SHELL = [
+  "./",
+  "index.html",
+  "app.css",
+  "app.js",
+  "manifest.webmanifest",
+  "icons/icon-192.png",
+  "icons/apple-touch-icon.png"
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CORE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    const keep = new Set([CORE, DATA, QURAN]);
+    for (const key of await caches.keys()) if (!keep.has(key)) await caches.delete(key);
+    await self.clients.claim();
+  })());
+});
+
+const staleWhileRevalidate = async (req, cacheName) => {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req);
+  const network = fetch(req).then((res) => {
+    if (res && res.ok) cache.put(req, res.clone());
+    return res;
+  }).catch(() => null);
+  return hit || (await network) || Response.error();
+};
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Quran text: it never changes, keep it for good.
+  if (url.hostname === "api.alquran.cloud") {
+    e.respondWith((async () => {
+      const cache = await caches.open(QURAN);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      try {
+        const res = await fetch(req);
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch { return hit || Response.error(); }
+    })());
+    return;
+  }
+
+  if (url.origin !== location.origin) return; // logos, audio, video: leave alone
+
+  if (req.mode === "navigate") {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        return res;
+      } catch {
+        return (await caches.match("index.html")) || (await caches.match("./")) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (url.pathname.includes("/data/")) {
+    e.respondWith(staleWhileRevalidate(req, DATA));
+    return;
+  }
+
+  e.respondWith((async () => {
+    const hit = await caches.match(req);
+    if (hit) return hit;
+    try {
+      const res = await fetch(req);
+      if (res.ok) (await caches.open(CORE)).put(req, res.clone());
+      return res;
+    } catch { return Response.error(); }
+  })());
+});
