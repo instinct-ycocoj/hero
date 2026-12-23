@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src https: blob:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هيرو — نسخة الآيفون</title>
+<meta name="description" content="هيرو على الآيفون من غير متجر: قنوات مباشرة، قرآن، حكايات نور، ومانجا — من المتصفح، وبعد كده من على الشاشة الرئيسية.">
+<meta name="theme-color" content="#08080a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="هيرو">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/home"><img src="icons/icon-192.png" width="28" height="28" alt="">هيرو</a>
+  <div class="top-actions">
+    <button class="chip-btn red" id="install-btn" hidden>أضف للشاشة</button>
+    <a class="chip-btn" href="../download.html">تطبيق الأندرويد</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="view" id="view-home">
+    <div class="hero-card">
+      <p class="hero-kicker">هيرو على الآيفون</p>
+      <h2>قنواتك، قرآنك، حكايات نور، والمانجا — في مكان واحد</h2>
+      <p id="home-sub">بيتشتغل من المتصفح من غير متجر ولا تحميل.</p>
+      <div class="hero-actions">
+        <button class="btn red" id="resume-btn" hidden>
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span id="resume-label">شغّل آخر قناة</span>
+        </button>
+        <a class="btn ghost" href="#/channels">كل القنوات</a>
+      </div>
+    </div>
+    <div id="home-rows"></div>
+    <p class="note">
+      نسخة الويب بتشتغل على الآيفون والآيباد من غير متجر. لو معاك أندرويد،
+      <a href="../download.html">نزّل التطبيق</a> عشان الكاست والتحكم الكامل.
+    </p>
+  </section>
+
+  <section class="view" id="view-channels" hidden>
+    <div class="view-head"><h1>القنوات</h1><span class="sub" id="ch-count"></span></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="ch-search" type="search" placeholder="دوّر على قناة…" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="chips" id="ch-chips"></div>
+    <div class="list" id="ch-list"></div>
+  </section>
+
+  <section class="view" id="view-quran" hidden>
+    <div class="view-head"><h1>القرآن</h1><span class="sub">١١٤ سورة</span></div>
+    <div id="quran-radios"></div>
+    <div class="search" style="margin-top:12px">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+      <input id="q-search" type="search" placeholder="اسم السورة…" autocomplete="off">
+    </div>
+    <div class="list" id="q-list"></div>
+  </section>
+
+  <section class="view" id="view-kids" hidden>
+    <div class="view-head"><h1>حكايات نور</h1><span class="sub" id="kids-sub"></span></div>
+    <div id="kids-body"></div>
+  </section>
+
+  <section class="view" id="view-manga" hidden>
+    <div class="view-head"><h1>مانجا</h1><span class="sub" id="manga-sub"></span></div>
+    <div id="manga-body"></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="أقسام هيرو">
+  <button data-tab="home" class="on">
+    <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg><span>الرئيسية</span>
+  </button>
+  <button data-tab="channels">
+    <svg viewBox="0 0 24 24"><path d="M21 6h-7.6l3.3-3.3-1.4-1.4L11 5.6 6.7 1.3 5.3 2.7 8.6 6H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-1 12H4V8h16z"/></svg><span>قنوات</span>
+  </button>
+  <button data-tab="quran">
+    <svg viewBox="0 0 24 24"><path d="M4 4h7v16H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm16 0h-7v16h7a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/></svg><span>قرآن</span>
+  </button>
+  <button data-tab="kids">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18c-2.6 0-4.8-1.6-5.7-4h11.4c-.9 2.4-3.1 4-5.7 4z"/></svg><span>أطفال</span>
+  </button>
+  <button data-tab="manga">
+    <svg viewBox="0 0 24 24"><path d="M3 4h6.5a2.5 2.5 0 0 1 2.5 2.5V20a3 3 0 0 0-2-2.8A3 3 0 0 0 7 20H3zm18 0h-6.5A2.5 2.5 0 0 0 12 6.5V20a3 3 0 0 1 2-2.8A3 3 0 0 1 17 20h4z"/></svg><span>مانجا</span>
+  </button>
+</nav>
+
+<div class="player" id="player" hidden>
+  <div class="stage">
+    <video id="video" playsinline webkit-playsinline x-webkit-airplay="allow" controls preload="none"></video>
+    <div class="p-top">
+      <b id="p-title">قناة</b>
+      <button class="x" id="p-close" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="p-msg" id="p-msg" hidden>
+      <div class="spin" id="p-spin"></div>
+      <h3 id="p-msg-t">بنشغّل القناة…</h3>
+      <p id="p-msg-p">ثانية واحدة.</p>
+      <div class="hero-actions" style="justify-content:center" id="p-msg-actions"></div>
+    </div>
+    <div class="p-bottom">
+      <button class="btn" id="p-full">تكبير الشاشة</button>
+      <button class="btn" id="p-next">قناة تانية</button>
+      <button class="btn" id="p-alt" hidden>مصدر تاني</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="s-top">
+    <button class="x" id="s-close" aria-label="رجوع">→</button>
+    <div class="t"><b id="s-title"></b><span id="s-sub"></span></div>
+    <button class="chip-btn" id="s-action" hidden></button>
+  </div>
+  <div class="s-body" id="s-body"></div>
+</div>
+
+<div class="radiobar" id="radiobar" hidden>
+  <div class="wave"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A3.5 3.5 0 1 0 14 17V7h4V3z"/></svg></div>
+  <div class="meta"><b id="rb-name">إذاعة</b><span>شغالة دلوقتي</span></div>
+  <button class="stop" id="rb-stop">إيقاف</button>
+</div>
+
+<div class="toast" id="toast" hidden><span></span></div>
+<audio id="radio-audio" preload="none"></audio>
+
+<noscript><p style="padding:20px">هيرو محتاج جافاسكريبت عشان يشتغل.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
