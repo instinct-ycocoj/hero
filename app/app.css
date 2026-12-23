@@ -131,7 +131,7 @@ main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 18px)}
 .crow .logo img{max-width:46px;max-height:30px;object-fit:contain}
 .crow .logo .ini{font-size:12px;font-weight:800;color:rgba(255,255,255,.7)}
 .crow .meta{min-width:0;flex:1}
-.crow .meta b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .meta b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext;text-align:start}
 .crow .meta span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600}
 .crow .play{
   flex:none;width:34px;height:34px;border-radius:50%;background:var(--red-soft);
@@ -152,7 +152,7 @@ main{padding-bottom:calc(var(--tab-h) + var(--safe-b) + 18px)}
   font-weight:800;font-size:15px;padding:8px;text-align:center;
 }
 .card .t{padding:8px 9px 10px}
-.card .t b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;
+.card .t b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;unicode-bidi:plaintext;text-align:start;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .t span{display:block;margin-top:3px;font-size:11px;color:var(--ink-3);font-weight:600}
 
