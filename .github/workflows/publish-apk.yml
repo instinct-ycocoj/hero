@@ -1,0 +1,63 @@
+# The one publish path for Hero APKs.
+# Takes a public download URL, the destination path in this repo, and the expected sha256.
+# Google Drive (or any host) is only the transport: the site serves the file from GitHub Pages,
+# because the installed apps only accept downloads from instinct-ycocoj.github.io.
+#
+# Run it from Actions > publish-apk > Run workflow:
+#   url     https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t
+#   path    apk/hero-tv-348.apk
+#   sha256  the hash of the exact file you built
+name: publish-apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Public download URL of the APK"
+        required: true
+      path:
+        description: "Destination path in the repo, e.g. apk/hero-tv-348.apk"
+        required: true
+      sha256:
+        description: "Expected sha256 of the file"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-apk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        env:
+          SRC_URL: ${{ inputs.url }}
+          DEST: ${{ inputs.path }}
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -e
+          mkdir -p "$(dirname "$DEST")"
+          curl -sSL -o "$DEST" "$SRC_URL"
+          echo "$EXPECTED  $DEST" | sha256sum -c -
+          ls -l "$DEST"
+      - name: Commit
+        env:
+          DEST: ${{ inputs.path }}
+        run: |
+          set -e
+          git config user.name "hero-apk"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$DEST"
+          git commit -m "Add $DEST"
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "push failed, rebasing (attempt $i)"
+            git fetch origin main
+            git pull --rebase --autostash origin main || true
+          done
+          exit 1
