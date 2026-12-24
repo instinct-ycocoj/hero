@@ -50,15 +50,6 @@
   },
   "matches": [
     {
-      "id": "tsdb:2561187",
-      "comp": "egy-pl",
-      "home": "الاتحاد السكندري",
-      "away": "زد",
-      "start": "2026-12-24T15:00:00",
-      "venue": "Alexandria Stadium",
-      "postponed": false
-    },
-    {
       "id": "fd:560702",
       "comp": "PL",
       "home": "Aston Villa FC",
@@ -128,6 +119,15 @@
       "away": "Chelsea FC",
       "start": "2026-12-27T14:00:00Z",
       "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "tsdb:2561190",
+      "comp": "egy-pl",
+      "home": "الجونة",
+      "away": "غزل المحلة",
+      "start": "2026-12-27T15:00:00",
+      "venue": "Khaled Bichara Stadium",
       "postponed": false
     },
     {

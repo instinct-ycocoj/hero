@@ -1,26 +1,7 @@
 {
-  "updatedAt": "2026-12-24T13:03:13.908Z",
+  "updatedAt": "2026-12-24T18:55:24.398Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "tsdb:2561187",
-      "leagueName": "الدوري المصري",
-      "leagueLogo": "",
-      "homeName": "الاتحاد السكندري",
-      "homeLogo": "",
-      "awayName": "زد",
-      "awayLogo": "",
-      "dateLocal": "٢٤‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "Alexandria Stadium",
-      "isLive": false,
-      "channelIds": [
-        "comp-egy-pl"
-      ],
-      "startUtc": "2026-12-24T15:00:00"
-    },
     {
       "id": "fd:560702",
       "leagueName": "الدوري الإنجليزي",
@@ -172,6 +153,25 @@
         "comp-PL"
       ],
       "startUtc": "2026-12-27T14:00:00Z"
+    },
+    {
+      "id": "tsdb:2561190",
+      "leagueName": "الدوري المصري",
+      "leagueLogo": "",
+      "homeName": "الجونة",
+      "homeLogo": "",
+      "awayName": "غزل المحلة",
+      "awayLogo": "",
+      "dateLocal": "٢٧‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "Khaled Bichara Stadium",
+      "isLive": false,
+      "channelIds": [
+        "comp-egy-pl"
+      ],
+      "startUtc": "2026-12-27T15:00:00"
     },
     {
       "id": "fd:560703",
@@ -2833,7 +2833,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+          "teamLogo": "https://crests.football-data.org/535.png",
           "played": 14,
           "won": 3,
           "drawn": 6,
