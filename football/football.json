@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-23T13:03:43.449Z",
+  "updatedAt": "2026-12-24T01:07:58.512Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
-      "id": "tsdb:2561184",
+      "id": "tsdb:2561187",
       "leagueName": "الدوري المصري",
       "leagueLogo": "",
-      "homeName": "المصري",
+      "homeName": "الاتحاد السكندري",
       "homeLogo": "",
-      "awayName": "الجونة",
+      "awayName": "زد",
       "awayLogo": "",
-      "dateLocal": "٢٣‏/١٢‏/٢٠٢٦",
+      "dateLocal": "٢٤‏/١٢‏/٢٠٢٦",
       "kickoffLocal": "١٧:٠٠",
       "status": "NS",
       "statusLabel": "لم تبدأ",
-      "venue": "Suez Stadium",
+      "venue": "Alexandria Stadium",
       "isLive": false,
       "channelIds": [
         "comp-egy-pl"
       ],
-      "startUtc": "2026-12-23T15:00:00"
+      "startUtc": "2026-12-24T15:00:00"
     },
     {
       "id": "fd:560702",

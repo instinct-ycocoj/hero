@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -50,12 +50,12 @@
   },
   "matches": [
     {
-      "id": "tsdb:2561184",
+      "id": "tsdb:2561187",
       "comp": "egy-pl",
-      "home": "المصري",
-      "away": "الجونة",
-      "start": "2026-12-23T15:00:00",
-      "venue": "Suez Stadium",
+      "home": "الاتحاد السكندري",
+      "away": "زد",
+      "start": "2026-12-24T15:00:00",
+      "venue": "Alexandria Stadium",
       "postponed": false
     },
     {
