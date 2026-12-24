@@ -1,0 +1,40 @@
+name: web manga snapshot
+
+# The web edition cannot call api.mangadex.org from the browser (its CORS policy
+# only answers its own origins), so app/data/manga.json is built here once a day.
+on:
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-manga
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build the snapshot
+        run: node tools/build-web-manga.mjs
+      - name: Commit if it changed
+        run: |
+          set -e
+          git config user.name "hero-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add app/data/manga.json
+          if git diff --staged --quiet; then echo "no change"; exit 0; fi
+          git commit -m "web: refresh the manga snapshot"
+          for i in 1 2 3; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            git fetch origin main
+            git pull --rebase --autostash origin main || true
+          done
+          exit 1
