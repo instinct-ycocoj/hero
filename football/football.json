@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T07:11:27.558Z",
+  "updatedAt": "2026-12-24T13:03:13.908Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
@@ -2833,7 +2833,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://crests.football-data.org/535.png",
+          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "drawn": 6,
