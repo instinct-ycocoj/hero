@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:01:31.434Z",
+  "updatedAt": "2026-12-26T12:54:53.910Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
@@ -1862,17 +1862,28 @@
         },
         {
           "position": 5,
-          "teamName": "Leeds United FC",
-          "teamLogo": "https://crests.football-data.org/341.png",
-          "played": 16,
+          "teamName": "Aston Villa FC",
+          "teamLogo": "https://crests.football-data.org/58.png",
+          "played": 17,
           "won": 7,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 3,
-          "goalsDiff": 10,
-          "points": 27
+          "goalsDiff": 7,
+          "points": 28
         },
         {
           "position": 6,
+          "teamName": "Leeds United FC",
+          "teamLogo": "https://crests.football-data.org/341.png",
+          "played": 17,
+          "won": 7,
+          "drawn": 6,
+          "lost": 4,
+          "goalsDiff": 9,
+          "points": 27
+        },
+        {
+          "position": 7,
           "teamName": "Brentford FC",
           "teamLogo": "https://crests.football-data.org/402.png",
           "played": 16,
@@ -1880,17 +1891,6 @@
           "drawn": 7,
           "lost": 3,
           "goalsDiff": 12,
-          "points": 25
-        },
-        {
-          "position": 7,
-          "teamName": "Aston Villa FC",
-          "teamLogo": "https://crests.football-data.org/58.png",
-          "played": 16,
-          "won": 6,
-          "drawn": 7,
-          "lost": 3,
-          "goalsDiff": 6,
           "points": 25
         },
         {
