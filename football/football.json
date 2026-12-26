@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T01:06:20.473Z",
+  "updatedAt": "2026-12-26T07:01:31.434Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
     {
@@ -155,18 +155,18 @@
       "startUtc": "2026-12-27T14:00:00Z"
     },
     {
-      "id": "tsdb:2561190",
+      "id": "tsdb:2561191",
       "leagueName": "الدوري المصري",
       "leagueLogo": "",
-      "homeName": "الجونة",
+      "homeName": "إنبي",
       "homeLogo": "",
-      "awayName": "غزل المحلة",
+      "awayName": "البنك الأهلي",
       "awayLogo": "",
       "dateLocal": "٢٧‏/١٢‏/٢٠٢٦",
       "kickoffLocal": "١٧:٠٠",
       "status": "NS",
       "statusLabel": "لم تبدأ",
-      "venue": "Khaled Bichara Stadium",
+      "venue": "Petrosport Stadium",
       "isLive": false,
       "channelIds": [
         "comp-egy-pl"
