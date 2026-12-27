@@ -50,24 +50,6 @@
   },
   "matches": [
     {
-      "id": "fd:560706",
-      "comp": "PL",
-      "home": "Coventry City FC",
-      "away": "Chelsea FC",
-      "start": "2026-12-27T14:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "tsdb:2561191",
-      "comp": "egy-pl",
-      "home": "إنبي",
-      "away": "البنك الأهلي",
-      "start": "2026-12-27T15:00:00",
-      "venue": "Petrosport Stadium",
-      "postponed": false
-    },
-    {
       "id": "fd:560703",
       "comp": "PL",
       "home": "Manchester United FC",
@@ -83,6 +65,15 @@
       "away": "Arsenal FC",
       "start": "2026-12-27T19:00:00Z",
       "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "tsdb:2561190",
+      "comp": "egy-pl",
+      "home": "الجونة",
+      "away": "غزل المحلة",
+      "start": "2026-12-28T15:00:00",
+      "venue": "Khaled Bichara Stadium",
       "postponed": false
     },
     {
