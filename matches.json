@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,15 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:560707",
-      "comp": "PL",
-      "home": "Newcastle United FC",
-      "away": "Manchester City FC",
-      "start": "2026-12-26T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "fd:560706",
       "comp": "PL",
@@ -163,6 +154,15 @@
       "home": "Crystal Palace FC",
       "away": "AFC Bournemouth",
       "start": "2026-12-30T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560714",
+      "comp": "PL",
+      "home": "Aston Villa FC",
+      "away": "Liverpool FC",
+      "start": "2026-12-30T20:15:00Z",
       "venue": "",
       "postponed": false
     },

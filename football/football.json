@@ -1,26 +1,7 @@
 {
-  "updatedAt": "2026-12-26T18:50:39.844Z",
+  "updatedAt": "2026-12-27T01:06:28.108Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:560707",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Newcastle United FC",
-      "homeLogo": "",
-      "awayName": "Manchester City FC",
-      "awayLogo": "",
-      "dateLocal": "٢٦‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢٢:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-26T20:00:00Z"
-    },
     {
       "id": "fd:560706",
       "leagueName": "الدوري الإنجليزي",
@@ -248,6 +229,25 @@
         "comp-PL"
       ],
       "startUtc": "2026-12-30T19:30:00Z"
+    },
+    {
+      "id": "fd:560714",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Aston Villa FC",
+      "homeLogo": "",
+      "awayName": "Liverpool FC",
+      "awayLogo": "",
+      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
+      "kickoffLocal": "٢٢:١٥",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2026-12-30T20:15:00Z"
     },
     {
       "id": "fd:558473",
@@ -1829,6 +1829,17 @@
         },
         {
           "position": 2,
+          "teamName": "Manchester City FC",
+          "teamLogo": "https://crests.football-data.org/65.png",
+          "played": 17,
+          "won": 10,
+          "drawn": 4,
+          "lost": 3,
+          "goalsDiff": 12,
+          "points": 34
+        },
+        {
+          "position": 3,
           "teamName": "Brighton & Hove Albion FC",
           "teamLogo": "https://crests.football-data.org/397.png",
           "played": 17,
@@ -1839,26 +1850,15 @@
           "points": 33
         },
         {
-          "position": 3,
+          "position": 4,
           "teamName": "Liverpool FC",
           "teamLogo": "https://crests.football-data.org/64.png",
           "played": 17,
-          "won": 9,
-          "drawn": 5,
+          "won": 8,
+          "drawn": 6,
           "lost": 3,
-          "goalsDiff": 8,
-          "points": 32
-        },
-        {
-          "position": 4,
-          "teamName": "Manchester City FC",
-          "teamLogo": "https://crests.football-data.org/65.png",
-          "played": 16,
-          "won": 9,
-          "drawn": 4,
-          "lost": 3,
-          "goalsDiff": 11,
-          "points": 31
+          "goalsDiff": 7,
+          "points": 30
         },
         {
           "position": 5,
@@ -1895,25 +1895,25 @@
         },
         {
           "position": 8,
-          "teamName": "Newcastle United FC",
-          "teamLogo": "https://crests.football-data.org/67.png",
-          "played": 16,
-          "won": 7,
-          "drawn": 4,
-          "lost": 5,
-          "goalsDiff": 4,
-          "points": 25
-        },
-        {
-          "position": 9,
           "teamName": "Hull City AFC",
           "teamLogo": "https://crests.football-data.org/322.png",
           "played": 17,
           "won": 6,
-          "drawn": 6,
-          "lost": 5,
-          "goalsDiff": 5,
-          "points": 24
+          "drawn": 7,
+          "lost": 4,
+          "goalsDiff": 6,
+          "points": 25
+        },
+        {
+          "position": 9,
+          "teamName": "Newcastle United FC",
+          "teamLogo": "https://crests.football-data.org/67.png",
+          "played": 17,
+          "won": 7,
+          "drawn": 4,
+          "lost": 6,
+          "goalsDiff": 3,
+          "points": 25
         },
         {
           "position": 10,
@@ -2833,7 +2833,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://crests.football-data.org/535.png",
+          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "drawn": 6,
