@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,24 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:560703",
-      "comp": "PL",
-      "home": "Manchester United FC",
-      "away": "Nottingham Forest FC",
-      "start": "2026-12-27T16:30:00Z",
-      "venue": "",
-      "postponed": false
-    },
-    {
-      "id": "fd:560704",
-      "comp": "PL",
-      "home": "Crystal Palace FC",
-      "away": "Arsenal FC",
-      "start": "2026-12-27T19:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "tsdb:2561190",
       "comp": "egy-pl",
@@ -158,11 +140,38 @@
       "postponed": false
     },
     {
+      "id": "fd:560718",
+      "comp": "PL",
+      "home": "Ipswich Town FC",
+      "away": "Chelsea FC",
+      "start": "2026-12-30T20:15:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560724",
+      "comp": "PL",
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "start": "2027-01-01T20:00:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
       "id": "fd:558473",
       "comp": "SA",
       "home": "Cagliari Calcio",
       "away": "Genoa CFC",
       "start": "2027-01-02T11:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560730",
+      "comp": "PL",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Manchester United FC",
+      "start": "2027-01-02T12:30:00Z",
       "venue": "",
       "postponed": false
     },
