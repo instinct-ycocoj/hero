@@ -198,6 +198,20 @@
 
   function hideMessage() { $("#p-msg").hidden = true; }
 
+  // A live source can drop the session a minute or two in, and a player that stops on the first
+  // drop looks broken. So the same source is reopened a few times before the app gives up on it,
+  // and only then does it offer another source or another channel.
+  const RECONNECTS = 3;
+  function reconnect(reason) {
+    if (!player.ch) return;
+    clearTimeout(player.timer);
+    if ((player.retries || 0) >= RECONNECTS) { sourceFailed(); return; }
+    player.retries = (player.retries || 0) + 1;
+    playerMessage("بنعيد الوصل…", "المصدر قطع، بنحاول تاني.");
+    const url = player.alts[player.altAt];
+    setTimeout(() => { if (player.ch) startStream(url); }, 900 * player.retries);
+  }
+
   function watch() {
     clearTimeout(player.timer);
     const v = player.video;
@@ -205,7 +219,7 @@
     v.addEventListener("playing", started, { once: true });
     v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
-      if (v.readyState < 2) sourceFailed();
+      if (v.readyState < 2) reconnect("timeout");
     }, 12000);
   }
 
@@ -235,6 +249,7 @@
     hideMessage();
     playerMessage("بنشغّل القناة…", "ثانية واحدة.");
     stopHls();
+    player.mediaRecovered = false;
     const H = window.Hls;
     const native = v.canPlayType("application/vnd.apple.mpegurl");
     // Safari says it can play HLS and means it, on the iPhone and the Mac alike, so it keeps its
@@ -247,8 +262,13 @@
       player.hls = h;
       h.on(H.Events.ERROR, (_, data) => {
         if (!data || !data.fatal) return;
+        // A decode hiccup is recoverable inside the same stream; anything else means reopening.
+        if (data.type === H.ErrorTypes.MEDIA_ERROR && !player.mediaRecovered) {
+          player.mediaRecovered = true;
+          try { h.recoverMediaError(); return; } catch (e) {}
+        }
         stopHls();
-        sourceFailed();
+        reconnect(data.type || data.details);
       });
       h.attachMedia(v);
       h.on(H.Events.MANIFEST_PARSED, () => {
@@ -271,6 +291,8 @@
   function playChannel(ch, group) {
     if (!ch) return;
     openPlayer();
+    player.retries = 0;
+    player.mediaRecovered = false;
     player.ch = ch;
     player.group = group || null;
     player.alts = [ch.u, ...(ch.a || [])];
@@ -284,6 +306,8 @@
 
   function nextAlt() {
     if (player.altAt + 1 >= player.alts.length) return;
+    player.retries = 0;
+    player.mediaRecovered = false;
     player.altAt++;
     startStream(player.alts[player.altAt]);
   }
@@ -306,6 +330,9 @@
   function closePlayer() {
     const v = player.video;
     stopHls();
+    player.ch = null;
+    player.retries = 0;
+    player.stalls = 0;
     if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
     clearTimeout(player.timer);
     $("#player").hidden = true;
@@ -322,14 +349,17 @@
       else if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
     });
     const v = $("#video");
-    v.addEventListener("error", () => {
-      if (!player.ch) return;
-      playerMessage("القناة واقفة", "المصدر مش شغال دلوقتي. فيه بدايل جاهزة.", [
-        ...(player.altAt + 1 < player.alts.length ? [{ label: "جرّب مصدر تاني", primary: true, run: nextAlt }] : []),
-        { label: "قناة تانية", run: () => nextChannel(1) },
-        { label: "اقفل", run: closePlayer }
-      ]);
-    });
+    v.addEventListener("error", () => { if (player.ch) reconnect("element"); });
+    // A live channel never ends: if the element says it did, the source dropped the session.
+    v.addEventListener("ended", () => { if (player.ch) reconnect("ended"); });
+    // And a stream that stops advancing while it is meant to be playing gets reopened too. The
+    // check only counts while the player is open and the element is not paused by the viewer.
+    setInterval(() => {
+      if (!player.ch || v.paused || v.seeking) { player.stalls = 0; return; }
+      if (v.readyState >= 3) { player.stalls = 0; return; }
+      player.stalls = (player.stalls || 0) + 1;
+      if (player.stalls >= 2) { player.stalls = 0; reconnect("stalled"); }
+    }, 6000);
   }
 
   /* ------------------------------------------------------------------ home */
