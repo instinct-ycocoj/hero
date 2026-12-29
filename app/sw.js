@@ -1,7 +1,7 @@
 /* Hero web edition service worker.
    Shell cached on install, catalogue refreshed in the background, Quran text kept
    once read. Bump VERSION on every deploy so phones pick the new files up. */
-const VERSION = "1";
+const VERSION = "2";
 const CORE = "hero-core-v" + VERSION;
 const DATA = "hero-data-v" + VERSION;
 const QURAN = "hero-quran-v" + VERSION;
@@ -11,6 +11,7 @@ const SHELL = [
   "index.html",
   "app.css",
   "app.js",
+  "vendor/hls.min.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/apple-touch-icon.png"

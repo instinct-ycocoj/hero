@@ -177,24 +177,68 @@
     v.addEventListener("playing", started, { once: true });
     v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
-      if (v.readyState < 2) {
-        playerMessage("القناة مش بتفتح", "المصدر ده مش راضي يشتغل على المتصفح. جرّب مصدر تاني أو قناة تانية.", [
-          ...(player.altAt + 1 < player.alts.length ? [{ label: "جرّب مصدر تاني", primary: true, run: () => nextAlt() }] : []),
-          { label: "قناة تانية", run: () => nextChannel() },
-          { label: "اقفل", run: closePlayer }
-        ]);
-      }
+      if (v.readyState < 2) sourceFailed();
     }, 12000);
+  }
+
+  // The one place that says a source will not play, whichever player was driving it.
+  function sourceFailed() {
+    clearTimeout(player.timer);
+    playerMessage("القناة مش بتفتح", "المصدر ده مش راضي يشتغل على المتصفح. جرّب مصدر تاني أو قناة تانية.", [
+      ...(player.altAt + 1 < player.alts.length ? [{ label: "جرّب مصدر تاني", primary: true, run: () => nextAlt() }] : []),
+      { label: "قناة تانية", run: () => nextChannel() },
+      { label: "اقفل", run: closePlayer }
+    ]);
+  }
+
+  // Two players, one <video>. Safari on the iPhone plays HLS by itself. Chrome and Firefox
+  // on a computer either do not play HLS at all or refuse a source their own decoder will not
+  // take - those get hls.js, which pulls the playlist and feeds the segments to the same
+  // element. The player is chosen per browser instead of assumed.
+  function stopHls() {
+    if (player.hls) {
+      try { player.hls.destroy(); } catch (e) {}
+      player.hls = null;
+    }
   }
 
   function startStream(url) {
     const v = player.video;
     hideMessage();
     playerMessage("بنشغّل القناة…", "ثانية واحدة.");
-    v.src = url;
-    v.load();
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
+    stopHls();
+    const H = window.Hls;
+    const native = v.canPlayType("application/vnd.apple.mpegurl");
+    // Safari says it can play HLS and means it, on the iPhone and the Mac alike, so it keeps its
+    // own player. Everywhere else the browser's answer to canPlayType is not a promise - Chrome
+    // answers "maybe" and then refuses a playlist its decoder will not take - so hls.js drives
+    // the element wherever it is supported.
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent));
+    const useHls = !!(H && H.isSupported() && !apple);
+    if (useHls) {
+      const h = new H({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+      player.hls = h;
+      h.on(H.Events.ERROR, (_, data) => {
+        if (!data || !data.fatal) return;
+        stopHls();
+        sourceFailed();
+      });
+      h.attachMedia(v);
+      h.on(H.Events.MANIFEST_PARSED, () => {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      });
+      h.loadSource(url);
+    } else if (native) {
+      v.src = url;
+      v.load();
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    } else {
+      sourceFailed();
+      return;
+    }
     watch();
   }
 
@@ -235,6 +279,7 @@
 
   function closePlayer() {
     const v = player.video;
+    stopHls();
     if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
     clearTimeout(player.timer);
     $("#player").hidden = true;
