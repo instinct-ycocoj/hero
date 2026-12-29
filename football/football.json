@@ -1,64 +1,7 @@
 {
-  "updatedAt": "2026-12-29T07:26:22.129Z",
+  "updatedAt": "2026-12-29T19:55:51.178Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "tsdb:2561196",
-      "leagueName": "الدوري المصري",
-      "leagueLogo": "",
-      "homeName": "وادي دجلة",
-      "homeLogo": "",
-      "awayName": "بترول أسيوط",
-      "awayLogo": "",
-      "dateLocal": "٢٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "١٧:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "Petrosport Stadium",
-      "isLive": false,
-      "channelIds": [
-        "comp-egy-pl"
-      ],
-      "startUtc": "2026-12-29T15:00:00"
-    },
-    {
-      "id": "fd:560716",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Hull City AFC",
-      "homeLogo": "",
-      "awayName": "Leeds United FC",
-      "awayLogo": "",
-      "dateLocal": "٢٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-29T19:30:00Z"
-    },
-    {
-      "id": "fd:560719",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Tottenham Hotspur FC",
-      "homeLogo": "",
-      "awayName": "Brighton & Hove Albion FC",
-      "awayLogo": "",
-      "dateLocal": "٢٩‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-29T19:30:00Z"
-    },
     {
       "id": "fd:560720",
       "leagueName": "الدوري الإنجليزي",
@@ -324,6 +267,44 @@
         "comp-SA"
       ],
       "startUtc": "2027-01-02T14:00:00Z"
+    },
+    {
+      "id": "fd:560723",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Brentford FC",
+      "homeLogo": "",
+      "awayName": "Crystal Palace FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-02T15:00:00Z"
+    },
+    {
+      "id": "fd:560725",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Arsenal FC",
+      "homeLogo": "",
+      "awayName": "Ipswich Town FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-02T15:00:00Z"
     },
     {
       "id": "fd:564800",
@@ -780,6 +761,25 @@
         "comp-PD"
       ],
       "startUtc": "2027-01-03T20:00:00Z"
+    },
+    {
+      "id": "tsdb:2561200",
+      "leagueName": "الدوري المصري",
+      "leagueLogo": "",
+      "homeName": "بيراميدز",
+      "homeLogo": "",
+      "awayName": "المقاولون العرب",
+      "awayLogo": "",
+      "dateLocal": "٠٤‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "30 June Stadium",
+      "isLive": false,
+      "channelIds": [
+        "comp-egy-pl"
+      ],
+      "startUtc": "2027-01-04T15:00:00"
     },
     {
       "id": "fd:564803",
@@ -1413,404 +1413,7 @@
     {
       "name": "دوري أبطال أوروبا",
       "logo": "",
-      "rows": [
-        {
-          "position": 1,
-          "teamName": "Real Madrid CF",
-          "teamLogo": "https://crests.football-data.org/86.png",
-          "played": 6,
-          "won": 6,
-          "drawn": 0,
-          "lost": 0,
-          "goalsDiff": 12,
-          "points": 18
-        },
-        {
-          "position": 2,
-          "teamName": "FC Barcelona",
-          "teamLogo": "https://crests.football-data.org/81.png",
-          "played": 6,
-          "won": 5,
-          "drawn": 0,
-          "lost": 1,
-          "goalsDiff": 12,
-          "points": 15
-        },
-        {
-          "position": 3,
-          "teamName": "Paris Saint-Germain FC",
-          "teamLogo": "https://crests.football-data.org/524.png",
-          "played": 6,
-          "won": 4,
-          "drawn": 2,
-          "lost": 0,
-          "goalsDiff": 15,
-          "points": 14
-        },
-        {
-          "position": 4,
-          "teamName": "Como 1907",
-          "teamLogo": "https://crests.football-data.org/7397.png",
-          "played": 6,
-          "won": 4,
-          "drawn": 1,
-          "lost": 1,
-          "goalsDiff": 14,
-          "points": 13
-        },
-        {
-          "position": 5,
-          "teamName": "Real Betis Balompié",
-          "teamLogo": "https://crests.football-data.org/90.png",
-          "played": 6,
-          "won": 4,
-          "drawn": 1,
-          "lost": 1,
-          "goalsDiff": 4,
-          "points": 13
-        },
-        {
-          "position": 6,
-          "teamName": "Borussia Dortmund",
-          "teamLogo": "https://crests.football-data.org/4.png",
-          "played": 6,
-          "won": 4,
-          "drawn": 1,
-          "lost": 1,
-          "goalsDiff": 3,
-          "points": 13
-        },
-        {
-          "position": 7,
-          "teamName": "Liverpool FC",
-          "teamLogo": "https://crests.football-data.org/64.png",
-          "played": 6,
-          "won": 4,
-          "drawn": 0,
-          "lost": 2,
-          "goalsDiff": 6,
-          "points": 12
-        },
-        {
-          "position": 8,
-          "teamName": "Sporting Clube de Portugal",
-          "teamLogo": "https://crests.football-data.org/498.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 2,
-          "lost": 1,
-          "goalsDiff": 4,
-          "points": 11
-        },
-        {
-          "position": 9,
-          "teamName": "Arsenal FC",
-          "teamLogo": "https://crests.football-data.org/57.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 2,
-          "lost": 1,
-          "goalsDiff": 3,
-          "points": 11
-        },
-        {
-          "position": 10,
-          "teamName": "Aston Villa FC",
-          "teamLogo": "https://crests.football-data.org/58.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 1,
-          "lost": 2,
-          "goalsDiff": 5,
-          "points": 10
-        },
-        {
-          "position": 11,
-          "teamName": "Manchester City FC",
-          "teamLogo": "https://crests.football-data.org/65.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 1,
-          "lost": 2,
-          "goalsDiff": 4,
-          "points": 10
-        },
-        {
-          "position": 12,
-          "teamName": "Galatasaray SK",
-          "teamLogo": "https://crests.football-data.org/610.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 1,
-          "lost": 2,
-          "goalsDiff": 0,
-          "points": 10
-        },
-        {
-          "position": 13,
-          "teamName": "FC Internazionale Milano",
-          "teamLogo": "https://crests.football-data.org/108.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 0,
-          "lost": 3,
-          "goalsDiff": 3,
-          "points": 9
-        },
-        {
-          "position": 14,
-          "teamName": "FC Porto",
-          "teamLogo": "https://crests.football-data.org/503.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 0,
-          "lost": 3,
-          "goalsDiff": 1,
-          "points": 9
-        },
-        {
-          "position": 15,
-          "teamName": "Club Brugge KV",
-          "teamLogo": "https://crests.football-data.org/851.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 0,
-          "lost": 3,
-          "goalsDiff": 0,
-          "points": 9
-        },
-        {
-          "position": 16,
-          "teamName": "Villarreal CF",
-          "teamLogo": "https://crests.football-data.org/94.png",
-          "played": 6,
-          "won": 3,
-          "drawn": 0,
-          "lost": 3,
-          "goalsDiff": -3,
-          "points": 9
-        },
-        {
-          "position": 17,
-          "teamName": "Fenerbahçe SK",
-          "teamLogo": "https://crests.football-data.org/613.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 3,
-          "lost": 1,
-          "goalsDiff": -4,
-          "points": 9
-        },
-        {
-          "position": 18,
-          "teamName": "FC Bayern München",
-          "teamLogo": "https://crests.football-data.org/5.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 2,
-          "lost": 2,
-          "goalsDiff": 4,
-          "points": 8
-        },
-        {
-          "position": 19,
-          "teamName": "Club Atlético de Madrid",
-          "teamLogo": "https://crests.football-data.org/78.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 2,
-          "lost": 2,
-          "goalsDiff": 1,
-          "points": 8
-        },
-        {
-          "position": 20,
-          "teamName": "Manchester United FC",
-          "teamLogo": "https://crests.football-data.org/66.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 2,
-          "lost": 2,
-          "goalsDiff": 0,
-          "points": 8
-        },
-        {
-          "position": 21,
-          "teamName": "FK Shakhtar Donetsk",
-          "teamLogo": "https://crests.football-data.org/1887.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": 2,
-          "points": 7
-        },
-        {
-          "position": 22,
-          "teamName": "LASK Linz",
-          "teamLogo": "https://crests.football-data.org/2016.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": 0,
-          "points": 7
-        },
-        {
-          "position": 23,
-          "teamName": "VfB Stuttgart",
-          "teamLogo": "https://crests.football-data.org/10.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": 0,
-          "points": 7
-        },
-        {
-          "position": 24,
-          "teamName": "Viking FK",
-          "teamLogo": "https://crests.football-data.org/5720.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": -2,
-          "points": 7
-        },
-        {
-          "position": 25,
-          "teamName": "SSC Napoli",
-          "teamLogo": "https://crests.football-data.org/113.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": -4,
-          "points": 7
-        },
-        {
-          "position": 26,
-          "teamName": "RB Leipzig",
-          "teamLogo": "https://crests.football-data.org/721.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": -4,
-          "points": 7
-        },
-        {
-          "position": 27,
-          "teamName": "Lille OSC",
-          "teamLogo": "https://crests.football-data.org/521.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": -4,
-          "points": 7
-        },
-        {
-          "position": 28,
-          "teamName": "FK Bodø/Glimt",
-          "teamLogo": "https://crests.football-data.org/5721.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 1,
-          "lost": 3,
-          "goalsDiff": -8,
-          "points": 7
-        },
-        {
-          "position": 29,
-          "teamName": "AS Roma",
-          "teamLogo": "https://crests.football-data.org/100.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 3,
-          "lost": 2,
-          "goalsDiff": 2,
-          "points": 6
-        },
-        {
-          "position": 30,
-          "teamName": "Racing Club de Lens",
-          "teamLogo": "https://crests.football-data.org/546.png",
-          "played": 6,
-          "won": 2,
-          "drawn": 0,
-          "lost": 4,
-          "goalsDiff": -10,
-          "points": 6
-        },
-        {
-          "position": 31,
-          "teamName": "PSV",
-          "teamLogo": "https://crests.football-data.org/674.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 2,
-          "lost": 3,
-          "goalsDiff": -5,
-          "points": 5
-        },
-        {
-          "position": 32,
-          "teamName": "SK Slavia Praha",
-          "teamLogo": "https://crests.football-data.org/930.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 1,
-          "lost": 4,
-          "goalsDiff": -3,
-          "points": 4
-        },
-        {
-          "position": 33,
-          "teamName": "PAE AEK",
-          "teamLogo": "https://crests.football-data.org/1899.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 1,
-          "lost": 4,
-          "goalsDiff": -7,
-          "points": 4
-        },
-        {
-          "position": 34,
-          "teamName": "Feyenoord Rotterdam",
-          "teamLogo": "https://crests.football-data.org/675.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 0,
-          "lost": 5,
-          "goalsDiff": -9,
-          "points": 3
-        },
-        {
-          "position": 35,
-          "teamName": "Sabah FK",
-          "teamLogo": "https://crests.football-data.org/10233.png",
-          "played": 6,
-          "won": 1,
-          "drawn": 0,
-          "lost": 5,
-          "goalsDiff": -11,
-          "points": 3
-        },
-        {
-          "position": 36,
-          "teamName": "ŠK Slovan Bratislava",
-          "teamLogo": "https://crests.football-data.org/7509.png",
-          "played": 6,
-          "won": 0,
-          "drawn": 0,
-          "lost": 6,
-          "goalsDiff": -21,
-          "points": 0
-        }
-      ]
+      "rows": []
     },
     {
       "name": "الدوري الإنجليزي",
@@ -1842,15 +1445,26 @@
           "position": 3,
           "teamName": "Brighton & Hove Albion FC",
           "teamLogo": "https://crests.football-data.org/397.png",
-          "played": 17,
+          "played": 18,
           "won": 10,
           "drawn": 3,
-          "lost": 4,
-          "goalsDiff": 25,
+          "lost": 5,
+          "goalsDiff": 24,
           "points": 33
         },
         {
           "position": 4,
+          "teamName": "Leeds United FC",
+          "teamLogo": "https://crests.football-data.org/341.png",
+          "played": 18,
+          "won": 8,
+          "drawn": 6,
+          "lost": 4,
+          "goalsDiff": 9,
+          "points": 30
+        },
+        {
+          "position": 5,
           "teamName": "Liverpool FC",
           "teamLogo": "https://crests.football-data.org/64.png",
           "played": 17,
@@ -1861,7 +1475,7 @@
           "points": 30
         },
         {
-          "position": 5,
+          "position": 6,
           "teamName": "Aston Villa FC",
           "teamLogo": "https://crests.football-data.org/58.png",
           "played": 17,
@@ -1870,17 +1484,6 @@
           "lost": 3,
           "goalsDiff": 8,
           "points": 28
-        },
-        {
-          "position": 6,
-          "teamName": "Leeds United FC",
-          "teamLogo": "https://crests.football-data.org/341.png",
-          "played": 17,
-          "won": 7,
-          "drawn": 6,
-          "lost": 4,
-          "goalsDiff": 8,
-          "points": 27
         },
         {
           "position": 7,
@@ -1906,17 +1509,28 @@
         },
         {
           "position": 9,
-          "teamName": "Hull City AFC",
-          "teamLogo": "https://crests.football-data.org/322.png",
-          "played": 17,
-          "won": 6,
-          "drawn": 7,
-          "lost": 4,
-          "goalsDiff": 6,
-          "points": 25
+          "teamName": "Tottenham Hotspur FC",
+          "teamLogo": "https://crests.football-data.org/73.png",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goalsDiff": 2,
+          "points": 26
         },
         {
           "position": 10,
+          "teamName": "Hull City AFC",
+          "teamLogo": "https://crests.football-data.org/322.png",
+          "played": 18,
+          "won": 6,
+          "drawn": 7,
+          "lost": 5,
+          "goalsDiff": 5,
+          "points": 25
+        },
+        {
+          "position": 11,
           "teamName": "Newcastle United FC",
           "teamLogo": "https://crests.football-data.org/67.png",
           "played": 17,
@@ -1925,17 +1539,6 @@
           "lost": 6,
           "goalsDiff": 3,
           "points": 25
-        },
-        {
-          "position": 11,
-          "teamName": "Tottenham Hotspur FC",
-          "teamLogo": "https://crests.football-data.org/73.png",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goalsDiff": 1,
-          "points": 23
         },
         {
           "position": 12,
@@ -2691,6 +2294,210 @@
           "lost": 10,
           "goalsDiff": -17,
           "points": 6
+        }
+      ]
+    },
+    {
+      "name": "الدوري الفرنسي",
+      "logo": "",
+      "rows": [
+        {
+          "position": 1,
+          "teamName": "Paris Saint-Germain FC",
+          "teamLogo": "https://crests.football-data.org/524.png",
+          "played": 14,
+          "won": 11,
+          "drawn": 2,
+          "lost": 1,
+          "goalsDiff": 19,
+          "points": 35
+        },
+        {
+          "position": 2,
+          "teamName": "Olympique de Marseille",
+          "teamLogo": "https://crests.football-data.org/516.png",
+          "played": 14,
+          "won": 9,
+          "drawn": 0,
+          "lost": 5,
+          "goalsDiff": 11,
+          "points": 27
+        },
+        {
+          "position": 3,
+          "teamName": "Paris FC",
+          "teamLogo": "https://crests.football-data.org/1045.png",
+          "played": 14,
+          "won": 7,
+          "drawn": 3,
+          "lost": 4,
+          "goalsDiff": 8,
+          "points": 24
+        },
+        {
+          "position": 4,
+          "teamName": "Olympique Lyonnais",
+          "teamLogo": "https://crests.football-data.org/523.png",
+          "played": 14,
+          "won": 7,
+          "drawn": 2,
+          "lost": 5,
+          "goalsDiff": 5,
+          "points": 23
+        },
+        {
+          "position": 5,
+          "teamName": "AS Monaco FC",
+          "teamLogo": "https://crests.football-data.org/548.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 5,
+          "lost": 3,
+          "goalsDiff": 3,
+          "points": 23
+        },
+        {
+          "position": 6,
+          "teamName": "Stade Rennais FC 1901",
+          "teamLogo": "https://crests.football-data.org/529.png",
+          "played": 14,
+          "won": 7,
+          "drawn": 2,
+          "lost": 5,
+          "goalsDiff": 2,
+          "points": 23
+        },
+        {
+          "position": 7,
+          "teamName": "Lille OSC",
+          "teamLogo": "https://crests.football-data.org/521.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 4,
+          "lost": 4,
+          "goalsDiff": 3,
+          "points": 22
+        },
+        {
+          "position": 8,
+          "teamName": "FC Lorient",
+          "teamLogo": "https://crests.football-data.org/525.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 4,
+          "lost": 4,
+          "goalsDiff": 3,
+          "points": 22
+        },
+        {
+          "position": 9,
+          "teamName": "Stade Brestois 29",
+          "teamLogo": "https://crests.football-data.org/512.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 3,
+          "lost": 5,
+          "goalsDiff": 6,
+          "points": 21
+        },
+        {
+          "position": 10,
+          "teamName": "Racing Club de Lens",
+          "teamLogo": "https://crests.football-data.org/546.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "goalsDiff": 5,
+          "points": 20
+        },
+        {
+          "position": 11,
+          "teamName": "OGC Nice",
+          "teamLogo": "https://crests.football-data.org/522.png",
+          "played": 14,
+          "won": 6,
+          "drawn": 2,
+          "lost": 6,
+          "goalsDiff": 3,
+          "points": 20
+        },
+        {
+          "position": 12,
+          "teamName": "Toulouse FC",
+          "teamLogo": "https://crests.football-data.org/511.png",
+          "played": 14,
+          "won": 4,
+          "drawn": 6,
+          "lost": 4,
+          "goalsDiff": 0,
+          "points": 18
+        },
+        {
+          "position": 13,
+          "teamName": "Le Mans FC",
+          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+          "played": 14,
+          "won": 3,
+          "drawn": 6,
+          "lost": 5,
+          "goalsDiff": -7,
+          "points": 15
+        },
+        {
+          "position": 14,
+          "teamName": "ES Troyes AC",
+          "teamLogo": "https://crests.football-data.org/531.png",
+          "played": 14,
+          "won": 4,
+          "drawn": 2,
+          "lost": 8,
+          "goalsDiff": -11,
+          "points": 14
+        },
+        {
+          "position": 15,
+          "teamName": "RC Strasbourg Alsace",
+          "teamLogo": "https://crests.football-data.org/576.png",
+          "played": 14,
+          "won": 4,
+          "drawn": 1,
+          "lost": 9,
+          "goalsDiff": -6,
+          "points": 13
+        },
+        {
+          "position": 16,
+          "teamName": "AJ Auxerre",
+          "teamLogo": "https://crests.football-data.org/519.png",
+          "played": 14,
+          "won": 3,
+          "drawn": 4,
+          "lost": 7,
+          "goalsDiff": -13,
+          "points": 13
+        },
+        {
+          "position": 17,
+          "teamName": "Angers SCO",
+          "teamLogo": "https://crests.football-data.org/532.png",
+          "played": 14,
+          "won": 3,
+          "drawn": 2,
+          "lost": 9,
+          "goalsDiff": -17,
+          "points": 11
+        },
+        {
+          "position": 18,
+          "teamName": "Le Havre AC",
+          "teamLogo": "https://crests.football-data.org/533.png",
+          "played": 14,
+          "won": 2,
+          "drawn": 2,
+          "lost": 10,
+          "goalsDiff": -14,
+          "points": 8
         }
       ]
     }
