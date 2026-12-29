@@ -79,6 +79,11 @@
     return img;
   }
 
+  // Safari plays HLS itself and does not need CORS to do it; every other browser here reads
+  // playlists over fetch and therefore needs the source to allow it.
+  const APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent));
+
   const tvGlyph = () => {
     const box = h("div", { class: "glyph" });
     box.append(icon("M21 6h-7.6l3.3-3.3-1.4-1.4L11 5.6 6.7 1.3 5.3 2.7 8.6 6H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zm-1 12H4V8h16z", 22));
@@ -88,6 +93,29 @@
   /* ------------------------------------------------------------------ data */
 
   const data = { channels: null, quran: null, kids: null, manga: null };
+
+  // What the stream probe knows about each channel. Absent means nothing known, and a channel
+  // with nothing known is shown plainly: the app never invents a warning.
+  let webSupport = null;
+  async function loadWebSupport() {
+    if (webSupport) return webSupport;
+    try {
+      const res = await fetch("data/web-support.json", { cache: "default" });
+      const j = await res.json();
+      webSupport = { dead: new Set(j.dead || []), nocors: new Set(j.nocors || []) };
+    } catch (e) { webSupport = { dead: new Set(), nocors: new Set() }; }
+    return webSupport;
+  }
+
+  // The line under a channel that cannot play here. A dead source is dead for everyone; a source
+  // that only withholds CORS still plays in Safari, so the line appears only where it is true
+  // instead of telling an iPhone user that a working channel is broken.
+  function webNote(ch) {
+    if (!webSupport) return "";
+    if (webSupport.dead.has(ch.u)) return "المصدر مش شغال دلوقتي";
+    if (webSupport.nocors.has(ch.u) && !APPLE) return "المصدر مش بيدعم المتصفح ده — افتحه في التطبيق";
+    return "";
+  }
 
   async function load(name) {
     if (data[name]) return data[name];
@@ -213,9 +241,7 @@
     // own player. Everywhere else the browser's answer to canPlayType is not a promise - Chrome
     // answers "maybe" and then refuses a playlist its decoder will not take - so hls.js drives
     // the element wherever it is supported.
-    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-      (/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent));
-    const useHls = !!(H && H.isSupported() && !apple);
+    const useHls = !!(H && H.isSupported() && !APPLE);
     if (useHls) {
       const h = new H({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
       player.hls = h;
@@ -374,6 +400,7 @@
     const d = await load("channels").catch(() => null);
     if (!d) { $("#ch-list").append(h("p", { class: "empty", text: "مش قادرين نحمّل القنوات." })); return; }
     $("#ch-count").textContent = AR(d.counts.channels) + " قناة شغالة";
+    await loadWebSupport();
 
     const chips = $("#ch-chips");
     if (!chips.dataset.ready) {
@@ -400,7 +427,10 @@
     for (const ch of items.slice(0, 400)) {
       frag.append(h("button", { class: "crow", onclick: () => playChannel(ch, chGroup) },
         logoEl(ch.l, ch.n),
-        h("div", { class: "meta" }, h("b", { text: ch.n }), h("span", { text: ch.a && ch.a.length ? "مصادر بديلة: " + AR(ch.a.length) : "مصدر واحد" })),
+        h("div", { class: "meta" },
+          h("b", { text: ch.n }),
+          h("span", { text: ch.a && ch.a.length ? "مصادر بديلة: " + AR(ch.a.length) : "مصدر واحد" }),
+          webNote(ch) ? h("span", { class: "warn", text: webNote(ch) }) : ""),
         h("div", { class: "play" }, icon("M8 5v14l11-7z", 13))));
     }
     list.append(frag);
