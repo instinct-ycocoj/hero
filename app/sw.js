@@ -1,7 +1,7 @@
 /* Hero web edition service worker.
    Shell cached on install, catalogue refreshed in the background, Quran text kept
    once read. Bump VERSION on every deploy so phones pick the new files up. */
-const VERSION = "5";
+const VERSION = "6";
 const CORE = "hero-core-v" + VERSION;
 const DATA = "hero-data-v" + VERSION;
 const QURAN = "hero-quran-v" + VERSION;

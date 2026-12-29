@@ -102,8 +102,8 @@
     try {
       const res = await fetch("data/web-support.json", { cache: "default" });
       const j = await res.json();
-      webSupport = { dead: new Set(j.dead || []) };
-    } catch (e) { webSupport = { dead: new Set(), nocors: new Set() }; }
+      webSupport = { dead: new Set(j.dead || []), proxy: new Set(j.proxy || []) };
+    } catch (e) { webSupport = { dead: new Set(), proxy: new Set() }; }
     return webSupport;
   }
 
@@ -111,6 +111,14 @@
   // answers 403 or not at all from a probe machine is often geo-blocked rather than broken, and a
   // source that withholds CORS still plays in Safari, so neither is called broken here. A wrong
   // warning on a working channel is worse than no warning.
+  // The HLS worker: it fetches the playlist and the segments for the channels whose own server
+  // will not talk to a browser, and rewrites the playlist so the player keeps coming back to it.
+  const PROXY = "https://hero-hls.hosneyface.workers.dev";
+  const viaProxy = (u) => PROXY + "/v1/hls?u=" + encodeURIComponent(u);
+  function needsProxy(u) {
+    return !!(webSupport && webSupport.proxy && webSupport.proxy.has(u));
+  }
+
   function webNote(ch) {
     if (!webSupport) return "";
     if (webSupport.dead.has(ch.u)) return "المصدر مش شغال";
@@ -295,7 +303,8 @@
     player.mediaRecovered = false;
     player.ch = ch;
     player.group = group || null;
-    player.alts = [ch.u, ...(ch.a || [])];
+    const direct = [ch.u, ...(ch.a || [])];
+    player.alts = needsProxy(ch.u) ? [viaProxy(ch.u), ...direct] : direct;
     player.altAt = 0;
     $("#p-title").textContent = ch.n;
     $("#p-alt").hidden = player.alts.length < 2;
