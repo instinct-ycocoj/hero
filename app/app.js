@@ -102,18 +102,18 @@
     try {
       const res = await fetch("data/web-support.json", { cache: "default" });
       const j = await res.json();
-      webSupport = { dead: new Set(j.dead || []), nocors: new Set(j.nocors || []) };
+      webSupport = { dead: new Set(j.dead || []) };
     } catch (e) { webSupport = { dead: new Set(), nocors: new Set() }; }
     return webSupport;
   }
 
-  // The line under a channel that cannot play here. A dead source is dead for everyone; a source
-  // that only withholds CORS still plays in Safari, so the line appears only where it is true
-  // instead of telling an iPhone user that a working channel is broken.
+  // The line under a channel whose own server says the stream is gone. Only that: a source that
+  // answers 403 or not at all from a probe machine is often geo-blocked rather than broken, and a
+  // source that withholds CORS still plays in Safari, so neither is called broken here. A wrong
+  // warning on a working channel is worse than no warning.
   function webNote(ch) {
     if (!webSupport) return "";
-    if (webSupport.dead.has(ch.u)) return "المصدر مش شغال دلوقتي";
-    if (webSupport.nocors.has(ch.u) && !APPLE) return "المصدر مش بيدعم المتصفح ده — افتحه في التطبيق";
+    if (webSupport.dead.has(ch.u)) return "المصدر مش شغال";
     return "";
   }
 
