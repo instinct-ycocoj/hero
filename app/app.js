@@ -105,9 +105,9 @@
       const res = await fetch("data/web-support.json", { cache: "no-cache" });
       if (!res.ok) throw new Error("web-support " + res.status);
       const j = await res.json();
-      webSupport = { dead: new Set(j.dead || []), proxy: new Set(j.proxy || []) };
+      webSupport = { dead: new Set(j.dead || []), proxy: new Set(j.proxy || []), nosource: new Set(j.nosource || []) };
     } catch (e) {
-      return { dead: new Set(), proxy: new Set() };
+      return { dead: new Set(), proxy: new Set(), nosource: new Set() };
     }
     return webSupport;
   }
@@ -126,6 +126,7 @@
 
   function webNote(ch) {
     if (!webSupport) return "";
+    if (webSupport.nosource && webSupport.nosource.has(ch.u)) return "محتاجة مصدر";
     if (webSupport.dead.has(ch.u)) return "المصدر مش شغال";
     return "";
   }
