@@ -228,7 +228,7 @@
     v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
       if (v.readyState < 2) reconnect("timeout");
-    }, 12000);
+    }, 22000);
   }
 
   // The one place that says a source will not play, whichever player was driving it.
@@ -296,8 +296,11 @@
     watch();
   }
 
-  function playChannel(ch, group) {
+  async function playChannel(ch, group) {
     if (!ch) return;
+    // The proxy list decides whether a channel needs the HLS worker, so it has to be loaded
+    // before the first source is picked - not only when the channels tab happens to open first.
+    await loadWebSupport();
     openPlayer();
     player.retries = 0;
     player.mediaRecovered = false;
