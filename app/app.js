@@ -97,13 +97,18 @@
   // What the stream probe knows about each channel. Absent means nothing known, and a channel
   // with nothing known is shown plainly: the app never invents a warning.
   let webSupport = null;
+  // A failed load must not stick: an empty list here means every channel is played straight from
+  // its own server, which fails for the ones that need the worker. Keep retrying until it lands.
   async function loadWebSupport() {
     if (webSupport) return webSupport;
     try {
       const res = await fetch("data/web-support.json", { cache: "default" });
+      if (!res.ok) throw new Error("web-support " + res.status);
       const j = await res.json();
       webSupport = { dead: new Set(j.dead || []), proxy: new Set(j.proxy || []) };
-    } catch (e) { webSupport = { dead: new Set(), proxy: new Set() }; }
+    } catch (e) {
+      return { dead: new Set(), proxy: new Set() };
+    }
     return webSupport;
   }
 
