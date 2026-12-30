@@ -131,6 +131,20 @@
     return "";
   }
 
+  // The user builds leave out movie, music and Christian religious channels. The lists stay
+  // whole in the repository so the owner build can still reach every channel; the page drops the
+  // hidden ones as it loads them.
+  let hiddenSet = null;
+  async function loadHidden() {
+    if (hiddenSet) return hiddenSet;
+    try {
+      const res = await fetch("data/hidden.json", { cache: "no-cache" });
+      const j = await res.json();
+      hiddenSet = new Set([...(j.movies || []), ...(j.music || []), ...(j.christian || [])]);
+    } catch (e) { hiddenSet = new Set(); }
+    return hiddenSet;
+  }
+
   async function load(name) {
     if (data[name]) return data[name];
     const res = await fetch("data/" + name + ".json", { cache: "no-cache" });
@@ -416,6 +430,7 @@
     if (box.dataset.ready) return;
     box.innerHTML = '<div class="skel" style="margin-top:18px"></div><div class="skel" style="margin-top:12px"></div>';
     try {
+      await loadHidden();
       const d = await load("channels");
       box.textContent = "";
       box.dataset.ready = "1";
@@ -435,8 +450,9 @@
         const g = d.groups.find((x) => x.id === id);
         if (!g || !g.items.length) continue;
         const row = h("div", { class: "row" });
-        for (const idx of g.items.slice(0, 18)) {
-          const ch = d.channels[idx];
+        const shown = g.items.map((i) => d.channels[i]).filter((c) => c && !(hiddenSet && hiddenSet.has(c.u)));
+        if (!shown.length) continue;
+        for (const ch of shown.slice(0, 18)) {
           row.append(h("button", { class: "tile", onclick: () => playChannel(ch, id) },
             logoEl(ch.l, ch.n), h("div", { class: "name", text: ch.n })));
         }
@@ -492,7 +508,8 @@
         chCache[g.id] = (await res.json()).items || [];
       } catch (e) { chCache[g.id] = []; }
     }
-    chItems = chCache[g.id];
+    const hidden = await loadHidden();
+    chItems = chCache[g.id].filter((c) => !hidden.has(c.u));
   }
 
   function selectGroup(id) {
