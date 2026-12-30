@@ -329,11 +329,8 @@
     if (next) playChannel(next, player.group);
   }
 
-  function currentGroupList(groupId) {
-    const d = data.channels;
-    if (!d) return [];
-    const g = d.groups.find((x) => x.id === (groupId || "عربي")) || d.groups[d.groups.length - 1];
-    return g ? g.items.map((i) => d.channels[i]) : [];
+  function currentGroupList() {
+    return chItems;
   }
 
   function closePlayer() {
@@ -427,39 +424,73 @@
 
   /* ------------------------------------------------------------------ channels */
 
-  let chGroup = "عربي";
+  // The channels come from the same iptv-org lists the app ships, in the same order and under the
+  // same names. One file per list: the page reads the small index first, then the list the viewer
+  // opens, so a phone never parses sixty playlists to show a screen.
+  let chGroup = "";
   let chQuery = "";
+  let chIndex = null;
+  const chCache = {};
+  let chItems = [];
+
+  async function loadListIndex() {
+    if (chIndex) return chIndex;
+    try {
+      const res = await fetch("data/lists.json", { cache: "default" });
+      chIndex = await res.json();
+    } catch (e) { chIndex = { lists: [] }; }
+    return chIndex;
+  }
+
+  async function openList(id) {
+    const idx = await loadListIndex();
+    const g = idx.lists.find((x) => x.id === id) || idx.lists[0];
+    if (!g) { chItems = []; return; }
+    chGroup = g.id;
+    if (!chCache[g.id]) {
+      try {
+        const res = await fetch("data/l/" + g.id + ".json", { cache: "default" });
+        chCache[g.id] = (await res.json()).items || [];
+      } catch (e) { chCache[g.id] = []; }
+    }
+    chItems = chCache[g.id];
+  }
 
   function selectGroup(id) {
-    chGroup = id;
-    renderChannels();
+    openList(id).then(() => {
+      $$("#ch-chips button").forEach((b) => b.classList.toggle("on", b.dataset.g === chGroup));
+      paintChannels();
+    });
   }
 
   async function renderChannels() {
-    const d = await load("channels").catch(() => null);
-    if (!d) { $("#ch-list").append(h("p", { class: "empty", text: "مش قادرين نحمّل القنوات." })); return; }
-    $("#ch-count").textContent = AR(d.counts.channels) + " قناة شغالة";
+    const idx = await loadListIndex();
+    if (!idx.lists.length) { $("#ch-list").append(h("p", { class: "empty", text: "مش قادرين نحمّل القنوات." })); return; }
+    const total = idx.lists.reduce((a, b) => a + b.count, 0);
+    $("#ch-count").textContent = AR(total) + " قناة";
     await loadWebSupport();
 
     const chips = $("#ch-chips");
     if (!chips.dataset.ready) {
       chips.dataset.ready = "1";
-      for (const g of d.groups) {
-        chips.append(h("button", { text: g.name + " (" + AR(g.items.length) + ")", "data-g": g.id, onclick: (e) => { chGroup = g.id; renderChannels(); } }));
+      for (const g of idx.lists) {
+        chips.append(h("button", {
+          text: g.name.replace(" (iptv-org)", "") + " (" + AR(g.count) + ")",
+          "data-g": g.id,
+          onclick: () => selectGroup(g.id)
+        }));
       }
-      $("#ch-search").addEventListener("input", (e) => { chQuery = e.target.value; paintChannels(d); });
+      $("#ch-search").addEventListener("input", (e) => { chQuery = e.target.value; paintChannels(); });
     }
+    if (!chGroup) await openList(idx.lists[0].id); else await openList(chGroup);
     $$("#ch-chips button").forEach((b) => b.classList.toggle("on", b.dataset.g === chGroup));
-    paintChannels(d);
+    paintChannels();
   }
 
-  function paintChannels(d) {
+  function paintChannels() {
     const list = $("#ch-list");
-    const g = d.groups.find((x) => x.id === chGroup) || d.groups[d.groups.length - 1];
     const q = norm(chQuery);
-    const items = (g ? g.items : [])
-      .map((i) => d.channels[i])
-      .filter((c) => !q || norm(c.n).includes(q));
+    const items = chItems.filter((c) => !q || norm(c.n).includes(q));
     list.textContent = "";
     if (!items.length) { list.append(h("p", { class: "empty", text: "مفيش قناة بالاسم ده. جرّب كلمة تانية." })); return; }
     const frag = document.createDocumentFragment();
@@ -826,9 +857,26 @@
     });
   }
 
+  // A phone that added this page to its home screen keeps the copy it first installed. The worker
+  // takes over immediately (skipWaiting + clients.claim) and the page reloads itself once when the
+  // new worker activates, so a fix reaches a phone that never clears its cache. One reload only:
+  // the flag is set before reloading and checked before doing it again.
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {});
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).then((reg) => {
+        try { reg.update(); } catch (e) {}
+        reg.addEventListener("updatefound", () => {
+          const w = reg.installing;
+          if (!w) return;
+          w.addEventListener("statechange", () => {
+            if (w.state !== "activated") return;
+            if (!navigator.serviceWorker.controller) return;
+            if (sessionStorage.getItem("hero-reloaded") === "1") return;
+            sessionStorage.setItem("hero-reloaded", "1");
+            location.reload();
+          });
+        });
+      }).catch(() => {});
     });
   }
 
