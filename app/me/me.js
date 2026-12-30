@@ -49,7 +49,7 @@ $("#pw").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#go").cl
 if (sessionStorage.getItem(KEY) === "1") unlock();
 
 async function boot() {
-  const res = await fetch("../data/lists.json", { cache: "no-cache" });
+  const res = await fetch("../data/owner-lists.json", { cache: "no-cache" });
   index = await res.json();
   const chips = $("#chips");
   chips.textContent = "";
