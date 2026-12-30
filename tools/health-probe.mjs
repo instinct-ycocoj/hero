@@ -330,6 +330,21 @@ async function main() {
     bad,
     lists: {}
   };
+  // The user editions leave out movie, music and Christian religious channels. Those are not
+  // broken, but the app already knows one way to keep a channel out of the list: the health file
+  // says it is down, and the list hides down channels by default. Reading them from
+  // health/hidden.json keeps the nightly run from undoing that every morning.
+  try {
+    const hidden = JSON.parse(readFileSync(new URL("../health/hidden.json", import.meta.url), "utf8"));
+    let added = 0;
+    for (const u of hidden.urls || []) {
+      const k = key(u);
+      if (!bad[k]) { bad[k] = { s: "dead", h: 0, n: 2 }; added++; }
+    }
+    out.counts.hidden = (hidden.urls || []).length;
+    if (added) console.log(`hidden list: ${added} channels marked out of the user editions`);
+  } catch (e) { /* no hidden list: nothing to add */ }
+
   let text = JSON.stringify(out);
   if (text.length > MAX_FILE) {
     // Over the cap: keep the dead with a replacement first, then the rest, and say so.
