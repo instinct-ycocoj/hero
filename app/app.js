@@ -300,9 +300,8 @@
         enableWorker: true,
         lowLatencyMode: false,
         backBufferLength: 30,
-        maxBufferLength: 30,
-        maxMaxBufferLength: 60,
-        liveSyncDurationCount: 4,
+        maxBufferLength: 20,
+        maxMaxBufferLength: 40,
       });
       player.hls = h;
       h.on(H.Events.ERROR, (_, data) => {
