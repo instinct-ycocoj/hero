@@ -294,7 +294,16 @@
     // the element wherever it is supported.
     const useHls = !!(H && H.isSupported() && !APPLE);
     if (useHls) {
-      const h = new H({ enableWorker: true, lowLatencyMode: false, backBufferLength: 30 });
+      // A bigger buffer and a few seconds of live delay keep a thin source from starving mid-program;
+      // the watchdog below then only steps in when the picture is really gone.
+      const h = new H({
+        enableWorker: true,
+        lowLatencyMode: false,
+        backBufferLength: 30,
+        maxBufferLength: 30,
+        maxMaxBufferLength: 60,
+        liveSyncDurationCount: 4,
+      });
       player.hls = h;
       h.on(H.Events.ERROR, (_, data) => {
         if (!data || !data.fatal) return;
@@ -395,7 +404,7 @@
       if (!player.ch || v.paused || v.seeking) { player.stalls = 0; return; }
       if (v.readyState >= 3) { player.stalls = 0; return; }
       player.stalls = (player.stalls || 0) + 1;
-      if (player.stalls >= 2) { player.stalls = 0; reconnect("stalled"); }
+      if (player.stalls >= 3) { player.stalls = 0; reconnect("stalled"); }
     }, 6000);
   }
 
