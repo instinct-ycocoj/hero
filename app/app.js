@@ -255,6 +255,10 @@
       try { player.hls.destroy(); } catch (e) {}
       player.hls = null;
     }
+    if (player.dash) {
+      try { player.dash.reset(); } catch (e) {}
+      player.dash = null;
+    }
   }
 
   function startStream(url) {
@@ -263,6 +267,18 @@
     playerMessage("بنشغّل القناة…", "ثانية واحدة.");
     stopHls();
     player.mediaRecovered = false;
+    // Shahid serves MBC 2 and MBC 3 as DASH only (https, and the CDN sends CORS *), so those
+    // channels get dash.js instead of hls.js. The element stays the same.
+    const D = window.dashjs;
+    if (D && /\.mpd(\?|#|$)/i.test(url)) {
+      const dp = D.MediaPlayer().create();
+      player.dash = dp;
+      dp.initialize(v, url, false);
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+      watch();
+      return;
+    }
     const H = window.Hls;
     const native = v.canPlayType("application/vnd.apple.mpegurl");
     // Safari says it can play HLS and means it, on the iPhone and the Mac alike, so it keeps its
