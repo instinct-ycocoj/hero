@@ -1,7 +1,7 @@
 /* Hero web edition service worker.
    Shell cached on install, catalogue refreshed in the background, Quran text kept
    once read. Bump VERSION on every deploy so phones pick the new files up. */
-const VERSION = "9";
+const VERSION = "10";
 const CORE = "hero-core-v" + VERSION;
 const DATA = "hero-data-v" + VERSION;
 const QURAN = "hero-quran-v" + VERSION;
@@ -78,13 +78,18 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  // The shell goes to the network first and only falls back to the cache when the phone is
+  // offline. Serving it cache-first kept a fixed app.js alive on the phone after a deploy, so a
+  // channel that had just been repaired still failed until the cache happened to turn over.
   e.respondWith((async () => {
-    const hit = await caches.match(req);
-    if (hit) return hit;
+    const cache = await caches.open(CORE);
     try {
       const res = await fetch(req);
-      if (res.ok) (await caches.open(CORE)).put(req, res.clone());
+      if (res && res.ok) cache.put(req, res.clone());
       return res;
-    } catch { return Response.error(); }
+    } catch {
+      const hit = await cache.match(req);
+      return hit || Response.error();
+    }
   })());
 });
