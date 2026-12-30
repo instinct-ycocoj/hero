@@ -1,140 +1,7 @@
 {
-  "updatedAt": "2026-12-30T14:14:04.280Z",
+  "updatedAt": "2026-12-30T23:35:59.567Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:560712",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Fulham FC",
-      "homeLogo": "",
-      "awayName": "Arsenal FC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T19:30:00Z"
-    },
-    {
-      "id": "fd:560713",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Coventry City FC",
-      "homeLogo": "",
-      "awayName": "Brentford FC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T19:30:00Z"
-    },
-    {
-      "id": "fd:560715",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Newcastle United FC",
-      "homeLogo": "",
-      "awayName": "Nottingham Forest FC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T19:30:00Z"
-    },
-    {
-      "id": "fd:560717",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Manchester United FC",
-      "homeLogo": "",
-      "awayName": "Sunderland AFC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T19:30:00Z"
-    },
-    {
-      "id": "fd:560721",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Crystal Palace FC",
-      "homeLogo": "",
-      "awayName": "AFC Bournemouth",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢١:٣٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T19:30:00Z"
-    },
-    {
-      "id": "fd:560714",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Aston Villa FC",
-      "homeLogo": "",
-      "awayName": "Liverpool FC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢٢:١٥",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T20:15:00Z"
-    },
-    {
-      "id": "fd:560718",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Ipswich Town FC",
-      "homeLogo": "",
-      "awayName": "Chelsea FC",
-      "awayLogo": "",
-      "dateLocal": "٣٠‏/١٢‏/٢٠٢٦",
-      "kickoffLocal": "٢٢:١٥",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2026-12-30T20:15:00Z"
-    },
     {
       "id": "fd:560724",
       "leagueName": "الدوري الإنجليزي",
@@ -307,6 +174,44 @@
       "startUtc": "2027-01-02T15:00:00Z"
     },
     {
+      "id": "fd:560727",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Liverpool FC",
+      "homeLogo": "",
+      "awayName": "Coventry City FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-02T15:00:00Z"
+    },
+    {
+      "id": "fd:560729",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Nottingham Forest FC",
+      "homeLogo": "",
+      "awayName": "Fulham FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٧:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-02T15:00:00Z"
+    },
+    {
       "id": "fd:564800",
       "leagueName": "الدوري الإسباني",
       "leagueLogo": "",
@@ -362,6 +267,25 @@
         "comp-SA"
       ],
       "startUtc": "2027-01-02T17:00:00Z"
+    },
+    {
+      "id": "fd:560722",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "AFC Bournemouth",
+      "homeLogo": "",
+      "awayName": "Aston Villa FC",
+      "awayLogo": "",
+      "dateLocal": "٠٢‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٩:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-02T17:30:00Z"
     },
     {
       "id": "fd:564799",
@@ -535,6 +459,25 @@
       "startUtc": "2027-01-03T13:00:00Z"
     },
     {
+      "id": "fd:560728",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Chelsea FC",
+      "homeLogo": "",
+      "awayName": "Newcastle United FC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٦:٠٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-03T14:00:00Z"
+    },
+    {
       "id": "fd:558469",
       "leagueName": "الدوري الإيطالي",
       "leagueLogo": "",
@@ -647,6 +590,25 @@
         "comp-FL1"
       ],
       "startUtc": "2027-01-03T16:15:00Z"
+    },
+    {
+      "id": "fd:560731",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Manchester City FC",
+      "homeLogo": "",
+      "awayName": "Tottenham Hotspur FC",
+      "awayLogo": "",
+      "dateLocal": "٠٣‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "١٨:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-03T16:30:00Z"
     },
     {
       "id": "fd:558472",
@@ -837,6 +799,44 @@
         "comp-SA"
       ],
       "startUtc": "2027-01-05T17:30:00Z"
+    },
+    {
+      "id": "fd:560732",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Arsenal FC",
+      "homeLogo": "",
+      "awayName": "Brentford FC",
+      "awayLogo": "",
+      "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-05T19:30:00Z"
+    },
+    {
+      "id": "fd:560735",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Brighton & Hove Albion FC",
+      "homeLogo": "",
+      "awayName": "AFC Bournemouth",
+      "awayLogo": "",
+      "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-05T19:30:00Z"
     },
     {
       "id": "fd:565908",
@@ -1820,12 +1820,12 @@
           "position": 1,
           "teamName": "Arsenal FC",
           "teamLogo": "https://crests.football-data.org/57.png",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goalsDiff": 14,
-          "points": 38
+          "goalsDiff": 15,
+          "points": 41
         },
         {
           "position": 2,
@@ -1851,6 +1851,17 @@
         },
         {
           "position": 4,
+          "teamName": "Liverpool FC",
+          "teamLogo": "https://crests.football-data.org/64.png",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goalsDiff": 10,
+          "points": 33
+        },
+        {
+          "position": 5,
           "teamName": "Leeds United FC",
           "teamLogo": "https://crests.football-data.org/341.png",
           "played": 18,
@@ -1861,62 +1872,62 @@
           "points": 30
         },
         {
-          "position": 5,
-          "teamName": "Liverpool FC",
-          "teamLogo": "https://crests.football-data.org/64.png",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goalsDiff": 7,
-          "points": 30
-        },
-        {
           "position": 6,
-          "teamName": "Aston Villa FC",
-          "teamLogo": "https://crests.football-data.org/58.png",
-          "played": 17,
+          "teamName": "Brentford FC",
+          "teamLogo": "https://crests.football-data.org/402.png",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goalsDiff": 8,
-          "points": 28
+          "goalsDiff": 14,
+          "points": 29
         },
         {
           "position": 7,
-          "teamName": "Brentford FC",
-          "teamLogo": "https://crests.football-data.org/402.png",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goalsDiff": 12,
-          "points": 26
+          "teamName": "Chelsea FC",
+          "teamLogo": "https://crests.football-data.org/61.png",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goalsDiff": 7,
+          "points": 29
         },
         {
           "position": 8,
-          "teamName": "Chelsea FC",
-          "teamLogo": "https://crests.football-data.org/61.png",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
-          "goalsDiff": 3,
-          "points": 26
+          "teamName": "Aston Villa FC",
+          "teamLogo": "https://crests.football-data.org/58.png",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
+          "goalsDiff": 5,
+          "points": 28
         },
         {
           "position": 9,
           "teamName": "Newcastle United FC",
           "teamLogo": "https://crests.football-data.org/67.png",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
           "goalsDiff": 3,
-          "points": 25
+          "points": 26
         },
         {
           "position": 10,
+          "teamName": "AFC Bournemouth",
+          "teamLogo": "https://crests.football-data.org/bournemouth.png",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goalsDiff": 1,
+          "points": 26
+        },
+        {
+          "position": 11,
           "teamName": "Hull City AFC",
           "teamLogo": "https://crests.football-data.org/322.png",
           "played": 18,
@@ -1927,7 +1938,7 @@
           "points": 25
         },
         {
-          "position": 11,
+          "position": 12,
           "teamName": "Tottenham Hotspur FC",
           "teamLogo": "https://crests.football-data.org/73.png",
           "played": 18,
@@ -1938,18 +1949,18 @@
           "points": 24
         },
         {
-          "position": 12,
-          "teamName": "AFC Bournemouth",
-          "teamLogo": "https://crests.football-data.org/bournemouth.png",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goalsDiff": -1,
-          "points": 23
+          "position": 13,
+          "teamName": "Nottingham Forest FC",
+          "teamLogo": "https://crests.football-data.org/351.png",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goalsDiff": -6,
+          "points": 19
         },
         {
-          "position": 13,
+          "position": 14,
           "teamName": "Everton FC",
           "teamLogo": "https://crests.football-data.org/62.png",
           "played": 18,
@@ -1960,80 +1971,69 @@
           "points": 19
         },
         {
-          "position": 14,
-          "teamName": "Nottingham Forest FC",
-          "teamLogo": "https://crests.football-data.org/351.png",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goalsDiff": -6,
-          "points": 18
-        },
-        {
           "position": 15,
-          "teamName": "Sunderland AFC",
-          "teamLogo": "https://crests.football-data.org/71.png",
-          "played": 17,
+          "teamName": "Manchester United FC",
+          "teamLogo": "https://crests.football-data.org/66.png",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goalsDiff": -9,
+          "lost": 9,
+          "goalsDiff": -10,
           "points": 17
         },
         {
           "position": 16,
-          "teamName": "Coventry City FC",
-          "teamLogo": "https://crests.football-data.org/1076.png",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goalsDiff": -19,
-          "points": 16
+          "teamName": "Sunderland AFC",
+          "teamLogo": "https://crests.football-data.org/71.png",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goalsDiff": -11,
+          "points": 17
         },
         {
           "position": 17,
-          "teamName": "Manchester United FC",
-          "teamLogo": "https://crests.football-data.org/66.png",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goalsDiff": -12,
-          "points": 14
+          "teamName": "Coventry City FC",
+          "teamLogo": "https://crests.football-data.org/1076.png",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goalsDiff": -21,
+          "points": 16
         },
         {
           "position": 18,
           "teamName": "Fulham FC",
           "teamLogo": "https://crests.football-data.org/63.png",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goalsDiff": -12,
+          "lost": 9,
+          "goalsDiff": -13,
           "points": 13
         },
         {
           "position": 19,
           "teamName": "Crystal Palace FC",
           "teamLogo": "https://crests.football-data.org/354.png",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
-          "goalsDiff": -16,
+          "lost": 11,
+          "goalsDiff": -18,
           "points": 13
         },
         {
           "position": 20,
           "teamName": "Ipswich Town FC",
           "teamLogo": "https://crests.football-data.org/349.png",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
-          "goalsDiff": -17,
+          "lost": 11,
+          "goalsDiff": -21,
           "points": 13
         }
       ]
