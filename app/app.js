@@ -102,7 +102,7 @@
   async function loadWebSupport() {
     if (webSupport) return webSupport;
     try {
-      const res = await fetch("data/web-support.json", { cache: "default" });
+      const res = await fetch("data/web-support.json", { cache: "no-cache" });
       if (!res.ok) throw new Error("web-support " + res.status);
       const j = await res.json();
       webSupport = { dead: new Set(j.dead || []), proxy: new Set(j.proxy || []) };
@@ -132,7 +132,7 @@
 
   async function load(name) {
     if (data[name]) return data[name];
-    const res = await fetch("data/" + name + ".json", { cache: "default" });
+    const res = await fetch("data/" + name + ".json", { cache: "no-cache" });
     if (!res.ok) throw new Error(name + " " + res.status);
     data[name] = await res.json();
     return data[name];
@@ -460,7 +460,7 @@
   async function loadListIndex() {
     if (chIndex) return chIndex;
     try {
-      const res = await fetch("data/lists.json", { cache: "default" });
+      const res = await fetch("data/lists.json", { cache: "no-cache" });
       chIndex = await res.json();
     } catch (e) { chIndex = { lists: [] }; }
     return chIndex;
@@ -473,7 +473,7 @@
     chGroup = g.id;
     if (!chCache[g.id]) {
       try {
-        const res = await fetch("data/l/" + g.id + ".json", { cache: "default" });
+        const res = await fetch("data/l/" + g.id + ".json", { cache: "no-cache" });
         chCache[g.id] = (await res.json()).items || [];
       } catch (e) { chCache[g.id] = []; }
     }
