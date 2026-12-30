@@ -1,7 +1,7 @@
 /* Hero web edition service worker.
    Shell cached on install, catalogue refreshed in the background, Quran text kept
    once read. Bump VERSION on every deploy so phones pick the new files up. */
-const VERSION = "14";
+const VERSION = "15";
 const CORE = "hero-core-v" + VERSION;
 const DATA = "hero-data-v" + VERSION;
 const QURAN = "hero-quran-v" + VERSION;
@@ -18,8 +18,22 @@ const SHELL = [
   "icons/apple-touch-icon.png"
 ];
 
+// The install fetch bypasses the browser's own HTTP cache. GitHub Pages serves files with
+// max-age=600, so a plain addAll re-cached the previous deploy's app.js and the phone kept
+// running old code for ten minutes after every push.
+const freshRequest = (url) => new Request(url, { cache: "reload" });
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CORE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CORE);
+    await Promise.all(SHELL.map(async (url) => {
+      try {
+        const res = await fetch(freshRequest(url));
+        if (res && res.ok) await c.put(url, res);
+      } catch (err) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (e) => {
@@ -85,7 +99,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CORE);
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, { cache: "no-cache" });
       if (res && res.ok) cache.put(req, res.clone());
       return res;
     } catch {
