@@ -219,7 +219,13 @@
   function reconnect(reason) {
     if (!player.ch) return;
     clearTimeout(player.timer);
-    if ((player.retries || 0) >= RECONNECTS) { sourceFailed(); return; }
+    // A dead source should not cost the viewer a tap: when the retries are used up and the
+    // channel has another source, move to it on its own. Only the last source fails out loud.
+    if ((player.retries || 0) >= RECONNECTS) {
+      if (player.altAt + 1 < player.alts.length) { nextAlt(); return; }
+      sourceFailed();
+      return;
+    }
     player.retries = (player.retries || 0) + 1;
     playerMessage("بنعيد الوصل…", "المصدر قطع، بنحاول تاني.");
     const url = player.alts[player.altAt];
