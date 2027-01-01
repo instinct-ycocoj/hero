@@ -184,7 +184,7 @@
 
   /* ------------------------------------------------------------------ player */
 
-  const player = { el: null, video: null, msg: null, ch: null, group: null, alts: [], altAt: 0, timer: 0 };
+  const player = { el: null, video: null, msg: null, ch: null, group: null, list: [], alts: [], altAt: 0, timer: 0 };
 
   // A tile without its real logo shows the channel mark we draw ourselves, never
   // a letter box: every tile has to look like the thing behind it.
@@ -298,6 +298,7 @@
       const p = v.play();
       if (p && p.catch) p.catch(() => {});
       watch();
+      armPausedHint();
       return;
     }
     const H = window.Hls;
@@ -344,9 +345,29 @@
       return;
     }
     watch();
+    armPausedHint();
   }
 
-  async function playChannel(ch, group) {
+  // Autoplay is refused when the browser does not count the tap that opened the channel as a
+  // gesture (a resume, a switch to the next source, a return to the app). The element then holds a
+  // loaded stream and never plays it: a still picture with no message. Offer the tap instead.
+  function armPausedHint() {
+    const startedAt = player.altAt;
+    setTimeout(() => {
+      if (!player.ch || player.altAt !== startedAt) return;
+      const el = player.video;
+      if (!el.paused || el.ended) return;
+      playerMessage("المتصفح وقف التشغيل", "دوس تشغيل عشان القناة تكمل.", [{
+        label: "شغّل القناة", primary: true, run: () => {
+          hideMessage();
+          const p = el.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+      }]);
+    }, 4000);
+  }
+
+  async function playChannel(ch, group, list) {
     if (!ch) return;
     // The proxy list decides whether a channel needs the HLS worker, so it has to be loaded
     // before the first source is picked - not only when the channels tab happens to open first.
@@ -356,6 +377,9 @@
     player.mediaRecovered = false;
     player.ch = ch;
     player.group = group || null;
+    // The list the viewer picked the channel from decides what "قناة تانية" means. Without it the
+    // button used whatever section was last drawn, and from the home rows it did nothing at all.
+    player.list = Array.isArray(list) && list.length ? list : chItems;
     const direct = [ch.u, ...(ch.a || [])];
     player.alts = needsProxy(ch.u) ? [viaProxy(ch.u), ...direct] : direct;
     player.altAt = 0;
@@ -376,10 +400,11 @@
 
   function nextChannel(dir = 1) {
     if (!player.ch) return;
-    const list = currentGroupList(player.group);
+    const list = player.list && player.list.length ? player.list : chItems;
+    if (!list.length) return;
     const i = list.findIndex((c) => c.u === player.ch.u);
-    const next = list[(i + dir + list.length) % list.length];
-    if (next) playChannel(next, player.group);
+    const next = i >= 0 ? list[(i + dir + list.length) % list.length] : list[0];
+    if (next) playChannel(next, player.group, list);
   }
 
   function currentGroupList() {
@@ -392,6 +417,8 @@
     player.ch = null;
     player.retries = 0;
     player.stalls = 0;
+    player.frozen = 0;
+    player.list = [];
     if (v) { v.pause(); v.removeAttribute("src"); v.load(); }
     clearTimeout(player.timer);
     $("#player").hidden = true;
@@ -414,8 +441,24 @@
     // And a stream that stops advancing while it is meant to be playing gets reopened too. The
     // check only counts while the player is open and the element is not paused by the viewer.
     setInterval(() => {
-      if (!player.ch || v.paused || v.seeking) { player.stalls = 0; return; }
-      if (v.readyState >= 3) { player.stalls = 0; return; }
+      if (!player.ch || v.paused || v.seeking) { player.stalls = 0; player.frozen = 0; return; }
+      if (v.readyState >= 3) {
+        player.stalls = 0;
+        // A picture that is there but not moving - a black frame the decoder never fills - reads as
+        // "the channel stopped" to the viewer while every state the player reports says fine. Only
+        // counted once the element really has a video track, so an audio-only stream is not reopened
+        // every eighteen seconds for nothing.
+        const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : null;
+        const frames = q ? q.totalVideoFrames : (typeof v.webkitDecodedFrameCount === "number" ? v.webkitDecodedFrameCount : null);
+        if (frames !== null && v.videoWidth > 0) {
+          if (frames === player.lastFrames) {
+            player.frozen = (player.frozen || 0) + 1;
+            if (player.frozen >= 3) { player.frozen = 0; player.lastFrames = null; reconnect("frozen"); return; }
+          } else { player.frozen = 0; }
+          player.lastFrames = frames;
+        }
+        return;
+      }
       player.stalls = (player.stalls || 0) + 1;
       if (player.stalls >= 3) { player.stalls = 0; reconnect("stalled"); }
     }, 6000);
@@ -453,7 +496,7 @@
         const shown = g.items.map((i) => d.channels[i]).filter((c) => c && !(hiddenSet && hiddenSet.has(c.u)));
         if (!shown.length) continue;
         for (const ch of shown.slice(0, 18)) {
-          row.append(h("button", { class: "tile", onclick: () => playChannel(ch, id) },
+          row.append(h("button", { class: "tile", onclick: () => playChannel(ch, id, shown) },
             logoEl(ch.l, ch.n), h("div", { class: "name", text: ch.n })));
         }
         const head = h("div", { class: "section-title" },
@@ -487,6 +530,11 @@
   let chIndex = null;
   const chCache = {};
   let chItems = [];
+  // Searching only the section on screen made a channel in another section read as missing, which
+  // is what a viewer at work saw when he typed "beIN" while the Egyptian list was open. A query now
+  // searches every section: the lists are pulled once, in parallel, and kept for the session.
+  let searchIndex = null;
+  let searchLoading = null;
 
   async function loadListIndex() {
     if (chIndex) return chIndex;
@@ -502,14 +550,57 @@
     const g = idx.lists.find((x) => x.id === id) || idx.lists[0];
     if (!g) { chItems = []; return; }
     chGroup = g.id;
+    await loadHidden();
+    await loadWebSupport();
     if (!chCache[g.id]) {
       try {
         const res = await fetch("data/l/" + g.id + ".json", { cache: "no-cache" });
         chCache[g.id] = (await res.json()).items || [];
       } catch (e) { chCache[g.id] = []; }
     }
-    const hidden = await loadHidden();
-    chItems = chCache[g.id].filter((c) => !hidden.has(c.u));
+    chItems = chCache[g.id].filter((c) => playable(c));
+  }
+
+  // One rule for what the page offers: the hidden groups stay out, and a source the nightly check
+  // found gone is not listed at all. A row that cannot play is the complaint, not the fix.
+  function playable(c) {
+    if (!c || !c.u) return false;
+    if (hiddenSet && hiddenSet.has(c.u)) return false;
+    if (webSupport && webSupport.dead && webSupport.dead.has(c.u)) return false;
+    return true;
+  }
+
+  async function loadSearchIndex() {
+    if (searchIndex) return searchIndex;
+    if (searchLoading) return searchLoading;
+    const idx = await loadListIndex();
+    await loadHidden();
+    await loadWebSupport();
+    const out = [];
+    const seen = new Set();
+    const queue = idx.lists.slice();
+    searchLoading = (async () => {
+      const worker = async () => {
+        while (queue.length) {
+          const g = queue.shift();
+          try {
+            if (!chCache[g.id]) {
+              const res = await fetch("data/l/" + g.id + ".json", { cache: "no-cache" });
+              chCache[g.id] = (await res.json()).items || [];
+            }
+            for (const c of chCache[g.id]) {
+              if (!playable(c) || seen.has(c.u)) continue;
+              seen.add(c.u);
+              out.push({ c, g: g.id });
+            }
+          } catch (e) {}
+        }
+      };
+      await Promise.all([worker(), worker(), worker(), worker()]);
+      searchIndex = out;
+      return out;
+    })();
+    return searchLoading;
   }
 
   function selectGroup(id) {
@@ -546,12 +637,31 @@
   function paintChannels() {
     const list = $("#ch-list");
     const q = norm(chQuery);
-    const items = chItems.filter((c) => !q || norm(c.n).includes(q));
     list.textContent = "";
-    if (!items.length) { list.append(h("p", { class: "empty", text: "مفيش قناة بالاسم ده. جرّب كلمة تانية." })); return; }
+    if (!q) {
+      paintRows(list, chItems.map((c) => ({ c, g: chGroup })), "مفيش قناة في القسم ده.");
+      return;
+    }
+    // A search that only looks at the section on screen answers "no such channel" for a channel
+    // that is simply in another section. So a query searches every section.
+    if (!searchIndex) {
+      list.append(h("p", { class: "empty", text: "بندوّر في كل الأقسام…" }));
+      loadSearchIndex()
+        .then(() => { if (norm(chQuery) === q) paintChannels(); })
+        .catch(() => { list.textContent = ""; list.append(h("p", { class: "empty", text: "مش قادرين ندوّر دلوقتي. جرّب تاني." })); });
+      return;
+    }
+    const hits = searchIndex.filter((x) => norm(x.c.n).includes(q));
+    paintRows(list, hits, "مفيش قناة بالاسم ده. جرّب كلمة تانية.");
+  }
+
+  function paintRows(list, rows, emptyText) {
+    if (!rows.length) { list.append(h("p", { class: "empty", text: emptyText })); return; }
     const frag = document.createDocumentFragment();
-    for (const ch of items.slice(0, 400)) {
-      frag.append(h("button", { class: "crow", onclick: () => playChannel(ch, chGroup) },
+    const listForNext = rows.map((x) => x.c);
+    for (const x of rows.slice(0, 400)) {
+      const ch = x.c;
+      frag.append(h("button", { class: "crow", onclick: () => playChannel(ch, x.g, listForNext) },
         logoEl(ch.l, ch.n),
         h("div", { class: "meta" },
           h("b", { text: ch.n }),
@@ -560,6 +670,7 @@
         h("div", { class: "play" }, icon("M8 5v14l11-7z", 13))));
     }
     list.append(frag);
+    if (rows.length > 400) list.append(h("p", { class: "note", text: "بيبان أول ٤٠٠ قناة — ضيّق البحث بكلمة تانية." }));
   }
 
   const SVGNS = "http://www.w3.org/2000/svg";
