@@ -1,0 +1,23 @@
+{
+ "iptvorg-ara": [
+  {
+   "n": "Al Ekhbariya",
+   "u": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+   "l": "https://i.imgur.com/WcRlHQm.png"
+  }
+ ],
+ "iptvorg-all": [
+  {
+   "n": "Al Ekhbariya",
+   "u": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+   "l": "https://i.imgur.com/WcRlHQm.png"
+  }
+ ],
+ "iptvorg-news2": [
+  {
+   "n": "Al Ekhbariya",
+   "u": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+   "l": "https://i.imgur.com/WcRlHQm.png"
+  }
+ ]
+}

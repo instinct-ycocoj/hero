@@ -49,6 +49,10 @@ function parse(text) {
 }
 
 mkdirSync(OUT + "/l", { recursive: true });
+// Channels a probe proved playable from a datacenter but that iptv-org's list for that group does
+// not carry. Kept here so a rebuild does not drop them.
+const EXTRA = (() => { try { return JSON.parse(readFileSync("tools/web-extra.json", "utf8")); } catch (e) { return {}; } })();
+
 const index = [];
 for (const [id, name, path] of lists) {
   try {
@@ -62,6 +66,11 @@ for (const [id, name, path] of lists) {
       if (seen.has(e.u)) continue;
       seen.add(e.u);
       items.push({ n: e.n, u: e.u, l: /^https:\/\//.test(e.l) ? e.l : "" });
+    }
+    for (const x of EXTRA[id] || []) {
+      if (!x.u || seen.has(x.u)) continue;
+      seen.add(x.u);
+      items.push({ n: x.n, u: x.u, l: x.l || "" });
     }
     writeFileSync(`${OUT}/l/${id}.json`, JSON.stringify({ id, name, items }));
     index.push({ id, name, count: items.length });
