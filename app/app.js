@@ -481,6 +481,9 @@
 
   /* ------------------------------------------------------------------ home */
 
+  // iptv-org ships a group literally called "قنواتنا"; on our home that name now
+  // means our own accounts, so the public group shows under a neutral name.
+  const HOME_LABEL = { "قنواتنا": "قنوات عربية" };
   const HOME_ROWS = ["قنواتنا", "مصر", "قرآن", "أطفال", "رياضة", "أخبار", "السعودية", "الشام", "العراق", "الخليج", "مغرب عربي"];
 
   async function renderHome() {
@@ -515,7 +518,7 @@
             logoEl(ch.l, ch.n), h("div", { class: "name", text: ch.n })));
         }
         const head = h("div", { class: "section-title" },
-          h("span", { text: id }),
+          h("span", { text: HOME_LABEL[id] || id }),
           h("button", { class: "more", text: AR(g.items.length) + " قناة ‹", onclick: () => { showTab("channels"); selectGroup(id); } }));
         box.append(head, row);
       }
