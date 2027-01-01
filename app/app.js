@@ -380,7 +380,22 @@
     // The list the viewer picked the channel from decides what "قناة تانية" means. Without it the
     // button used whatever section was last drawn, and from the home rows it did nothing at all.
     player.list = Array.isArray(list) && list.length ? list : chItems;
-    const direct = [ch.u, ...(ch.a || [])];
+    // A source the check found DRM-only cannot play in any browser, so it is not tried: the viewer
+    // gets the reason at once instead of a spinner that runs for a minute and then fails anyway.
+    const playableAlts = [ch.u, ...(ch.a || [])].filter((u) => !(webSupport && webSupport.nosource && webSupport.nosource.has(u)));
+    if (!playableAlts.length) {
+      player.alts = [];
+      player.altAt = 0;
+      $("#p-title").textContent = ch.n;
+      $("#p-alt").hidden = true;
+      store.set("lastChannel", { n: ch.n, u: ch.u, a: ch.a || [], g: group });
+      playerMessage("القناة دي مشفّرة", "المصدر بتاعها محمي (DRM) ومش بيشتغل على المتصفح. جرّب قناة تانية.", [
+        { label: "قناة تانية", primary: true, run: () => nextChannel() },
+        { label: "اقفل", run: closePlayer }
+      ]);
+      return;
+    }
+    const direct = playableAlts;
     player.alts = needsProxy(ch.u) ? [viaProxy(ch.u), ...direct] : direct;
     player.altAt = 0;
     $("#p-title").textContent = ch.n;
