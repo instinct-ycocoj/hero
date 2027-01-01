@@ -249,7 +249,7 @@
   function watch() {
     clearTimeout(player.timer);
     const v = player.video;
-    const started = () => { hideMessage(); clearTimeout(player.timer); };
+    const started = () => { hideMessage(); clearTimeout(player.timer); clearTimeout(player.startTimer); };
     v.addEventListener("playing", started, { once: true });
     v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
@@ -286,6 +286,7 @@
     const v = player.video;
     hideMessage();
     playerMessage("بنشغّل القناة…", "ثانية واحدة.");
+    armStartCheck();
     stopHls();
     player.mediaRecovered = false;
     // Shahid serves MBC 2 and MBC 3 as DASH only (https, and the CDN sends CORS *), so those
@@ -351,6 +352,45 @@
   // Autoplay is refused when the browser does not count the tap that opened the channel as a
   // gesture (a resume, a switch to the next source, a return to the app). The element then holds a
   // loaded stream and never plays it: a still picture with no message. Offer the tap instead.
+  // Nine seconds is long enough for a healthy source to show a first frame and short enough that
+  // nobody sits in front of a spinner. Whatever the player was doing, after that we say the truth.
+  function armStartCheck() {
+    clearTimeout(player.startTimer);
+    const mine = player.ch;
+    player.startTimer = setTimeout(() => {
+      if (!player.ch || player.ch !== mine) return;
+      const v = player.video;
+      if (v && (v.readyState >= 2 || v.currentTime > 0)) return;
+      clearTimeout(player.timer);
+      stopHls();
+      notPlayableInBrowser(player.ch);
+    }, 9000);
+  }
+
+  // The one message a channel gets when it will not play in a browser at all. It is not an error
+  // dialog: it names the reason and hands the person the app that does play it.
+  function notPlayableInBrowser(ch) {
+    if (ch && ch.u) logPlayFail(ch);
+    playerMessage(
+      "القناة دي مش شغالة في المتصفح",
+      "شغّلها في تطبيق هيرو على تليفونك — نفس القناة بتشتغل هناك.",
+      [
+        { label: "حمّل التطبيق", primary: true, run: () => { window.location.href = "../download.html"; } },
+        { label: "قناة تانية", run: () => nextChannel() },
+        { label: "اقفل", run: closePlayer }
+      ]
+    );
+  }
+
+  // One line per failure, fire and forget. The daily probe reads these back and removes a channel
+  // from the web list once it has failed here more than once.
+  function logPlayFail(ch) {
+    try {
+      const body = JSON.stringify({ u: ch.u, n: ch.n || "", g: (player.group && (player.group.id || player.group)) || "", t: Date.now() });
+      fetch(API + "/v1/playfail", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
+
   function armPausedHint() {
     const startedAt = player.altAt;
     setTimeout(() => {
