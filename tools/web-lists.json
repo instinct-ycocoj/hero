@@ -1,0 +1,342 @@
+[
+[
+"iptvorg-eg",
+"قنوات مصر (iptv-org)",
+"countries/eg"
+],
+[
+"iptvorg-ara",
+"قنوات عربية (iptv-org)",
+"languages/ara"
+],
+[
+"iptvorg-sa",
+"السعودية (iptv-org)",
+"countries/sa"
+],
+[
+"iptvorg-ae",
+"الإمارات (iptv-org)",
+"countries/ae"
+],
+[
+"iptvorg-iq",
+"العراق (iptv-org)",
+"countries/iq"
+],
+[
+"iptvorg-lb",
+"لبنان (iptv-org)",
+"countries/lb"
+],
+[
+"iptvorg-ps",
+"فلسطين (iptv-org)",
+"countries/ps"
+],
+[
+"iptvorg-jo",
+"الأردن (iptv-org)",
+"countries/jo"
+],
+[
+"iptvorg-kw",
+"الكويت (iptv-org)",
+"countries/kw"
+],
+[
+"iptvorg-qa",
+"قطر (iptv-org)",
+"countries/qa"
+],
+[
+"iptvorg-bh",
+"البحرين (iptv-org)",
+"countries/bh"
+],
+[
+"iptvorg-om",
+"عُمان (iptv-org)",
+"countries/om"
+],
+[
+"iptvorg-ma",
+"المغرب (iptv-org)",
+"countries/ma"
+],
+[
+"iptvorg-dz",
+"الجزائر (iptv-org)",
+"countries/dz"
+],
+[
+"iptvorg-sy",
+"سوريا (iptv-org)",
+"countries/sy"
+],
+[
+"iptvorg-ly",
+"ليبيا (iptv-org)",
+"countries/ly"
+],
+[
+"iptvorg-so",
+"الصومال (iptv-org)",
+"countries/so"
+],
+[
+"iptvorg-kids",
+"أطفال (iptv-org)",
+"categories/kids"
+],
+[
+"iptvorg-animation",
+"رسوم متحركة (iptv-org)",
+"categories/animation"
+],
+[
+"iptvorg-family",
+"عائلة (iptv-org)",
+"categories/family"
+],
+[
+"iptvorg-movies",
+"أفلام (iptv-org)",
+"categories/movies"
+],
+[
+"iptvorg-series",
+"مسلسلات (iptv-org)",
+"categories/series"
+],
+[
+"iptvorg-comedy",
+"كوميديا (iptv-org)",
+"categories/comedy"
+],
+[
+"iptvorg-entertainment",
+"ترفيه (iptv-org)",
+"categories/entertainment"
+],
+[
+"iptvorg-doc",
+"وثائقي (iptv-org)",
+"categories/documentary"
+],
+[
+"iptvorg-music",
+"موسيقى (iptv-org)",
+"categories/music"
+],
+[
+"iptvorg-news2",
+"أخبار (iptv-org)",
+"categories/news"
+],
+[
+"iptvorg-sports",
+"رياضة (iptv-org)",
+"categories/sports"
+],
+[
+"iptvorg-religious",
+"دينية (iptv-org)",
+"categories/religious"
+],
+[
+"iptvorg-education",
+"تعليم (iptv-org)",
+"categories/education"
+],
+[
+"iptvorg-culture",
+"ثقافة (iptv-org)",
+"categories/culture"
+],
+[
+"iptvorg-lifestyle",
+"أسلوب حياة (iptv-org)",
+"categories/lifestyle"
+],
+[
+"iptvorg-cooking",
+"طبخ (iptv-org)",
+"categories/cooking"
+],
+[
+"iptvorg-travel",
+"سفر (iptv-org)",
+"categories/travel"
+],
+[
+"iptvorg-outdoor",
+"طبيعة (iptv-org)",
+"categories/outdoor"
+],
+[
+"iptvorg-auto",
+"سيارات (iptv-org)",
+"categories/auto"
+],
+[
+"iptvorg-science",
+"علوم (iptv-org)",
+"categories/science"
+],
+[
+"iptvorg-weather",
+"طقس (iptv-org)",
+"categories/weather"
+],
+[
+"iptvorg-business",
+"أعمال (iptv-org)",
+"categories/business"
+],
+[
+"iptvorg-classic",
+"كلاسيك (iptv-org)",
+"categories/classic"
+],
+[
+"iptvorg-relax",
+"استرخاء (iptv-org)",
+"categories/relax"
+],
+[
+"iptvorg-public",
+"قنوات عامة (iptv-org)",
+"categories/public"
+],
+[
+"iptvorg-us",
+"أمريكا (iptv-org)",
+"countries/us"
+],
+[
+"iptvorg-uk",
+"بريطانيا (iptv-org)",
+"countries/uk"
+],
+[
+"iptvorg-in",
+"الهند (iptv-org)",
+"countries/in"
+],
+[
+"iptvorg-ru",
+"روسيا (iptv-org)",
+"countries/ru"
+],
+[
+"iptvorg-br",
+"البرازيل (iptv-org)",
+"countries/br"
+],
+[
+"iptvorg-it",
+"إيطاليا (iptv-org)",
+"countries/it"
+],
+[
+"iptvorg-es",
+"إسبانيا (iptv-org)",
+"countries/es"
+],
+[
+"iptvorg-de",
+"ألمانيا (iptv-org)",
+"countries/de"
+],
+[
+"iptvorg-ca",
+"كندا (iptv-org)",
+"countries/ca"
+],
+[
+"iptvorg-fr",
+"فرنسا (iptv-org)",
+"countries/fr"
+],
+[
+"iptvorg-tr",
+"تركيا (iptv-org)",
+"countries/tr"
+],
+[
+"iptvorg-ir",
+"إيران (iptv-org)",
+"countries/ir"
+],
+[
+"iptvorg-mx",
+"المكسيك (iptv-org)",
+"countries/mx"
+],
+[
+"iptvorg-id",
+"إندونيسيا (iptv-org)",
+"countries/id"
+],
+[
+"iptvorg-cn",
+"الصين (iptv-org)",
+"countries/cn"
+],
+[
+"iptvorg-ua",
+"أوكرانيا (iptv-org)",
+"countries/ua"
+],
+[
+"iptvorg-nl",
+"هولندا (iptv-org)",
+"countries/nl"
+],
+[
+"iptvorg-vn",
+"فيتنام (iptv-org)",
+"countries/vn"
+],
+[
+"iptvorg-pk",
+"باكستان (iptv-org)",
+"countries/pk"
+],
+[
+"iptvorg-se",
+"السويد (iptv-org)",
+"countries/se"
+],
+[
+"iptvorg-au",
+"أستراليا (iptv-org)",
+"countries/au"
+],
+[
+"iptvorg-gr",
+"اليونان (iptv-org)",
+"countries/gr"
+],
+[
+"iptvorg-th",
+"تايلاند (iptv-org)",
+"countries/th"
+],
+[
+"iptvorg-kr",
+"كوريا (iptv-org)",
+"countries/kr"
+],
+[
+"iptvorg-pt",
+"البرتغال (iptv-org)",
+"countries/pt"
+],
+[
+"iptvorg-all",
+"كل القنوات (iptv-org)",
+"index"
+]
+]

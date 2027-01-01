@@ -649,6 +649,38 @@
     paintChannels();
   }
 
+  // The lists spell channel names in Latin letters, so an Arabic query has nothing to match. These
+  // are the names people actually type, mapped to the Latin words the lists use. Keys are written
+  // after norm(), which drops hamzas and tashkeel and turns ة into ه, and a leading "ال" is
+  // stripped before lookup, so "الجزيرة" and "جزيرة" both land on the same row.
+  const AR_ALIASES = [
+    ["جزيره", "jazeera"], ["عربيه", "arabiya"], ["عربيه", "arabia"],
+    ["بي ان", "bein"], ["بي ان سبورت", "bein"], ["روتانا", "rotana"],
+    ["النهار", "nahar"], ["دي ام سي", "dmc"], ["ام بي سي", "mbc"],
+    ["سي بي سي", "cbc"], ["نايل", "nile"], ["مصر", "egypt"], ["مصر", "masr"],
+    ["السعوديه", "saudi"], ["السعوديه", "ksa"], ["الامارات", "emirates"],
+    ["قرآن", "quran"], ["قران", "quran"], ["القرآن", "quran"],
+    ["الحدث", "hadath"], ["الغد", "ghad"], ["الاخباريه", "ekhbariya"],
+    ["العالم", "alalam"], ["سكاي", "sky"], ["دبي", "dubai"], ["ابو ظبي", "abu dhabi"],
+    ["الكويت", "kuwait"], ["قطر", "qatar"], ["الاردن", "jordan"], ["سوريا", "syria"],
+    ["لبنان", "lebanon"], ["العراق", "iraq"], ["المغرب", "morocco"], ["تونس", "tunisia"],
+    ["الجزائر", "algeria"], ["السودان", "sudan"], ["فلسطين", "palestine"], ["اليمن", "yemen"],
+    ["اطفال", "kids"], ["كرتون", "cartoon"], ["انمي", "anime"], ["رياضه", "sport"],
+    ["افلام", "movie"], ["اغاني", "music"], ["اسلامي", "islamic"], ["وثائقي", "documentary"],
+    ["الاهلي", "ahly"], ["الزمالك", "zamalek"], ["المصارعه", "wwe"], ["التلفزيون", "tv"],
+  ];
+
+  function searchNeedles(q) {
+    const nq = norm(q);
+    const bare = nq.replace(/^ال/, "");
+    const out = new Set([nq, bare]);
+    const probe = bare.length >= 3 ? bare : nq;
+    for (const [ar, lat] of AR_ALIASES) {
+      if (probe === ar || (ar.length >= 3 && (probe.includes(ar) || ar.includes(probe)))) out.add(norm(lat));
+    }
+    return [...out].filter(Boolean);
+  }
+
   function paintChannels() {
     const list = $("#ch-list");
     const q = norm(chQuery);
@@ -666,7 +698,11 @@
         .catch(() => { list.textContent = ""; list.append(h("p", { class: "empty", text: "مش قادرين ندوّر دلوقتي. جرّب تاني." })); });
       return;
     }
-    const hits = searchIndex.filter((x) => norm(x.c.n).includes(q));
+    const needles = searchNeedles(chQuery);
+    const hits = searchIndex.filter((x) => {
+      const n = norm(x.c.n);
+      return needles.some((k) => n.includes(k));
+    });
     paintRows(list, hits, "مفيش قناة بالاسم ده. جرّب كلمة تانية.");
   }
 
@@ -1045,7 +1081,7 @@
   // the flag is set before reloading and checked before doing it again.
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).then((reg) => {
+      navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then((reg) => {
         try { reg.update(); } catch (e) {}
         reg.addEventListener("updatefound", () => {
           const w = reg.installing;
