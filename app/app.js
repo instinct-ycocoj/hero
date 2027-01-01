@@ -551,6 +551,76 @@
   let searchIndex = null;
   let searchLoading = null;
 
+  /* ------------------------------------------------------------ our own sources */
+  // The accounts we pay for. Their streams are locked to the viewer's own connection, so they play
+  // in the app and never in a browser: a card here explains that instead of opening a player that
+  // would sit on a black screen.
+  let ours = null;
+  let oursGroup = "";
+
+  async function loadOurs() {
+    if (ours !== null) return ours;
+    try {
+      const res = await fetch("data/ours.json", { cache: "no-cache" });
+      ours = await res.json();
+    } catch (e) { ours = false; }
+    return ours;
+  }
+
+  async function renderOurs() {
+    const box = $("#ours-box");
+    if (!box) return;
+    const d = await loadOurs();
+    if (!d || !d.groups || !d.groups.length) { box.hidden = true; return; }
+    box.hidden = false;
+    if (box.dataset.ready) return;
+    box.dataset.ready = "1";
+    const chips = h("div", { class: "chips", id: "ours-chips" });
+    for (const g of d.groups.slice(0, 12)) {
+      chips.append(h("button", {
+        text: g.name + " (" + AR(g.items.length) + ")",
+        "data-g": g.id,
+        onclick: () => openOurs(g.id)
+      }));
+    }
+    box.append(
+      h("div", { class: "section-title" }, h("span", { text: "قنواتنا" }), h("span", { class: "more", text: AR(d.total) + " قناة" })),
+      chips,
+      h("p", { class: "note", text: "قنواتنا بتشتغل في تطبيق هيرو على تليفونك — اضغط أي قناة تعرف إزاي." })
+    );
+  }
+
+  function openOurs(id) {
+    const d = ours;
+    const g = d && d.groups && d.groups.find((x) => x.id === id);
+    if (!g) return;
+    oursGroup = id;
+    $$("#ours-chips button").forEach((b) => b.classList.toggle("on", b.dataset.g === id));
+    const list = $("#ch-list");
+    list.textContent = "";
+    list.append(h("p", { class: "note", text: "«" + g.name + "» من مصادرنا — بتشتغل في تطبيق هيرو." }));
+    const frag = document.createDocumentFragment();
+    for (const it of g.items.slice(0, 300)) {
+      frag.append(h("button", { class: "crow", onclick: () => oursSheet(it, g.name) },
+        logoEl(it.l, it.n),
+        h("div", { class: "meta" },
+          h("b", { text: it.n }),
+          h("span", { class: "warn", text: "شغّلها في التطبيق" })),
+        h("div", { class: "play" }, icon("M8 5v14l11-7z", 13))));
+    }
+    list.append(frag);
+    if (g.items.length > 300) list.append(h("p", { class: "note", text: "بيبان أول ٣٠٠ قناة من القسم ده." }));
+  }
+
+  function oursSheet(ch, group) {
+    openSheet(ch.n, "من مصادرنا · " + group);
+    $("#s-body").append(
+      h("p", { class: "note", text: "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — يعني بتشتغل في تطبيق هيرو على تليفونك ومش بتشتغل في المتصفح." }),
+      h("div", { class: "hero-actions", style: "margin-top:14px" },
+        h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" }))
+    );
+  }
+
   async function loadListIndex() {
     if (chIndex) return chIndex;
     try {
@@ -630,6 +700,7 @@
     if (!idx.lists.length) { $("#ch-list").append(h("p", { class: "empty", text: "مش قادرين نحمّل القنوات." })); return; }
     const total = idx.lists.reduce((a, b) => a + b.count, 0);
     $("#ch-count").textContent = AR(total) + " قناة";
+    renderOurs();
     await loadWebSupport();
 
     const chips = $("#ch-chips");
