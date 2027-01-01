@@ -263,13 +263,11 @@
   }
 
   // The one place that says a source will not play, whichever player was driving it.
+  // Every source is spent. The viewer lands on the same message they would get from the start
+  // check - the one that names the reason and hands them the app - however many sources they tried.
   function sourceFailed() {
     clearTimeout(player.timer);
-    playerMessage("القناة مش بتفتح", "المصدر ده مش راضي يشتغل على المتصفح. جرّب مصدر تاني أو قناة تانية.", [
-      ...(player.altAt + 1 < player.alts.length ? [{ label: "جرّب مصدر تاني", primary: true, run: () => nextAlt() }] : []),
-      { label: "قناة تانية", run: () => nextChannel() },
-      { label: "اقفل", run: closePlayer }
-    ]);
+    notPlayableInBrowser(player.ch);
   }
 
   // Two players, one <video>. Safari on the iPhone plays HLS by itself. Chrome and Firefox
