@@ -618,10 +618,17 @@
   function oursSheet(ch, group) {
     openSheet(ch.n, "من مصادرنا · " + group);
     $("#s-body").append(
-      h("div", { style: "padding:18px 16px;line-height:1.95;font-size:14px;color:var(--ink-2)" },
-        "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — يعني بتشتغل في تطبيق هيرو على تليفونك، ومش بتشتغل في المتصفح."),
-      h("div", { class: "hero-actions", style: "margin-top:14px" },
-        h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" }))
+      h("div", { style: "background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px" },
+        h("div", { style: "display:flex;align-items:center;gap:12px" },
+          h("img", { src: "icons/icon-192.png", alt: "", width: 46, height: 46, style: "border-radius:12px" }),
+          h("div", {},
+            h("b", { style: "display:block;font-size:15px", text: "تطبيق هيرو" }),
+            h("span", { style: "font-size:12px;color:var(--ink-3)", text: "أندرويد · مجاني" }))),
+        h("p", { style: "margin:14px 0 0;line-height:1.95;font-size:13.5px;color:var(--ink-2)",
+          text: "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — بتشتغل في التطبيق على تليفونك، ومش بتشتغل في المتصفح." }),
+        h("div", { class: "hero-actions", style: "margin-top:16px" },
+          h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" }))),
+      h("p", { class: "note", text: "نفس القنوات بنفس ترتيب التطبيق — ٨٬٢٧٦ قناة في ١٢٠ قسم." })
     );
   }
 
