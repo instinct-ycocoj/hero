@@ -249,7 +249,7 @@
   function watch() {
     clearTimeout(player.timer);
     const v = player.video;
-    const started = () => { hideMessage(); clearTimeout(player.timer); clearTimeout(player.startTimer); };
+    const started = () => { hideMessage(); clearTimeout(player.timer); clearTimeout(player.startTimer); player.startCh = null; player.startDeadline = 0; };
     v.addEventListener("playing", started, { once: true });
     v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
@@ -355,27 +355,41 @@
   // Nine seconds is long enough for a healthy source to show a first frame and short enough that
   // nobody sits in front of a spinner. Whatever the player was doing, after that we say the truth.
   function armStartCheck() {
+    if (player.startCh === player.ch && player.startDeadline) {
+      // A reconnect re-enters startStream with the same channel. That is not a new attempt, and it
+      // must not buy the channel another nine seconds.
+      if (Date.now() >= player.startDeadline) checkStart();
+      return;
+    }
+    player.startCh = player.ch;
+    player.startDeadline = Date.now() + 9000;
     clearTimeout(player.startTimer);
-    const mine = player.ch;
-    player.startTimer = setTimeout(() => {
-      if (!player.ch || player.ch !== mine) return;
-      const v = player.video;
-      if (v && (v.readyState >= 2 || v.currentTime > 0)) return;
-      clearTimeout(player.timer);
-      stopHls();
-      notPlayableInBrowser(player.ch);
-    }, 9000);
+    player.startTimer = setTimeout(checkStart, 9000);
+  }
+
+  function checkStart() {
+    if (!player.ch || player.ch !== player.startCh) return;
+    const v = player.video;
+    if (v && (v.readyState >= 2 || v.currentTime > 0)) return;
+    const left = (player.startDeadline || 0) - Date.now();
+    if (left > 0) { clearTimeout(player.startTimer); player.startTimer = setTimeout(checkStart, left); return; }
+    clearTimeout(player.timer);
+    stopHls();
+    notPlayableInBrowser(player.ch);
   }
 
   // The one message a channel gets when it will not play in a browser at all. It is not an error
   // dialog: it names the reason and hands the person the app that does play it.
   function notPlayableInBrowser(ch) {
     if (ch && ch.u) logPlayFail(ch);
+    const hasAlt = player.altAt + 1 < player.alts.length;
     playerMessage(
       "القناة دي مش شغالة في المتصفح",
-      "شغّلها في تطبيق هيرو على تليفونك — نفس القناة بتشتغل هناك.",
+      hasAlt ? "في مصدر تاني للقناة دي — جرّبه، أو شغّلها في تطبيق هيرو على تليفونك."
+             : "شغّلها في تطبيق هيرو على تليفونك — نفس القناة بتشتغل هناك.",
       [
-        { label: "حمّل التطبيق", primary: true, run: () => { window.location.href = "../download.html"; } },
+        ...(hasAlt ? [{ label: "مصدر تاني", primary: true, run: () => nextAlt() }] : []),
+        { label: "حمّل التطبيق", primary: !hasAlt, run: () => { window.location.href = "../download.html"; } },
         { label: "قناة تانية", run: () => nextChannel() },
         { label: "اقفل", run: closePlayer }
       ]
@@ -396,6 +410,9 @@
     setTimeout(() => {
       if (!player.ch || player.altAt !== startedAt) return;
       const el = player.video;
+      // Nothing has arrived yet, so the element is "paused" only because it never started. The
+      // start check owns that case; this hint is for a picture that was there and then stalled.
+      if (el.readyState < 1) return;
       if (!el.paused || el.ended) return;
       playerMessage("المتصفح وقف التشغيل", "دوس تشغيل عشان القناة تكمل.", [{
         label: "شغّل القناة", primary: true, run: () => {
@@ -768,6 +785,9 @@
 
   function selectGroup(id) {
     openList(id).then(() => {
+      const chip = $$("#ch-chips button").find((b) => b.dataset.g === chGroup);
+      const meta = chIndex && chIndex.lists.find((x) => x.id === chGroup);
+      if (chip && meta) chip.textContent = meta.name.replace(" (iptv-org)", "") + " (" + AR(chItems.length) + ")";
       $$("#ch-chips button").forEach((b) => b.classList.toggle("on", b.dataset.g === chGroup));
       paintChannels();
     });
