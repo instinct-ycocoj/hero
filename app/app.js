@@ -615,9 +615,23 @@
     if (g.items.length > 300) list.append(h("p", { class: "note", text: "بيبان أول ٣٠٠ قناة من القسم ده." }));
   }
 
-  function oursSheet(ch, group) {
-    openSheet(ch.n, "من مصادرنا · " + group);
-    $("#s-body").append(
+  function oursRow(ch, group) {
+    return h("button", { class: "crow", onclick: () => {
+        $("#s-title").textContent = ch.n;
+        fillOursSheet(ch, group);
+        $("#s-body").scrollTop = 0;
+      } },
+      logoEl(ch.l, ch.n),
+      h("div", { class: "meta" },
+        h("b", { text: ch.n }),
+        h("span", { class: "warn", text: "شغّلها في التطبيق" })),
+      h("div", { class: "play" }, icon("M8 5v14l11-7z", 13)));
+  }
+
+  function fillOursSheet(ch, group) {
+    const b = $("#s-body");
+    b.textContent = "";
+    b.append(
       h("div", { style: "background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px" },
         h("div", { style: "display:flex;align-items:center;gap:12px" },
           h("img", { src: "icons/icon-192.png", alt: "", width: 46, height: 46, style: "border-radius:12px" }),
@@ -627,9 +641,22 @@
         h("p", { style: "margin:14px 0 0;line-height:1.95;font-size:13.5px;color:var(--ink-2)",
           text: "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — بتشتغل في التطبيق على تليفونك، ومش بتشتغل في المتصفح." }),
         h("div", { class: "hero-actions", style: "margin-top:16px" },
-          h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" }))),
-      h("p", { class: "note", text: "نفس القنوات بنفس ترتيب التطبيق — ٨٬٢٧٦ قناة في ١٢٠ قسم." })
+          h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" })))
     );
+    const d = ours || {};
+    const g = d.groups && d.groups.find((x) => x.name === group);
+    const others = g ? g.items.filter((i) => i.n !== ch.n).slice(0, 10) : [];
+    if (others.length) {
+      b.append(h("div", { class: "section-title", style: "margin-top:20px" },
+        h("span", { text: "نفس القسم في التطبيق" })));
+      for (const it of others) b.append(oursRow(it, group));
+    }
+    b.append(h("p", { class: "note", text: "نفس القنوات بنفس ترتيب التطبيق — ٨٬٢٧٦ قناة في ١٢٠ قسم." }));
+  }
+
+  function oursSheet(ch, group) {
+    openSheet(ch.n, "من مصادرنا · " + group);
+    fillOursSheet(ch, group);
   }
 
   async function loadListIndex() {
