@@ -241,7 +241,6 @@
       return;
     }
     player.retries = (player.retries || 0) + 1;
-    playerMessage("بنعيد الوصل…", "المصدر قطع، بنحاول تاني.");
     const url = player.alts[player.altAt];
     setTimeout(() => { if (player.ch) startStream(url); }, 900 * player.retries);
   }
@@ -249,9 +248,15 @@
   function watch() {
     clearTimeout(player.timer);
     const v = player.video;
-    const started = () => { hideMessage(); clearTimeout(player.timer); clearTimeout(player.startTimer); player.startCh = null; player.startDeadline = 0; };
+    const started = () => {
+      if (!(v.currentTime > 0 || v.readyState >= 3)) return;
+      hideMessage();
+      clearTimeout(player.timer);
+      clearTimeout(player.startTimer);
+      player.startCh = null;
+      player.startDeadline = 0;
+    };
     v.addEventListener("playing", started, { once: true });
-    v.addEventListener("loadeddata", started, { once: true });
     player.timer = setTimeout(() => {
       if (v.readyState < 2) reconnect("timeout");
     }, 22000);
@@ -282,10 +287,16 @@
     }
   }
 
+  function showLoading() {
+    const box = $("#p-msg");
+    const title = $("#p-msg-t").textContent;
+    if (!box.hidden && title === "بنشغّل القناة…") return;
+    playerMessage("بنشغّل القناة…", "ثانية واحدة.");
+  }
+
   function startStream(url) {
     const v = player.video;
-    hideMessage();
-    playerMessage("بنشغّل القناة…", "ثانية واحدة.");
+    showLoading();
     armStartCheck();
     stopHls();
     player.mediaRecovered = false;
@@ -382,13 +393,13 @@
   // dialog: it names the reason and hands the person the app that does play it.
   function notPlayableInBrowser(ch) {
     if (ch && ch.u) logPlayFail(ch);
-    const hasAlt = player.altAt + 1 < player.alts.length;
+    const hasAlt = player.alts.length > 1;
     playerMessage(
       "القناة دي مش شغالة في المتصفح",
       hasAlt ? "في مصدر تاني للقناة دي — جرّبه، أو شغّلها في تطبيق هيرو على تليفونك."
              : "شغّلها في تطبيق هيرو على تليفونك — نفس القناة بتشتغل هناك.",
       [
-        ...(hasAlt ? [{ label: "مصدر تاني", primary: true, run: () => nextAlt() }] : []),
+        ...(hasAlt ? [{ label: "مصدر تاني", primary: true, run: () => otherSource() }] : []),
         { label: "حمّل التطبيق", primary: !hasAlt, run: () => { window.location.href = "../download.html"; } },
         { label: "قناة تانية", run: () => nextChannel() },
         { label: "اقفل", run: closePlayer }
@@ -460,6 +471,16 @@
     $("#p-alt").textContent = "مصدر تاني (" + AR(player.alts.length - 1) + ")";
     store.set("lastChannel", { n: ch.n, u: ch.u, a: ch.a || [], g: group });
     startStream(player.alts[0]);
+  }
+
+  // From the failure message, "another source" means any of the channel's other sources - the
+  // retries may already have walked to the last one.
+  function otherSource() {
+    if (player.alts.length < 2) return;
+    player.retries = 0;
+    player.mediaRecovered = false;
+    player.altAt = (player.altAt + 1) % player.alts.length;
+    startStream(player.alts[player.altAt]);
   }
 
   function nextAlt() {
