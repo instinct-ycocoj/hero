@@ -615,7 +615,8 @@
   function oursSheet(ch, group) {
     openSheet(ch.n, "من مصادرنا · " + group);
     $("#s-body").append(
-      h("p", { class: "note", text: "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — يعني بتشتغل في تطبيق هيرو على تليفونك ومش بتشتغل في المتصفح." }),
+      h("div", { style: "padding:18px 16px;line-height:1.95;font-size:14px;color:var(--ink-2)" },
+        "القناة دي من حساباتنا، والبث بتاعها مقفول على خط المستخدم — يعني بتشتغل في تطبيق هيرو على تليفونك، ومش بتشتغل في المتصفح."),
       h("div", { class: "hero-actions", style: "margin-top:14px" },
         h("a", { class: "btn red", href: "../download.html", text: "نزّل التطبيق" }))
     );
