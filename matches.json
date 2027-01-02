@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "compNames": {
     "egy-pl": "الدوري المصري",
@@ -49,15 +49,6 @@
     ]
   },
   "matches": [
-    {
-      "id": "fd:560724",
-      "comp": "PL",
-      "home": "Leeds United FC",
-      "away": "Everton FC",
-      "start": "2027-01-01T20:00:00Z",
-      "venue": "",
-      "postponed": false
-    },
     {
       "id": "fd:558473",
       "comp": "SA",
@@ -441,6 +432,15 @@
       "comp": "PL",
       "home": "Brighton & Hove Albion FC",
       "away": "AFC Bournemouth",
+      "start": "2027-01-05T19:30:00Z",
+      "venue": "",
+      "postponed": false
+    },
+    {
+      "id": "fd:560736",
+      "comp": "PL",
+      "home": "Nottingham Forest FC",
+      "away": "Hull City AFC",
       "start": "2027-01-05T19:30:00Z",
       "venue": "",
       "postponed": false

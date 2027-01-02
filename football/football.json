@@ -1,26 +1,7 @@
 {
-  "updatedAt": "2027-01-01T19:48:53.414Z",
+  "updatedAt": "2027-01-02T06:01:15.602Z",
   "credit": "Football data provided by the Football-Data.org API; Egyptian fixtures from TheSportsDB",
   "matches": [
-    {
-      "id": "fd:560724",
-      "leagueName": "الدوري الإنجليزي",
-      "leagueLogo": "",
-      "homeName": "Leeds United FC",
-      "homeLogo": "",
-      "awayName": "Everton FC",
-      "awayLogo": "",
-      "dateLocal": "٠١‏/٠١‏/٢٠٢٧",
-      "kickoffLocal": "٢٢:٠٠",
-      "status": "NS",
-      "statusLabel": "لم تبدأ",
-      "venue": "",
-      "isLive": false,
-      "channelIds": [
-        "comp-PL"
-      ],
-      "startUtc": "2027-01-01T20:00:00Z"
-    },
     {
       "id": "fd:558473",
       "leagueName": "الدوري الإيطالي",
@@ -826,6 +807,25 @@
       "homeName": "Brighton & Hove Albion FC",
       "homeLogo": "",
       "awayName": "AFC Bournemouth",
+      "awayLogo": "",
+      "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
+      "kickoffLocal": "٢١:٣٠",
+      "status": "NS",
+      "statusLabel": "لم تبدأ",
+      "venue": "",
+      "isLive": false,
+      "channelIds": [
+        "comp-PL"
+      ],
+      "startUtc": "2027-01-05T19:30:00Z"
+    },
+    {
+      "id": "fd:560736",
+      "leagueName": "الدوري الإنجليزي",
+      "leagueLogo": "",
+      "homeName": "Nottingham Forest FC",
+      "homeLogo": "",
+      "awayName": "Hull City AFC",
       "awayLogo": "",
       "dateLocal": "٠٥‏/٠١‏/٢٠٢٧",
       "kickoffLocal": "٢١:٣٠",
@@ -1851,6 +1851,17 @@
         },
         {
           "position": 4,
+          "teamName": "Leeds United FC",
+          "teamLogo": "https://crests.football-data.org/341.png",
+          "played": 19,
+          "won": 9,
+          "drawn": 6,
+          "lost": 4,
+          "goalsDiff": 15,
+          "points": 33
+        },
+        {
+          "position": 5,
           "teamName": "Liverpool FC",
           "teamLogo": "https://crests.football-data.org/64.png",
           "played": 18,
@@ -1859,17 +1870,6 @@
           "lost": 3,
           "goalsDiff": 10,
           "points": 33
-        },
-        {
-          "position": 5,
-          "teamName": "Leeds United FC",
-          "teamLogo": "https://crests.football-data.org/341.png",
-          "played": 18,
-          "won": 8,
-          "drawn": 6,
-          "lost": 4,
-          "goalsDiff": 13,
-          "points": 30
         },
         {
           "position": 6,
@@ -1963,11 +1963,11 @@
           "position": 14,
           "teamName": "Everton FC",
           "teamLogo": "https://crests.football-data.org/62.png",
-          "played": 18,
+          "played": 19,
           "won": 4,
           "drawn": 7,
-          "lost": 7,
-          "goalsDiff": -7,
+          "lost": 8,
+          "goalsDiff": -9,
           "points": 19
         },
         {
@@ -2833,7 +2833,7 @@
         {
           "position": 13,
           "teamName": "Le Mans FC",
-          "teamLogo": "https://crests.football-data.org/535.png",
+          "teamLogo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
           "played": 14,
           "won": 3,
           "drawn": 6,
